@@ -1,14 +1,12 @@
 'use client';
-// Header común: barra promocional, barra principal con menú (Hosting con desplegable) y, a la derecha,
+// Header común: franja de color, barra principal con menú (Hosting con desplegable) y, a la derecha,
 // Academy e «Iniciar sesión» (o el menú de la cuenta si hay sesión: AccountButton); header fijo al hacer scroll y header móvil (<1200px) con menú desplegable.
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { academyLink, hostingMenu, logo, mainNav, topbar } from '@/content/global';
+import { academyLink, hostingMenu, logo, mainNav } from '@/content/global';
 import { AccountButton } from './AccountButton';
-import { ChevronRight } from './icons';
-import { SplitText } from './SplitText';
 import s from './Header.module.css';
 
 // Flecha diagonal junto a Academy. Academy ya está dentro de la web (/academy/) y se abre en la misma pestaña,
@@ -89,18 +87,8 @@ export function Header() {
     <header id="header" ref={ref} className={`${s.header} ${stuck ? s.isStuck : ''}`} style={{ height: placeholder }}>
       {/* ---------- Escritorio (≥1200px) ---------- */}
       <div className={s.desktop}>
-        <div className={s.topbar}>
-          <div className={s.topbarRow}>
-            <span className={s.topbarFigure}>
-              <Image src={topbar.icon} alt="" width={18} height={18} />
-            </span>
-            <p className={s.topbarText}>{topbar.text}</p>
-            <a className={`${s.topbarBtn} split-host`} href={topbar.button.href}>
-              <span><SplitText text={topbar.button.label} /></span>
-              <span className={s.topbarBtnIcon}><ChevronRight /></span>
-            </a>
-          </div>
-        </div>
+        {/* franja de color sobre la barra; sin texto promocional a petición del cliente */}
+        <div className={s.topbar} />
         <div className={s.barWrap}>
           <div className={s.bar}>
             <div className={s.barInner}>

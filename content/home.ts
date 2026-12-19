@@ -163,7 +163,7 @@ export const needs = {
 
 /* ---------- Casos de éxito (RevSlider slider-7, carrusel de 3 diapositivas) ---------- */
 export const portfolio = {
-  eyebrow: '20 AÑOS CAMBIANDO LAS REGLAS',
+  eyebrow: 'DOS DÉCADAS ROMPIENDO MOLDES',
   title: ['Y LOS MEJORES ', 'CLIENTES ', 'DEL MUNDO'],
   // Cada diapositiva: 4 (o 3) imágenes en dos columnas.
   slides: [
@@ -207,12 +207,22 @@ export const cta = {
 };
 
 /* ---------- Familia Cloudin ---------- */
-export const family = [
-  { src: '/wp-content/uploads/2025/01/cloudin-famil-1.png', alt: '' },
-  { src: '/wp-content/uploads/2025/01/cloudin-famil-2.png', alt: '', href: 'https://thesquads.io/es/' },
-  { src: '/wp-content/uploads/2025/01/cloudin-famil-3.png', alt: '', href: 'https://chatbotweb.io/' },
-  { src: '/wp-content/uploads/2025/02/cloudin-family-4.png', alt: 'NAS Synology', href: 'https://synology.com.es' },
-];
+// «¿Necesitas más?»: el monstruo de Cloudin y los servicios de la familia (cambiados a petición del cliente,
+// ver NOTAS.md, punto 57). Antes eran 3 imágenes: thesquads, chatbotweb y Synology.
+// TEXTOS PROVISIONALES de rentevent y visitcontrol: sus webs no dicen a qué se dedican (visitcontrol.es no respondía).
+export const family = {
+  intro: { src: '/family/necesitas-mas.webp', alt: '¿Necesitas más? Servicios powered by Cloudin' },
+  more: 'Más info',
+  newTab: '(se abre en una pestaña nueva)',
+  services: [
+    { name: 'thesquads.io', href: 'https://thesquads.io/es/', title: 'SEO', subtitle: 'Posicionamiento para inconformistas', icon: 'seo', theme: 'squads' },
+    { name: 'olabrain.com', href: 'https://olabrain.com/', title: 'IA', subtitle: 'Agentes para empresas', icon: 'ia', theme: 'olabrain' },
+    { name: 'rentevent.com', href: 'https://rentevent.com/', title: 'Alquiler', subtitle: 'Software para eventos', icon: 'tent', theme: 'rentevent' },
+    { name: 'buffetapp.es', href: 'https://buffetapp.es/', title: 'Buffets', subtitle: 'Pedidos por rondas', icon: 'buffet', theme: 'buffet' },
+    { name: 'upcamp.es', href: 'https://upcamp.es/', title: 'Campings', subtitle: 'Gestión en la nube', icon: 'camp', theme: 'upcamp' },
+    { name: 'visitcontrol.es', href: 'https://visitcontrol.es/', title: 'Visitas', subtitle: 'Control de accesos', icon: 'visit', theme: 'visit' },
+  ],
+} as const;
 
 /* ---------- Selector Hosting Web / VPS + planes (añadido; no existe en el original) ---------- */
 // TODO: subtítulo de VPS provisional, pendiente de confirmar.
@@ -234,24 +244,6 @@ export const planPicker = {
   unavailable: 'Este ciclo de pago no está disponible para este plan.',
   error: 'Ahora mismo no podemos mostrar los planes. Puedes verlos en el área de cliente.',
   errorLink: { label: 'Ver planes en el área de cliente', href: 'https://panel.cloudin.pro/cart.php' },
-} as const;
-
-/* ---------- Vídeo hero bajo el buscador (un vídeo en bucle, sin audio, contado en 4 capítulos) ---------- */
-// Cada capítulo empieza en el segundo `start` del vídeo; los títulos son provisionales (ver NOTAS.md, punto 35).
-export const videoHero = {
-  label: 'Vídeo: de una idea a un proyecto online con Cloudin',
-  src: '/video/hero-cloudin.mp4',
-  poster: '/video/hero-cloudin.webp',
-  duration: 44.2,                                               // s (hasta que el vídeo diga la suya)
-  chapters: [
-    { start: 0, title: 'Tienes una idea' },                     // ella imagina su tienda de plantas
-    { start: 6, title: 'La llevamos a la nube' },               // por la ventana, el avión entra en las nubes
-    { start: 24, title: 'Tus clientes te encuentran' },         // al salir de la nube, un cliente encuentra plantas.com
-    { start: 34.1, title: 'Tu negocio crece' },                 // la oficina llena de pedidos
-  ],
-  play: 'Reproducir vídeo',
-  pause: 'Pausar vídeo',
-  chapter: 'Capítulo',
 } as const;
 
 /* ---------- «Hosting para IA» bajo las misiones (añadido a petición del cliente; ver NOTAS.md, punto 42) ---------- */

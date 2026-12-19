@@ -2,12 +2,6 @@
 // Los enlaces internos del original son absolutos (https://cloudin.pro/...) y aquí son relativos
 // para que la réplica funcione en cualquier dominio; los externos se mantienen idénticos.
 
-export const topbar = {
-  icon: '/wp-content/uploads/2024/04/hosting-barato.svg',
-  text: 'Tu dominio GRATIS el primer año',
-  button: { label: 'más info', href: '#empezar' },
-};
-
 export const logo = { src: '/wp-content/uploads/2021/06/cloudin.png', alt: 'Cloudin', width: 120, height: 26 };
 
 export type NavItem = { label: string; href: string; badge?: string; submenu?: 'hosting' };

@@ -1,89 +1,86 @@
 'use client';
-// Tarjeta hero con el vídeo de Cloudin (un solo vídeo en bucle; ver NOTAS.md, punto 35). Cuenta la historia
-// en 4 capítulos: abajo, cada uno con su barra, que avanza con el vídeo; al pulsar uno, salta a su inicio.
-// - Solo empieza a descargar al acercarse a la pantalla y se pausa fuera de ella.
-// - Con prefers-reduced-motion no arranca solo: se ve el póster y el botón de reproducir.
+
 import { useEffect, useRef, useState } from 'react';
-import { videoHero as c } from '@/content/home';
+import { domainSearch } from '@/content/home';
 import s from './VideoHero.module.css';
 
-const STARTS: number[] = c.chapters.map(ch => ch.start);
+function Globe() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+      <path d="M3 12h18" />
+    </svg>
+  );
+}
 
-export function VideoHero() {
-  const root = useRef<HTMLElement>(null);
+function PhoneAnimation({ domain }: { domain: string }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [near, setNear] = useState(false);  // ya se puede cargar
-  const [visible, setVisible] = useState(false);
-  const [playing, setPlaying] = useState(true);
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState<number>(c.duration);
 
+  // Siempre en marcha, sin botón de pausa y también con «movimiento reducido» (a petición del cliente).
+  // Solo se para fuera de pantalla o con la pestaña oculta, para no gastar datos ni batería.
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false);
-    const el = root.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e!.isIntersecting) setNear(true);
-      setVisible(e!.intersectionRatio > 0.15);
-    }, { rootMargin: '300px 0px', threshold: [0, 0.15] });
-    io.observe(el);
-    return () => io.disconnect();
+    const el = video.current;
+    if (!el) return;
+    let visible = false;
+    const sync = () => {
+      if (!visible || document.hidden) el.pause();
+      else el.play().catch(() => {});
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      sync();
+    });
+    observer.observe(el);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
   }, []);
 
-  useEffect(() => {
-    const v = video.current;
-    if (!near || !v) return;
-    if (playing && visible) v.play().catch(() => setPlaying(false));
-    else v.pause();
-  }, [near, visible, playing]);
+  return (
+    <div className={s.scene}>
+      <video ref={video} className={s.video} poster="/video/hero-dominio.webp"
+        src="/video/hero-dominio.mp4?v=2" muted loop playsInline preload="none" aria-hidden="true" />
+      {domain && (
+        <div className={s.badge} aria-hidden="true">
+          <Globe />
+          <span dir="ltr">{domain}</span>
+          <svg className={s.pointer} viewBox="0 0 26 26"><path d="M3 2 23 12 14 14 10 23Z" /></svg>
+        </div>
+      )}
+    </div>
+  );
+}
 
-  // Capítulo actual (el último que ya ha empezado) y cuánto se ha visto de cada uno
-  let idx = 0;
-  STARTS.forEach((start, j) => { if (time >= start) idx = j; });
-  const seen = (j: number) => {
-    if (j !== idx) return j < idx ? 1 : 0;
-    const start = STARTS[j]!, end = STARTS[j + 1] ?? duration;
-    return Math.min(1, Math.max(0, (time - start) / (end - start)));
-  };
-
-  const jump = (j: number) => {
-    const v = video.current;
-    if (v) v.currentTime = STARTS[j]!;
-    setTime(STARTS[j]!); setPlaying(true);
-  };
+export function VideoHero() {
+  const [query, setQuery] = useState('');
+  // La extensión sugerida solo aparece en la vista previa. El panel recibe la consulta original.
+  const name = query.trim().toLowerCase().replace(/^https?:\/\//, '').split(/[/?#]/)[0]?.replace(/\s+/g, '-') ?? '';
+  const domain = name && !name.includes('.') ? name + '.com' : name;
 
   return (
-    <section ref={root} className={s.section} aria-label={c.label}>
+    <section className={s.section} aria-labelledby="hero-title">
       <div className={s.card}>
-        <video
-          ref={video}
-          className={s.video}
-          src={near ? c.src : undefined}
-          poster={c.poster}
-          muted loop playsInline preload={near ? 'auto' : 'none'}
-          onTimeUpdate={e => setTime(e.currentTarget.currentTime)}
-          onLoadedMetadata={e => { if (e.currentTarget.duration) setDuration(e.currentTarget.duration); }}
-        />
-
-        <div className={s.overlay}>
-          <ol className={s.chapters}>
-            {c.chapters.map((ch, j) => (
-              <li key={ch.title}>
-                <button type="button" className={`${s.chapter} ${j === idx ? s.current : ''}`} aria-current={j === idx ? 'step' : undefined} onClick={() => jump(j)}>
-                  <span className={s.bar}>
-                    <span className={s.fill} style={{ transform: `scaleX(${seen(j)})` }} />
-                  </span>
-                  <span className={s.num}>0{j + 1}</span>
-                  <span className={s.title}>{ch.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <button type="button" className={s.toggle} aria-label={playing ? c.pause : c.play} onClick={() => setPlaying(p => !p)}>
-            {playing
-              ? <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
-              : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>}
-          </button>
+        <div className={s.copy}>
+          <h1 id="hero-title" className={s.title}>Ponle nombre<br />a tu idea.</h1>
+          <p className={s.offer}>Tu dominio desde <strong>1&nbsp;€</strong></p>
+          <form className={s.form} action={domainSearch.action} method="post" target="_blank" rel="noopener" aria-label="Buscar dominio">
+            <Globe />
+            <input name="query" type="text" aria-label="Dominio" placeholder="Escribe tu dominio"
+              autoCapitalize="none" autoComplete="off" spellCheck={false} required maxLength={253}
+              value={query} onChange={event => setQuery(event.target.value)} />
+            <button type="submit" aria-label={domainSearch.submit}>
+              Buscar<span> dominio</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+          </form>
+          <a className={s.more} href="#pp-panel">Ver planes de hosting
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
+          </a>
         </div>
+        <PhoneAnimation domain={domain} />
       </div>
     </section>
   );
