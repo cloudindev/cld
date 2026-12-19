@@ -36,6 +36,7 @@ describe('validación de Web Cloud', () => {
     expect(wpInstallSchema.parse(wp).language).toBe('es_ES');
     expect(wpInstallSchema.safeParse({ ...wp, adminUser: 'admin' }).success).toBe(false);
     expect(wpInstallSchema.safeParse({ ...wp, adminUser: '--wp-cli' }).success).toBe(false);
+    expect(wpInstallSchema.safeParse({ ...wp, title: '-instance-id' }).success).toBe(false);
   });
   it('PHP: valores de la lista y envío >= fichero', () => {
     const v = { version: '8.3', memoryLimit: '256M', maxExecutionTime: '60', uploadMaxFilesize: '64M', postMaxSize: '64M' };

@@ -13,8 +13,14 @@ const securityHeaders = [
 // El panel, la compra y la API no se pueden incrustar en otra web (clickjacking), no se indexan y no se cachean.
 const privateHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
   { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
   { key: 'Cache-Control', value: 'private, no-store' },
+];
+
+const frameHeaders = [
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
 ];
 
 const nextConfig: NextConfig = {
@@ -39,6 +45,11 @@ const nextConfig: NextConfig = {
       { source: '/comprar/:path*', headers: privateHeaders },
       { source: '/api/:path*', headers: privateHeaders },
       { source: '/iniciar-sesion/verificar/', headers: privateHeaders },
+      // Acceso, alta y recuperación: tampoco se pueden incrustar en otra web (clickjacking del formulario).
+      // Siguen siendo páginas normales (sin no-store ni noindex). Revisión de seguridad 2026-12-19.
+      { source: '/iniciar-sesion/:path*', headers: frameHeaders },
+      { source: '/registro/:path*', headers: frameHeaders },
+      { source: '/recuperar/:path*', headers: frameHeaders },
     ];
   },
 };

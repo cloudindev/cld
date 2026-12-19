@@ -129,7 +129,8 @@ export const WP_LANGUAGES = [
 
 export const wpInstallSchema = z.object({
   path: wpPathSchema,
-  title: trimmed(100).min(2, 'Ponle un título a la web.').regex(/^[^\u0000-\u001f\u007f]+$/, 'Título no válido.'),
+  // Sin «-» al principio: en la CLI de WP Toolkit un valor así se leería como otra opción.
+  title: trimmed(100).min(2, 'Ponle un título a la web.').regex(/^[^\u0000-\u001f\u007f]+$/, 'Título no válido.').refine(v => !v.startsWith('-'), 'El título no puede empezar por un guion.'),
   adminUser: z
     .string()
     .trim()
