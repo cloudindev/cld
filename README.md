@@ -369,3 +369,11 @@ NOTAS.md, punto 54; decisiones en `docs/panel/decisions.md`. Reglas que hay que 
 - **Plesk:** el usuario del sistema de la suscripción tiene que coincidir con el del servicio de WHMCS (sin usuario no se gestiona).
 - **Web Cloud:** confirmar la identidad también para cambiar contraseñas de buzón, FTP o base de datos, crear usuarios FTP o de base de datos y desviar el correo.
 - **Pruebas:** `server/security/cross-tenant.test.ts` (el cliente A contra lo del cliente B en cada área), `server/auth/flows.test.ts` y `server/auth/totp.test.ts`.
+
+### Revisión de UX del panel (2026-12-19)
+
+NOTAS.md, punto 55. Capturas de revisión con el servidor simulado en marcha (`USE_MOCK_PROVIDERS=true RATE_LIMITS_RELAXED=true`, por ejemplo con `PORT=3210`):
+
+- `npx tsx tools/panel/screens.mjs [auth|compra|panel]`: todas las pantallas a 1440 y 390 px en `_screens/<área>-<ancho>/` (fuera de git); `npx tsx tools/panel/audit.mjs` recorre el panel buscando scroll horizontal, campos sin etiqueta, enlaces vacíos y textos rotos, y mide el foco. `BASE_URL` (por defecto `http://localhost:3210`).
+- Reglas de las tablas del panel: `DataTable` admite `nowrap` por columna (fechas, números); las columnas `align: 'right'` ya no se parten. La columna `primary` es el título de la ficha en móvil: ponla primero.
+- Estados de página completa (`EmptyState`/`ErrorState` con `heading`) llevan el h1.

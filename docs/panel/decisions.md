@@ -282,3 +282,10 @@ Sin `ValidateLogin` y `GetUsers`, el acceso real responde «el acceso desde la w
 5. **Plesk:** sin usuario del sistema en el servicio no se gestiona la suscripción (no se puede casar solo por dominio).
 6. **Web Cloud sensibles:** además de borrar, todo lo que da acceso (contraseñas de buzón, FTP y base de datos; altas FTP y de usuarios de base de datos; reenvío del correo).
 7. **No cambia:** el alta sigue diciendo si el correo ya existe (WHMCS `AddClient` lo diría igual; límite de 5 por hora e IP). Pendiente de decidir: comprobar en cada petición que el usuario sigue siendo titular (coste: una llamada a WHMCS por petición) y si los alias de Plesk pueden ser cualquier dominio.
+
+## 2026-12-19 · Revisión de UX y completitud (rama `feat/panel`)
+
+1. **Número de pedido:** en todo el panel y en la compra se enseña el número de pedido de WHMCS (`ordernum`, el de sus correos), no el id interno que devuelve `AddOrder`; si `GetOrders` falla, la confirmación usa el id.
+2. **Recuentos:** los números del Resumen cuentan lo mismo que la lista a la que llevan (todos los dominios, no solo los activos).
+3. **Nada repetido:** las gestiones por ticket de un VPS o dedicado viven en su pestaña «Gestión»; el Resumen solo enlaza.
+4. **Copia:** «correo» en las etiquetas, como en la web pública; «email» se mantiene en frases ya escritas.
