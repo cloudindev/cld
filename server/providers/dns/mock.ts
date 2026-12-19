@@ -104,6 +104,20 @@ export class MockDns implements DnsProvider {
     z.forwards = z.forwards.filter(f => f.id !== id);
   }
 
+  // ─── añadido por el área «dominios» (2026-12-19): parking ─────────────────
+  private parking = new Map<string, boolean>();
+
+  async getParking(zone: string): Promise<{ enabled: boolean }> {
+    if (!this.capabilities.includes('parking')) throw new ProviderError('sin parking', { provider: 'dns', action: 'getParking', kind: 'unsupported' });
+    return { enabled: this.parking.get(zone.toLowerCase()) ?? false };
+  }
+
+  async setParking(zone: string, enabled: boolean): Promise<void> {
+    if (!this.capabilities.includes('parking')) throw new ProviderError('sin parking', { provider: 'dns', action: 'setParking', kind: 'unsupported' });
+    this.writable(zone, 'setParking');
+    this.parking.set(zone.toLowerCase(), enabled);
+  }
+
   private zone(name: string): Zone {
     const key = name.toLowerCase();
     let z = this.zones.get(key);

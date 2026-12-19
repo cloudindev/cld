@@ -1,0 +1,63 @@
+/* Área «dominios» del panel: piezas propias. Lo común está en components/panel/ui y forms.module.css. */
+.inlineForm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.inlineActions { display: inline-flex; gap: 6px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--p-border); }
+.search { flex: 1 1 220px; max-width: 360px; }
+
+.domainName { font-weight: 600; color: var(--p-navy); overflow-wrap: anywhere; }
+.sub { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--p-muted); }
+.expiry { white-space: nowrap; }
+.toneDanger { color: var(--p-danger); }
+.toneWarning { color: var(--p-warning); }
+
+.headerMeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--p-pastel-turq); color: var(--p-navy); font: 500 12px/1.5 var(--font-poppins); }
+.chipLilac { background: var(--p-pastel-lilac); }
+.chipSand { background: var(--p-pastel-sand); }
+
+.bigDays { font: 700 40px/1 var(--font-oswald); color: var(--p-navy); }
+.bigDays.toneDanger { color: var(--p-danger); }
+.bigDays.toneWarning { color: var(--p-warning); }
+
+.nsList { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.nsRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+
+.recordValue { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; word-break: break-word; }
+.typeBadge { display: inline-block; min-width: 52px; padding: 2px 8px; border-radius: 6px; background: var(--p-navy); color: #fff; font: 600 12px/1.6 var(--font-poppins); text-align: center; }
+.rowActions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.editRow summary { cursor: pointer; color: var(--p-link); font-size: 13px; list-style: none; }
+.editRow summary::-webkit-details-marker { display: none; }
+.editRow[open] { flex-basis: 100%; }
+.editPanel { margin-top: 12px; padding: 16px; border: 1px solid var(--p-border); border-radius: var(--p-radius-sm); background: #fbfcfe; text-align: left; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .grid3, .grid4 { grid-template-columns: minmax(0, 1fr); } }
+
+.templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.template { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--p-border); border-radius: var(--p-radius-sm); background: var(--p-pastel-lilac); }
+.templateTitle { margin: 0; font: 600 15px/1.3 var(--font-poppins); color: var(--p-navy); }
+
+.code { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px dashed var(--p-turq); border-radius: var(--p-radius-sm); background: var(--p-pastel-turq); }
+.codeValue { font: 600 16px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.5px; color: var(--p-navy); overflow-wrap: anywhere; }
+
+.switchRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--p-border); }
+.switchRow:last-child { border-bottom: 0; padding-bottom: 0; }
+.switchRow:first-child { padding-top: 0; }
+.switchText { min-width: 0; flex: 1 1 260px; }
+.switchTitle { margin: 0 0 2px; font-weight: 600; color: var(--p-navy); }
+
+.offers { display: flex; flex-direction: column; }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--p-border); }
+.offer:last-child { border-bottom: 0; }
+.offerName { font: 600 16px/1.3 var(--font-poppins); color: var(--p-navy); overflow-wrap: anywhere; }
+.price { font: 700 20px/1 var(--font-oswald); color: var(--p-navy); white-space: nowrap; }
+.priceHint { display: block; font: 400 12px/1.4 var(--font-poppins); color: var(--p-muted); }
+@media (max-width: 600px) { .offer { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+.searchForm { display: flex; flex-wrap: wrap; gap: 10px; }
+.searchForm input { flex: 1 1 220px; }
+.steps { margin: 0; padding-left: 20px; color: var(--p-muted); }
+.steps li { margin: 6px 0; }

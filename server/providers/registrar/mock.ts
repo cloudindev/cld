@@ -11,6 +11,7 @@ import type {
   RegistrarDomainInfo,
   RegistrarName,
   RegistrarProvider,
+  TransferCheckResult,
   TransferDomainInput,
 } from './types';
 
@@ -182,6 +183,29 @@ export class MockRegistrar implements RegistrarProvider {
 
   async listGlueRecords(domain: string): Promise<GlueRecord[]> {
     return structuredClone(this.get(domain, 'listGlueRecords').glue);
+  }
+
+  // ─── añadido por el área «dominios» (2026-12-19) ──────────────────────────
+  async checkTransfer(domain: string): Promise<TransferCheckResult> {
+    const name = domain.toLowerCase();
+    // Regla del simulado: los de nuestra cuenta y los que contienen «bloqueado» no se pueden transferir;
+    // los que contienen «libre» o «nuevo» no están registrados (p. ej. ocupado-bloqueado.com → bloqueado).
+    const blocked = this.domains.has(name) || /bloqueado/.test(name);
+    const free = /libre|nuevo/.test(name);
+    if (free) return { domain: name, transferable: false, reason: 'El dominio no está registrado', costCents: null };
+    return { domain: name, transferable: !blocked, reason: blocked ? 'Dominio bloqueado o ya en esta cuenta' : null, costCents: blocked ? null : name.endsWith('.es') ? 650 : 900 };
+  }
+
+  async addGlueRecord(domain: string, record: GlueRecord): Promise<void> {
+    this.assertWrite('addGlueRecord');
+    const d = this.get(domain, 'addGlueRecord');
+    d.glue = [...d.glue.filter(g => g.host !== record.host), { host: record.host, ips: [...record.ips] }];
+  }
+
+  async removeGlueRecord(domain: string, host: string): Promise<void> {
+    this.assertWrite('removeGlueRecord');
+    const d = this.get(domain, 'removeGlueRecord');
+    d.glue = d.glue.filter(g => g.host !== host);
   }
 
   private get(domain: string, action: string): MockDomainState {
