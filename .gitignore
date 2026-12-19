@@ -3,6 +3,7 @@ node_modules
 out
 tools/node_modules
 _inventory/screens
+_screens
 _inventory/replica
 *.tsbuildinfo
 next-env.d.ts
