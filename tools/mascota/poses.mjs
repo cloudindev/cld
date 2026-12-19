@@ -5,7 +5,7 @@ const S = '_inventory/mascota'; fs.mkdirSync(S, { recursive: true });
 const b = await chromium.launch({ channel: 'chrome' });
 const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
-await p.goto('http://localhost:3000/', { waitUntil: 'load' });
+await p.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' });
 const sec = p.locator('section[class*="Mascot_section"]');
 await sec.scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, 120)); await p.waitForTimeout(1800);
 const kind = await p.evaluate(() => document.querySelector('[class*="Mascot_char"]').__mascota?.kind);

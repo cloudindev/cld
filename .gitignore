@@ -3,6 +3,7 @@ node_modules
 out
 tools/node_modules
 _inventory/screens
+_screens
 _inventory/replica
 *.tsbuildinfo
 next-env.d.ts
@@ -20,3 +21,6 @@ _inventory/servicios
 _inventory/academy
 _inventory/hero
 _inventory/ia
+test-results
+playwright-report
+.dbcheck.mjs

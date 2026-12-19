@@ -7,7 +7,7 @@ for (const [name, launch] of [['chrome', () => chromium.launch({ channel: 'chrom
   const b = await launch();
   const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
-  await p.goto('http://localhost:3000/', { waitUntil: 'load' });
+  await p.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' });
   // frames de la subida (se asoma al entrar en pantalla)
   const top = await p.evaluate(() => { const r = document.querySelector('section[class*="Mascot_section"]').getBoundingClientRect(); return r.top + scrollY; });
   await p.evaluate(t => scrollTo(0, t - 560), top);
@@ -32,12 +32,12 @@ for (const [name, launch] of [['chrome', () => chromium.launch({ channel: 'chrom
     '· frames del personaje: en reposo 3 s →', idle, '| moviendo el ratón 0,5 s →', moving, '· errores:', errs.length ? errs : 'ninguno');
   if (name === 'chrome') {
     const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-    await m.goto('http://localhost:3000/', { waitUntil: 'load' });
+    await m.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' });
     const t2 = await m.evaluate(() => { const r = document.querySelector('section[class*="Mascot_section"]').getBoundingClientRect(); return r.top + scrollY; });
     await m.evaluate(t => scrollTo(0, t - 420), t2); await m.waitForTimeout(1600);
     await m.screenshot({ path: `${S}/mobile.png` });
     const rm = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-    const r = await rm.newPage(); await r.goto('http://localhost:3000/', { waitUntil: 'load' });
+    const r = await rm.newPage(); await r.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' });
     const t3 = await r.evaluate(() => { const q = document.querySelector('section[class*="Mascot_section"]').getBoundingClientRect(); return q.top + scrollY; });
     await r.evaluate(t => scrollTo(0, t - 500), t3); await r.waitForTimeout(400);
     await r.mouse.move(100, 100, { steps: 3 }); await r.waitForTimeout(500);

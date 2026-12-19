@@ -70,3 +70,16 @@
   .cloud { top: 14px; right: 10px; width: 42%; }
   .asideTitle { font-size: 44px; letter-spacing: -1px; }
 }
+
+/* Acceso real (2026-12-19): avisos, errores por campo y formularios de alta y recuperación */
+.info { padding: 14px 16px; border-radius: 7px; background: #e4f1f2; font: 400 14px/1.5 var(--font-poppins); color: #01213a; }
+.info a { color: inherit; font-weight: 600; text-decoration: underline; }
+.done { padding: 14px 16px; border-radius: 7px; background: #e3f5ec; font: 400 14px/1.5 var(--font-poppins); color: #0b5e3d; }
+.fieldError { font: 400 13px/1.4 var(--font-poppins); color: #a61d12; }
+.input[aria-invalid='true'] { border-color: #d64535; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.select { appearance: auto; }
+.small { font: 400 13px/1.6 var(--font-poppins); color: var(--c-text); }
+.small a { color: #111; font-weight: 600; text-decoration: underline; }
+.code { letter-spacing: 6px; font-size: 22px; text-align: center; }
+@media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }

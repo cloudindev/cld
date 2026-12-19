@@ -1,5 +1,5 @@
 // «¿Necesitas más?»: el monstruo de Cloudin (imagen) y, a su lado, las tarjetas de los servicios de la familia
-// (contenido en `family` de content/home.ts; ver NOTAS.md, punto 44). `extra` va debajo del monstruo.
+// (contenido en `family` de content/home.ts; ver NOTAS.md, punto 57). `extra` va debajo del monstruo.
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { family } from '@/content/home';

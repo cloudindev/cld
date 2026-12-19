@@ -1,0 +1,35 @@
+/* Web Cloud (alojamientos y correo). Solo lo propio del área; lo común está en ui.module.css y forms.module.css. */
+.inlineForm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.inlineForm > div[aria-live] { flex-basis: 100%; }
+.confirmBox { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 1px solid #f3c9c6; border-radius: var(--p-radius-sm); background: var(--p-danger-bg); color: #8f1f19; font-size: 13px; max-width: 520px; }
+.passwordRow { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+.passwordRow input { flex: 1 1 200px; min-width: 0; }
+
+.usage { display: flex; flex-direction: column; gap: 6px; }
+.usageHead { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.usageHead strong { color: var(--p-navy); font-weight: 600; }
+.bar { position: relative; height: 8px; border-radius: 999px; background: var(--p-neutral-bg); overflow: hidden; }
+.barFill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, var(--p-turq), var(--p-turq-2)); }
+.barWarn { background: #e0a100; }
+.barDanger { background: var(--p-danger); }
+
+.headerMeta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 8px; color: var(--p-muted); font-size: 13px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.cellActions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+@media (max-width: 760px) { .cellActions { justify-content: flex-start; } }
+.sectionIntro { color: var(--p-muted); margin: 0 0 14px; max-width: 72ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; padding: 2px 10px; border-radius: 999px; background: var(--p-pastel-turq); color: var(--p-navy); font-size: 12px; overflow-wrap: anywhere; }
+.toolList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.toolItem { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 16px; border: 1px solid var(--p-border); border-radius: var(--p-radius-sm); background: #fbfcfe; }
+.toolItem p { margin: 2px 0 0; color: var(--p-muted); font-size: 13px; }
+.toolItem strong { color: var(--p-navy); }
+.details { border-top: 1px solid var(--p-border); }
+.details summary { cursor: pointer; padding: 14px 20px; font-weight: 600; color: var(--p-navy); list-style-position: inside; }
+.details summary:focus-visible { outline-offset: -2px; }
+.detailsBody { padding: 0 20px 20px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; }
+.stacked { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--p-neutral-bg); }
+.stacked span { display: block; height: 100%; }

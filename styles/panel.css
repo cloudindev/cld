@@ -1,0 +1,46 @@
+/* ==========================================================================
+   panel.css · variables del panel de cliente (se carga solo en app/panel/layout.tsx).
+   Marca Cloudin (styles/tokens.css) con la estructura de la consola de OVH.
+   Todo cuelga de [data-panel] para no tocar la web pública.
+   ========================================================================== */
+[data-panel] {
+  --p-navy: #01213a;
+  --p-navy-2: #0b3352;
+  --p-cyan: #00fcef;
+  --p-blue: #0044eb;
+  --p-link: #3a5cf0;
+  --p-turq: #09c1b8;
+  --p-turq-2: #22d7df;
+  --p-bg: #f4f7fa;
+  --p-surface: #ffffff;
+  --p-border: #e1e8ef;
+  --p-border-strong: #c9d4df;
+  --p-text: #1c2b39;
+  --p-muted: #5a6b7c;
+  --p-pastel-turq: #e4f1f2;
+  --p-pastel-sand: #f1edea;
+  --p-pastel-lilac: #f1eefa;
+  --p-success: #0e7a4f;   --p-success-bg: #e3f5ec;
+  --p-warning: #8a5a00;   --p-warning-bg: #fff3d6;
+  --p-danger: #b3261e;    --p-danger-bg: #fdeceb;
+  --p-info: #1f4fd1;      --p-info-bg: #e8eefe;
+  --p-neutral: #4a5866;   --p-neutral-bg: #edf1f5;
+  --p-radius: 12px;
+  --p-radius-sm: 8px;
+  --p-shadow: 0 1px 2px rgba(1, 33, 58, 0.06), 0 4px 16px rgba(1, 33, 58, 0.04);
+  --p-topbar-h: 60px;
+  --p-side-w: 248px;
+  --p-focus: 0 0 0 3px rgba(0, 68, 235, 0.35);
+
+  min-height: 100vh;
+  background: var(--p-bg);
+  color: var(--p-text);
+  font-family: var(--font-poppins);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+[data-panel] a { color: var(--p-link); }
+[data-panel] a:hover { color: var(--p-navy); }
+[data-panel] :focus-visible { outline: 2px solid var(--p-blue); outline-offset: 2px; }
+[data-panel] h1, [data-panel] h2, [data-panel] h3 { color: var(--p-navy); font-family: var(--font-poppins); letter-spacing: -0.2px; }

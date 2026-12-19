@@ -1,12 +1,12 @@
 'use client';
 // Header común: franja de color, barra principal con menú (Hosting con desplegable) y, a la derecha,
-// Academy e «Iniciar sesión»; header fijo al hacer scroll y header móvil (<1200px) con menú desplegable.
+// Academy e «Iniciar sesión» (o el menú de la cuenta si hay sesión: AccountButton); header fijo al hacer scroll y header móvil (<1200px) con menú desplegable.
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { academyLink, hostingMenu, logo, mainNav, uneteButton } from '@/content/global';
-import { ArrowRight } from './icons';
+import { academyLink, hostingMenu, logo, mainNav } from '@/content/global';
+import { AccountButton } from './AccountButton';
 import s from './Header.module.css';
 
 // Flecha diagonal junto a Academy. Academy ya está dentro de la web (/academy/) y se abre en la misma pestaña,
@@ -118,10 +118,7 @@ export function Header() {
                   {academyLink.label}
                   <ExternalIcon />
                 </Link>
-                <Link href={uneteButton.href} className={s.unete}>
-                  <span>{uneteButton.label}</span>
-                  <span className={s.uneteIcon}><ArrowRight /></span>
-                </Link>
+                <AccountButton />
               </div>
             </div>
           </div>
@@ -166,7 +163,7 @@ export function Header() {
               <Link href={academyLink.href} aria-current={inAcademy ? 'page' : undefined} onClick={() => setOpen(false)}>{academyLink.label} <ExternalIcon /></Link>
             </li>
             <li>
-              <Link href={uneteButton.href} onClick={() => setOpen(false)}>{uneteButton.label}</Link>
+              <AccountButton mobile onNavigate={() => setOpen(false)} />
             </li>
           </ul>
         </nav>

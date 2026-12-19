@@ -13,11 +13,11 @@ export type Plan = {
   currency: { prefix: string; suffix: string };
   monthly: number | null;   // null = ciclo no disponible
   annually: number | null;
-  orderUrl: string;         // añadir al carrito del panel
+  orderUrl: string;         // «Contratar»: compra de la web (/comprar/) o, de respaldo, carrito de WHMCS (lib/orderLinks.ts)
 };
 export type PlansResult = { ok: true; plans: Plan[] } | { ok: false; error: string };
 
-const PANEL = 'https://panel.cloudin.pro';
+import { checkoutProductHref, newCheckoutEnabled, whmcsProductCart } from './orderLinks';
 
 /** IDs de producto de WHMCS que se muestran (en este orden). */
 export const PLAN_IDS = {
@@ -70,7 +70,7 @@ function toPlan(p: WhmcsProduct): Plan {
     specs, features,
     currency: { prefix: decode(cur.prefix ?? ''), suffix: decode(cur.suffix ?? ' €') },
     monthly: price(cur.monthly), annually: price(cur.annually),
-    orderUrl: `${PANEL}/cart.php?a=add&pid=${p.pid}`,
+    orderUrl: newCheckoutEnabled() ? checkoutProductHref(Number(p.pid)) : whmcsProductCart(Number(p.pid)),
   };
 }
 

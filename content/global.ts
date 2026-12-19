@@ -104,7 +104,7 @@ export const footer = {
   ],
 };
 
-/* ---------- Pantalla «Iniciar sesión» (añadida; no existe en el original) ---------- */
+/* ---------- Pantalla «Iniciar sesión» (añadida; no existe en el original). Desde el 2026-12-19 es real: ver NOTAS.md, punto 44 ---------- */
 export const login = {
   title: 'Accede a tu área de cliente',
   text: 'Gestiona tus dominios, hosting, servidores y facturas desde un solo lugar.',
@@ -113,11 +113,13 @@ export const login = {
   password: 'Contraseña',
   show: 'Mostrar', hide: 'Ocultar',
   remember: 'Recordarme',
-  forgot: { label: '¿Has olvidado tu contraseña?', href: 'https://panel.cloudin.pro/index.php?rp=/password/reset' },
+  forgot: { label: '¿Has olvidado tu contraseña?', href: '/recuperar/' },
   submit: 'Iniciar sesión',
   sending: 'Comprobando…',
   noAccount: '¿Aún no eres cliente?',
-  register: { label: 'Crea tu cuenta', href: 'https://panel.cloudin.pro/register.php' },
+  register: { label: 'Crea tu cuenta', href: '/registro/' },
   panel: { label: 'Entrar desde el panel de clientes', href: 'https://panel.cloudin.pro/index.php?rp=/login' },
   help: { text: '¿Necesitas ayuda?', label: 'Abre un ticket de soporte', href: 'https://panel.cloudin.pro/submitticket.php' },
+  loggedIn: 'Ya has iniciado sesión.',
+  goPanel: 'Ir a mi panel',
 };

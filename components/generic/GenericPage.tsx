@@ -4,6 +4,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { createElement, type ReactNode } from 'react';
+import { domainSearchForm, orderHref } from '@/lib/orderLinks';
 import { Behaviors } from './Behaviors';
 
 export type GNode = {
@@ -33,6 +34,13 @@ function props(n: GNode) {
   if (n.b === 'date' && n.a?.datetime) p['data-datetime'] = n.a.datetime;
   if (n.b === 'collapse' || n.b === 'tabpane') { p.hidden = !n.open; if (n.open) p['data-open'] = '1'; }
   if (n.b === 'formout') p.hidden = true;
+  // «Contratar» y buscadores de dominio que iban al carrito de WHMCS → compra de la web, si está activa
+  // (lib/orderLinks.ts, NOTAS.md, punto «Compra en la web»). Si no, quedan como en el original.
+  if (n.t === 'a' && typeof p.href === 'string') {
+    const href = orderHref(p.href);
+    if (href !== p.href) { p.href = href; delete p.target; }
+  }
+  if (n.t === 'form') return domainSearchForm(p);
   return p;
 }
 

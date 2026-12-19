@@ -208,7 +208,7 @@ export const cta = {
 
 /* ---------- Familia Cloudin ---------- */
 // «¿Necesitas más?»: el monstruo de Cloudin y los servicios de la familia (cambiados a petición del cliente,
-// ver NOTAS.md, punto 44). Antes eran 3 imágenes: thesquads, chatbotweb y Synology.
+// ver NOTAS.md, punto 57). Antes eran 3 imágenes: thesquads, chatbotweb y Synology.
 // TEXTOS PROVISIONALES de rentevent y visitcontrol: sus webs no dicen a qué se dedican (visitcontrol.es no respondía).
 export const family = {
   intro: { src: '/family/necesitas-mas.webp', alt: '¿Necesitas más? Servicios powered by Cloudin' },

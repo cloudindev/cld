@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import { fontVariables } from './fonts';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { ScrollIndicator } from '@/components/layout/ScrollIndicator';
-import { RevealObserver } from '@/components/layout/RevealObserver';
 import '@/styles/tokens.css';
 import '@/styles/globals.css';
+
+// Layout raíz: solo <html>, fuentes y estilos base. La web pública (cabecera, pie, Google Analytics y
+// Olabrain) está en app/(site)/layout.tsx; el panel de cliente tiene el suyo en app/panel/layout.tsx.
+// Así el panel no carga la cabecera de la web ni envía a Google Analytics rutas con datos del cliente.
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://cloudin.pro'),
@@ -27,34 +26,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
-const GA_ID = 'G-LC74SXTVHY';
-// Asistente de Olabrain (widget de chat), en todas las páginas a petición del cliente (ver NOTAS.md, punto 41)
-const OLABRAIN_AGENT = '3c1d7f49-2af6-4648-b673-9a4aa6cfd09f';
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={fontVariables}>
-      <body>
-        <a className="skip-link" href="#primary-nav">Skip to primary navigation</a>
-        <a className="skip-link" href="#lqd-site-content">Skip to content</a>
-        <div id="wrap">
-          <Header />
-          <ScrollIndicator />
-          <main id="lqd-site-content">{children}</main>
-          <Footer />
-        </div>
-        <RevealObserver />
-        {/* Google Analytics 4: mismo ID y misma configuración que el original */}
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
-        </Script>
-        {/* se carga cuando el navegador está libre: no retrasa la carga de la página */}
-        <Script src="https://app.olabrain.com/widget.js" data-agent={OLABRAIN_AGENT} strategy="lazyOnload" />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
