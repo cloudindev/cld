@@ -13,7 +13,7 @@ export function UsageBar({ label, usedMb, limitMb, unit = 'mb', used, limit }: {
     <div className={w.usage}>
       <div className={w.usageHead}>
         <span>{label}</span>
-        <strong>{fmt(u)} {l === null ? <span style={{ fontWeight: 400, color: 'var(--p-muted)' }}>· sin límite</span> : <>de {fmt(l)}</>}</strong>
+        <strong>{u === null && l === null ? <span style={{ fontWeight: 400, color: 'var(--p-muted)' }}>Sin datos todavía</span> : <>{fmt(u)} {l === null ? <span style={{ fontWeight: 400, color: 'var(--p-muted)' }}>· sin límite</span> : <>de {fmt(l)}</>}</>}</strong>
       </div>
       {pct !== null && (
         <div className={w.bar} role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={`${pct} %`}>
