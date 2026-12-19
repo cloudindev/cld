@@ -5,7 +5,7 @@ import { CartSummary } from '@/components/compra/CartSummary';
 import { CheckoutFrame } from '@/components/compra/CheckoutFrame';
 import { CheckoutUnavailable } from '@/components/compra/CheckoutUnavailable';
 import s from '@/components/compra/Checkout.module.css';
-import { whmcsDomainCart } from '@/lib/orderLinks';
+import { whmcsDomainCart, whmcsFallbackForCart } from '@/lib/orderLinks';
 import { checkoutEnabled } from '@/server/compra/data';
 import { loadCartView } from '@/server/compra/view';
 
@@ -14,9 +14,13 @@ export const dynamic = 'force-dynamic';
 
 // /comprar/cuenta/ · paso 3: entrar con la cuenta de cliente o crearla. Con sesión, se sigue a la revisión.
 export default async function Page() {
-  if (!checkoutEnabled()) return <CheckoutFrame step={2}><CheckoutUnavailable fallbackHref={whmcsDomainCart()} what="tus servicios" /></CheckoutFrame>;
   const { cart, ctx, quote } = await loadCartView();
   const aside = <CartSummary quote={quote} />;
+  // Escrituras de WHMCS apagadas: el carrito se ha podido llenar, pero el pedido se termina en WHMCS.
+  if (!checkoutEnabled()) {
+    const items = cart?.items ?? [];
+    return <CheckoutFrame step={2} aside={items.length ? aside : undefined}><CheckoutUnavailable lastStep={items.length > 0} fallbackHref={items.length ? whmcsFallbackForCart(items) : whmcsDomainCart()} what="tus servicios" /></CheckoutFrame>;
+  }
   if (!cart || cart.items.length === 0) {
     return (
       <CheckoutFrame step={2}>

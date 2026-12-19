@@ -209,3 +209,47 @@ test('móvil a 390 px sin scroll horizontal', async ({ browser }) => {
   await expectNoHorizontalScroll(page);
   await page.close();
 });
+
+test('desde la home: buscar, añadir dos dominios, alojamiento para uno y seguir', async ({ page }) => {
+  const name = unique('espiga-home');
+  await page.goto('/');
+  const search = page.locator('form[action="/comprar/buscar/"]').first();
+  await search.locator('input[name="query"]').fill(name);
+  await search.locator('[type="submit"]').click();
+  await page.waitForURL('**/comprar/dominio/');
+  const results = page.getByTestId('domain-results');
+  // Todo en la web: cabecera del sitio y resultados con varias extensiones.
+  await expect(page.locator('header').first()).toBeVisible();
+  await expect(results.locator('li')).not.toHaveCount(0);
+  const rows = results.locator('li').filter({ hasText: 'Libre' });
+  const first = (await rows.nth(0).locator('span').first().innerText()).split(/\s/)[0]!;
+  const second = (await rows.nth(1).locator('span').first().innerText()).split(/\s/)[0]!;
+  await rows.nth(0).getByRole('button', { name: /Añadir/ }).click();
+  await expect(page.getByTestId('cart-summary')).toContainText(first);
+  await page.getByTestId('domain-results').locator('li').filter({ hasText: second }).getByRole('button', { name: /Añadir/ }).click();
+  await expect(page.getByTestId('cart-summary')).toContainText(second);
+  // Continuar → «¿Quieres alojamiento?» con un plan para el primer dominio.
+  await page.getByRole('link', { name: 'Continuar' }).click();
+  await page.waitForURL('**/comprar/alojamiento/');
+  await expect(page.getByRole('heading', { name: '¿Quieres alojamiento para tu web?' })).toBeVisible();
+  await page.getByTestId('hosting-offer').getByRole('button', { name: new RegExp(`para ${first.replace(/\./g, '\\.')}`) }).first().click();
+  await page.waitForURL('**/comprar/configurar/');
+  const summary = page.getByTestId('cart-summary');
+  await expect(summary).toContainText(`Registro de ${first}`);
+  await expect(summary).toContainText(`Registro de ${second}`);
+  await expect(page.getByTestId('domain-chosen').first()).toContainText(first);
+  // Se puede seguir: a la cuenta (sin sesión).
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await page.waitForURL('**/comprar/cuenta/');
+});
+
+test('solo dominio: «No, solo el dominio» lleva a la configuración sin alojamiento', async ({ page }) => {
+  await page.goto(`/comprar/dominio/?q=${unique('espiga-solo')}.es`);
+  await page.getByTestId('domain-results').locator('li').first().getByRole('button', { name: /Añadir/ }).click();
+  await page.getByRole('link', { name: 'Continuar' }).click();
+  await page.waitForURL('**/comprar/alojamiento/');
+  await page.getByTestId('skip-hosting').click();
+  await page.waitForURL('**/comprar/configurar/');
+  await expect(page.getByTestId('cart-line')).toHaveCount(1);
+  await expectNoHorizontalScroll(page);
+});

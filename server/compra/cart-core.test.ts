@@ -3,12 +3,14 @@ import { MockBilling } from '../providers/billing/mock';
 import type { CartItem } from '../db/schema';
 import {
   addDomain,
+  addHostingForDomain,
   addProduct,
   buildOrderInput,
   buildQuote,
   canUseCart,
   CartError,
   domainModeOf,
+  domainsWithoutHosting,
   lineKey,
   removeLine,
   sanitizeItems,
@@ -23,6 +25,21 @@ import { availableCycles, pickCycle } from './catalog';
 const b = new MockBilling();
 
 describe('carrito', () => {
+  it('varios dominios y luego alojamiento para uno de ellos (paso «¿Añades alojamiento?»)', () => {
+    let items: CartItem[] = addDomain([], 'register', 'espiga-uno.es');
+    items = addDomain(items, 'register', 'espiga-uno.com');
+    expect(domainsWithoutHosting(items)).toEqual(['espiga-uno.es', 'espiga-uno.com']);
+    items = addHostingForDomain(items, 2, 'annually', 'espiga-uno.es');
+    expect(items[2]).toEqual({ kind: 'product', pid: 2, billingCycle: 'annually', domain: 'espiga-uno.es' });
+    expect(domainModeOf(items, items[2] as ProductLine)).toBe('register');
+    expect(domainsWithoutHosting(items)).toEqual(['espiga-uno.com']);
+    // Ni dos alojamientos para el mismo dominio, ni para un dominio que no está, ni un plan que no es alojamiento.
+    expect(() => addHostingForDomain(items, 1, 'annually', 'espiga-uno.es')).toThrow(CartError);
+    expect(() => addHostingForDomain(items, 1, 'annually', 'otro-demo.es')).toThrow(CartError);
+    expect(() => addHostingForDomain(items, 85, 'monthly', 'espiga-uno.com')).toThrow(CartError);
+  });
+
+
   it('alojamiento + dominio nuevo + complemento, y cambio a dominio propio', () => {
     let items: CartItem[] = addProduct([], 1, 'annually').items;
     const key = lineKey(items[0]!);

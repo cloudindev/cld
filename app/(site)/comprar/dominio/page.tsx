@@ -10,7 +10,7 @@ import { formatMoney } from '@/lib/panel/format';
 import { whmcsDomainCart } from '@/lib/orderLinks';
 import { lineKey } from '@/server/compra/cart-core';
 import { SUGGESTED_TLDS, tldOffer } from '@/server/compra/catalog';
-import { checkDomains, checkoutEnabled, loadTldPricing, type DomainCheck } from '@/server/compra/data';
+import { checkDomains, checkoutBrowseEnabled, loadTldPricing, type DomainCheck } from '@/server/compra/data';
 import { searchCandidates } from '@/server/compra/domain';
 import { readDomainQuery } from '@/server/compra/search';
 import { loadCartView } from '@/server/compra/view';
@@ -33,7 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
   const sp = await searchParams;
   const transfer = one(sp.tipo) === 'transferir' || one(sp.tipo) === 'transferencia';
   const query = (one(sp.q) ?? '').slice(0, 120) || (await readDomainQuery());
-  if (!checkoutEnabled()) return <CheckoutFrame step={0}><CheckoutUnavailable fallbackHref={whmcsDomainCart(query || undefined)} what="tu dominio" /></CheckoutFrame>;
+  if (!checkoutBrowseEnabled()) return <CheckoutFrame step={0}><CheckoutUnavailable fallbackHref={whmcsDomainCart(query || undefined)} what="tu dominio" /></CheckoutFrame>;
 
   const [view, tlds] = await Promise.all([loadCartView(), loadTldPricing().catch(() => [] as TldPrice[])]);
   const sold = tlds.filter(t => (transfer ? t.transferCents : t.registerCents) !== null).map(t => t.tld);
@@ -53,7 +53,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
   const inCart = new Map((view.cart?.items ?? []).flatMap((it, index) => (it.kind === 'domain' ? [[it.domain, { index, key: lineKey(it) }] as const] : [])));
   const aside = (
     <CartSummary quote={view.quote}>
-      {view.quote && view.quote.lines.length > 0 && <Link className={`${s.btn} ${s.btnBlock}`} href="/comprar/configurar/">Continuar</Link>}
+      {view.quote && view.quote.lines.length > 0 && <Link className={`${s.btn} ${s.btnBlock}`} href="/comprar/alojamiento/">Continuar</Link>}
     </CartSummary>
   );
 

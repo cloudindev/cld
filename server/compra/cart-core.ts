@@ -110,6 +110,23 @@ export function setProductDomain(items: readonly CartItem[], index: number, key:
   return addDomain(next, mode, domain);
 }
 
+/**
+ * Paso «¿Añades alojamiento?»: un alojamiento para un dominio que ya está en el carrito (registro o
+ * transferencia). El dominio tiene que estar en el carrito y no tener ya otro alojamiento.
+ */
+export function addHostingForDomain(items: readonly CartItem[], pid: number, cycle: SellableCycle, domain: string): CartItem[] {
+  if (productKind(pid) !== 'hosting') throw new CartError('Ese plan no es un alojamiento.');
+  if (!items.some(it => it.kind === 'domain' && it.domain === domain)) throw new CartError('Ese dominio no está en el carrito.');
+  if (usedByProduct(items, domain, -1)) throw new CartError('Ese dominio ya tiene alojamiento.');
+  assertRoom(items);
+  return [...items, { kind: 'product', pid, billingCycle: cycle, domain }];
+}
+
+/** Dominios sueltos del carrito que todavía no tienen alojamiento (para ofrecérselo). */
+export function domainsWithoutHosting(items: readonly CartItem[]): string[] {
+  return items.flatMap(it => (it.kind === 'domain' && !usedByProduct(items, it.domain, -1) ? [it.domain] : []));
+}
+
 /** Quita una línea. Si es un alojamiento, también sus complementos. */
 export function removeLine(items: readonly CartItem[], index: number, key: string): CartItem[] {
   const item = lineAt(items, index, key);

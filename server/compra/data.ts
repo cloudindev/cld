@@ -12,9 +12,18 @@ import type { ParsedDomain } from './domain';
  * `DomainWhois` de WHMCS de respaldo) y si la compra está activa. Todo pasa por el registro de proveedores.
  */
 
-/** ¿Se puede comprar desde la web? Hace falta escribir en WHMCS (AddClient, AddOrder). */
+/** ¿Se puede hacer el pedido desde la web? Hace falta escribir en WHMCS (AddClient, AddOrder). */
 export function checkoutEnabled(): boolean {
   return billing().writeEnabled;
+}
+
+/**
+ * ¿Se puede buscar dominios, llenar el carrito y configurarlo? Solo lee WHMCS (precios) y el registrador
+ * (disponibilidad) y guarda el carrito en la base de datos, así que no depende de las escrituras: basta con
+ * la base de datos. El pedido (cuenta, revisión y pago) sigue detrás de `checkoutEnabled()`.
+ */
+export function checkoutBrowseEnabled(): boolean {
+  return checkoutEnabled() || Boolean(process.env.DATABASE_URL);
 }
 
 /** Productos que se venden en la web (los que haya en WHMCS de `PURCHASABLE_PIDS`). Una lectura por petición. */

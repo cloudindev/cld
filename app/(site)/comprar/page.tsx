@@ -11,7 +11,7 @@ import { formatMoney } from '@/lib/panel/format';
 import { PLAN_IDS } from '@/lib/whmcs';
 import { CHECKOUT_DOMAIN_SEARCH, whmcsDomainCart, whmcsProductCart } from '@/lib/orderLinks';
 import { availableCycles, CYCLE_LABEL, descriptionLines, monthlyEquivalentCents, pickCycle, productKind } from '@/server/compra/catalog';
-import { checkoutEnabled } from '@/server/compra/data';
+import { checkoutBrowseEnabled } from '@/server/compra/data';
 import { loadCartView } from '@/server/compra/view';
 import type { CatalogProduct } from '@/server/providers/billing/types';
 import { addProductAction } from './actions';
@@ -38,7 +38,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
   }
   const pid = Number(one(sp.pid));
   const wantedCycle = one(sp.billingcycle);
-  if (!checkoutEnabled()) {
+  if (!checkoutBrowseEnabled()) {
     const fallback = Number.isInteger(pid) && pid > 0 ? whmcsProductCart(pid, wantedCycle) : whmcsDomainCart();
     return <CheckoutFrame step={0}><CheckoutUnavailable fallbackHref={fallback} /></CheckoutFrame>;
   }

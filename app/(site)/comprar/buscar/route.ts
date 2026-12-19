@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { whmcsDomainCart } from '@/lib/orderLinks';
-import { checkoutEnabled } from '@/server/compra/data';
+import { checkoutBrowseEnabled } from '@/server/compra/data';
 import { cleanQuery, saveDomainQuery } from '@/server/compra/search';
 import { CrossOriginError } from '@/server/security/origin';
 import { assertSameOrigin } from '@/server/security/request';
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   } catch {
     // Cuerpo no válido: se busca vacío.
   }
-  if (!checkoutEnabled()) return NextResponse.redirect(whmcsDomainCart(query || undefined), { status: 303 });
+  if (!checkoutBrowseEnabled()) return NextResponse.redirect(whmcsDomainCart(query || undefined), { status: 303 });
   await saveDomainQuery(query);
   return NextResponse.redirect(new URL(transfer ? '/comprar/dominio/?tipo=transferir' : '/comprar/dominio/', request.url), { status: 303 });
 }

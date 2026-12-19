@@ -42,6 +42,15 @@ export function newCheckoutEnabled(source: Record<string, string | undefined> = 
   return flag(source.WHMCS_WRITE_ENABLED);
 }
 
+/**
+ * ¿Los buscadores de dominio de la web van a la búsqueda propia (/comprar/dominio/)? Buscar, llenar el
+ * carrito y configurarlo no escribe en WHMCS: basta con la base de datos (carrito). Es la misma regla que
+ * `checkoutBrowseEnabled()` en el servidor; el pedido sigue necesitando `newCheckoutEnabled`.
+ */
+export function newDomainSearchEnabled(source: Record<string, string | undefined> = process.env): boolean {
+  return newCheckoutEnabled(source) || Boolean(source.DATABASE_URL);
+}
+
 export function checkoutProductHref(pid: number, cycle?: string): string {
   return `/comprar/?pid=${pid}${cycle ? `&billingcycle=${encodeURIComponent(cycle)}` : ''}`;
 }
@@ -51,6 +60,39 @@ export const CHECKOUT_DOMAIN_SEARCH = '/comprar/buscar/';
 
 export function whmcsProductCart(pid: number, cycle?: string): string {
   return `${WHMCS_PANEL}/cart.php?a=add&pid=${pid}${cycle ? `&billingcycle=${encodeURIComponent(cycle)}` : ''}`;
+}
+
+/** Alojamiento con su dominio en el carrito de WHMCS (`domainoption`, `sld` y `tld`, como documenta WHMCS). */
+export function whmcsHostingCart(pid: number, cycle: string | undefined, domain: string, option: 'register' | 'transfer' | 'owndomain'): string {
+  const dot = domain.indexOf('.');
+  const q = new URLSearchParams({ a: 'add', pid: String(pid) });
+  if (cycle) q.set('billingcycle', cycle);
+  if (dot > 0) {
+    q.set('domainoption', option);
+    q.set('sld', domain.slice(0, dot));
+    q.set('tld', domain.slice(dot));
+  }
+  return `${WHMCS_PANEL}/cart.php?${q.toString()}`;
+}
+
+/**
+ * Respaldo cuando el pedido todavía no se puede hacer en la web: lleva al carrito de WHMCS con lo primero
+ * del carrito (WHMCS no admite varias líneas por URL). El resto se ve en el resumen de la página.
+ */
+type FallbackItem = { kind: string; pid?: number; billingCycle?: string; domain?: string; action?: string };
+
+export function whmcsFallbackForCart(items: readonly FallbackItem[]): string {
+  const domainLine = (name: string) => items.find(it => it.kind === 'domain' && it.domain === name);
+  const hosting = items.find(it => it.kind === 'product' && it.pid && it.domain);
+  if (hosting?.pid && hosting.domain) {
+    const action = domainLine(hosting.domain)?.action;
+    return whmcsHostingCart(hosting.pid, hosting.billingCycle, hosting.domain, action === 'register' || action === 'transfer' ? action : 'owndomain');
+  }
+  const product = items.find(it => it.kind === 'product' && it.pid);
+  if (product?.pid) return whmcsProductCart(product.pid, product.billingCycle);
+  const domain = items.find(it => it.kind === 'domain' && it.domain);
+  if (domain?.domain) return domain.action === 'transfer' ? `${WHMCS_PANEL}/cart.php?a=add&domain=transfer&query=${encodeURIComponent(domain.domain)}` : whmcsDomainCart(domain.domain);
+  return whmcsDomainCart();
 }
 
 export function whmcsDomainCart(query?: string): string {
@@ -97,7 +139,7 @@ export function orderHref(href: string, enabled = newCheckoutEnabled()): string 
  * Atributos de un formulario de búsqueda de dominios: con la compra nueva va a /comprar/buscar/ en la
  * misma pestaña; si no, se queda como estaba (POST a WHMCS en otra pestaña).
  */
-export function domainSearchForm<T extends { action?: unknown; target?: unknown }>(attrs: T, enabled = newCheckoutEnabled()): T {
+export function domainSearchForm<T extends { action?: unknown; target?: unknown }>(attrs: T, enabled = newDomainSearchEnabled()): T {
   if (!enabled || typeof attrs.action !== 'string' || !isWhmcsDomainSearch(attrs.action)) return attrs;
   const { target: _target, ...rest } = attrs;
   return { ...rest, action: CHECKOUT_DOMAIN_SEARCH, method: 'post' } as unknown as T;

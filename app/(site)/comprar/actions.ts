@@ -7,6 +7,7 @@ import type { CartItem } from '@/server/db/schema';
 import { ensureOpenCart, loadCart } from '@/server/compra/cart';
 import {
   addDomain,
+  addHostingForDomain,
   addProduct,
   buildQuote,
   CartError,
@@ -18,7 +19,7 @@ import {
   setProductDomain,
 } from '@/server/compra/cart-core';
 import { isSellableCycle, pickCycle, productKind, tldOffer } from '@/server/compra/catalog';
-import { checkDomains, checkoutEnabled, loadCatalog, loadTldPricing } from '@/server/compra/data';
+import { checkDomains, checkoutBrowseEnabled, checkoutEnabled, loadCatalog, loadTldPricing } from '@/server/compra/data';
 import { parseDomain, type ParsedDomain } from '@/server/compra/domain';
 import { buyerOf, orderDeps, paymentDeps } from '@/server/compra/order';
 import { confirmCardPayment, placeOrder, startCardPayment } from '@/server/compra/order-core';
@@ -55,7 +56,7 @@ async function ip(): Promise<string> {
 
 /** Cambios del carrito desde formularios sencillos: si algo falla, se vuelve a la página con un aviso. */
 async function mutate(back: string, fn: (items: CartItem[]) => CartItem[] | Promise<CartItem[]>, step: string): Promise<never> {
-  if (!checkoutEnabled()) redirect('/comprar/');
+  if (!checkoutBrowseEnabled()) redirect('/comprar/');
   try {
     await enforceRateLimit('checkoutCart', await ip());
   } catch (error) {
@@ -83,6 +84,18 @@ export async function addProductAction(form: FormData): Promise<void> {
   const cycle = product ? pickCycle(product, parsed.data.billingcycle) : null;
   if (!product || !cycle) redirect('/comprar/');
   await mutate('/comprar/configurar/', items => addProduct(items, product.pid, cycle).items, 'configurar');
+}
+
+/** Paso «¿Añades alojamiento?»: un plan de hosting para un dominio que ya está en el carrito. */
+export async function addHostingForDomainAction(form: FormData): Promise<void> {
+  const parsed = z
+    .object({ pid: z.coerce.number().int().positive(), billingcycle: z.string().max(20), domain: z.string().min(3).max(253) })
+    .safeParse({ pid: text(form.get('pid')), billingcycle: text(form.get('billingcycle')), domain: text(form.get('domain')) });
+  if (!parsed.success || productKind(parsed.data.pid) !== 'hosting') redirect('/comprar/alojamiento/?aviso=cambiado');
+  const product = (await loadCatalog()).find(p => p.pid === parsed.data.pid);
+  const cycle = product ? pickCycle(product, parsed.data.billingcycle) : null;
+  if (!product || !cycle) redirect('/comprar/alojamiento/?aviso=cambiado');
+  await mutate('/comprar/configurar/', items => addHostingForDomain(items, product.pid, cycle, parsed.data.domain), 'configurar');
 }
 
 // ─── paso 2: configuración ─────────────────────────────────────────────────
@@ -146,7 +159,7 @@ async function checkNewDomain(action: 'register' | 'transfer', raw: string): Pro
 }
 
 async function guardState(): Promise<CheckoutFormState | null> {
-  if (!checkoutEnabled()) return { status: 'error', message: DISABLED_MESSAGE, fallbackLink: { label: 'Ir al panel de clientes', href: `${WHMCS_CLIENT_AREA}/cart.php` } };
+  if (!checkoutBrowseEnabled()) return { status: 'error', message: DISABLED_MESSAGE, fallbackLink: { label: 'Ir al panel de clientes', href: `${WHMCS_CLIENT_AREA}/cart.php` } };
   try {
     await enforceRateLimit('checkoutCart', await ip());
   } catch (error) {
@@ -211,12 +224,14 @@ export async function searchDomainAction(form: FormData): Promise<void> {
 
 /** «Continuar»: con todo configurado, a la cuenta (o directamente a la revisión si ya hay sesión). */
 export async function continueAction(): Promise<void> {
-  if (!checkoutEnabled()) redirect('/comprar/');
+  if (!checkoutBrowseEnabled()) redirect('/comprar/');
   const { cart } = await loadCart();
   if (!cart || cart.items.length === 0) redirect('/comprar/');
   const pids = [...new Set(cart.items.flatMap(it => (it.kind === 'product' ? [it.pid] : [])))];
   const [catalog, tlds] = await Promise.all([pids.length ? loadCatalog() : Promise.resolve([]), loadTldPricing()]);
   if (buildQuote(cart.items, catalog, tlds).issues.length > 0) redirect('/comprar/configurar/?aviso=incompleto');
+  // Con las escrituras de WHMCS apagadas, «Tu cuenta» explica cómo terminar el pedido.
+  if (!checkoutEnabled()) redirect('/comprar/cuenta/');
   redirect((await panelContext()) ? '/comprar/revision/' : '/comprar/cuenta/');
 }
 

@@ -12,7 +12,7 @@ import { formatMoney } from '@/lib/panel/format';
 import { whmcsDomainCart } from '@/lib/orderLinks';
 import { domainModeOf, type QuoteLine } from '@/server/compra/cart-core';
 import { availableCycles, CYCLE_LABEL, EXTRA_PIDS, productKind } from '@/server/compra/catalog';
-import { checkoutEnabled } from '@/server/compra/data';
+import { checkoutBrowseEnabled } from '@/server/compra/data';
 import { loadCartView } from '@/server/compra/view';
 import type { CartItem } from '@/server/db/schema';
 import type { CatalogProduct } from '@/server/providers/billing/types';
@@ -25,7 +25,7 @@ export const dynamic = 'force-dynamic';
 // /comprar/configurar/ · paso 2: ciclo de pago, dominio de cada alojamiento y complementos.
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { aviso } = await searchParams;
-  if (!checkoutEnabled()) return <CheckoutFrame step={1}><CheckoutUnavailable fallbackHref={whmcsDomainCart()} what="tus servicios" /></CheckoutFrame>;
+  if (!checkoutBrowseEnabled()) return <CheckoutFrame step={1}><CheckoutUnavailable fallbackHref={whmcsDomainCart()} what="tus servicios" /></CheckoutFrame>;
   const { cart, quote, catalog } = await loadCartView();
   if (!cart || !quote || cart.items.length === 0) {
     return (
