@@ -24,3 +24,6 @@ _inventory/ia
 test-results
 playwright-report
 .dbcheck.mjs
+
+# Copias de los reenviadores con el token puesto (nunca al repositorio)
+*.local.php

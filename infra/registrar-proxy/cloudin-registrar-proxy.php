@@ -15,11 +15,15 @@
  *  4. Sin reintentos ni redirecciones, 20 s, solo IPv4 (el registrador ve la IP autorizada).
  *  5. Devuelve el estado y el cuerpo del registrador sin tocarlos.
  *
- * Instalar: copiar a un vhost con HTTPS del servidor de IP fija y poner en la variable de entorno
- * REGISTRAR_PROXY_TOKEN del vhost el mismo valor que REGISTRAR_PROXY_TOKEN de Vercel (32+ caracteres).
+ * Instalar: copiar a un vhost con HTTPS del servidor de IP fija y poner en PROXY_TOKEN (abajo) el mismo
+ * valor que REGISTRAR_PROXY_TOKEN de Vercel (32+ caracteres), como el reenviador de WHMCS; o dejarlo como
+ * está y definir REGISTRAR_PROXY_TOKEN como variable de entorno del vhost. El token nunca va al repositorio:
+ * la copia con el token puesto se guarda como *.local.php (ignorado por git).
  * Después, en DonDominio: Mi cuenta › API › IPs autorizadas → 54.37.17.20.
  */
 declare(strict_types=1);
+
+const PROXY_TOKEN = 'REPLACE_WITH_REGISTRAR_PROXY_TOKEN';
 
 const ALLOWED = [
     'simple-api.dondominio.net' => '#^/[a-z]+/[a-z]+/$#',
@@ -56,7 +60,9 @@ $started = microtime(true);
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     refuse(405, 'method not allowed');
 }
-$expected = (string) (getenv('REGISTRAR_PROXY_TOKEN') ?: '');
+$expected = PROXY_TOKEN !== 'REPLACE_WITH_REGISTRAR_PROXY_TOKEN'
+    ? PROXY_TOKEN
+    : (string) (getenv('REGISTRAR_PROXY_TOKEN') ?: '');
 if (strlen($expected) < 32) {
     refuse(500, 'not configured');
 }
