@@ -58,6 +58,7 @@ describe('propiedad: un cliente no toca lo de otro', () => {
   });
 
   it('con su propio servicio no puede apuntar a un buzón de otro dominio', async () => {
+    session.reauthAt = new Date();
     const r = await actions.changeMailboxPassword(form({ serviceId: OWN.serviceId, address: `info@${FOREIGN.domain}`, password: 'Clave-Segura-2026' }));
     expect(r).toMatchObject({ status: 'error', message: 'No encontramos ese elemento en este alojamiento.' });
   });
@@ -103,6 +104,9 @@ describe('acciones', () => {
 
   it('alias, reenvío y autorrespuesta', async () => {
     const address = `info@${OWN.domain}`;
+    // Desviar todo el correo a otra dirección da acceso al buzón: pide confirmar la identidad.
+    expect(await actions.updateMailboxForwarding(form({ serviceId: OWN.serviceId, address, enabled: 'on', addresses: 'yo@example.org' }))).toMatchObject({ needsReauth: true });
+    session.reauthAt = new Date();
     expect(await actions.updateMailboxAliases(form({ serviceId: OWN.serviceId, address, aliases: 'hola, ventas, info' }))).toMatchObject({ status: 'ok' });
     expect(await actions.updateMailboxForwarding(form({ serviceId: OWN.serviceId, address, enabled: 'on', addresses: '' }))).toMatchObject({ status: 'error', fieldErrors: { addresses: 'Escribe al menos una dirección.' } });
     expect(await actions.updateMailboxForwarding(form({ serviceId: OWN.serviceId, address, enabled: 'on', addresses: 'yo@example.org' }))).toMatchObject({ status: 'ok' });
@@ -141,6 +145,7 @@ describe('acciones', () => {
   it('con las escrituras apagadas: aviso «todavía no disponible» y auditoría «skipped»', async () => {
     process.env.MOCK_WRITES_DISABLED = 'true';
     resetProviders();
+    session.reauthAt = new Date();
     const r = await actions.createFtpUser(form({ serviceId: OWN.serviceId, login: 'nuevo_ftp', password: 'Clave-Segura-2026', home: '/httpdocs' }));
     expect(r).toMatchObject({ status: 'error', writesDisabled: true });
     expect(audits.at(-1)).toMatchObject({ action: 'webcloud.ftp.crear', result: 'skipped' });

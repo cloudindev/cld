@@ -32,6 +32,14 @@ export function isWritable(s: Pick<Service, 'status'>): boolean {
  * datos o dan acceso completo al alojamiento.
  */
 export const SENSITIVE_ACTIONS = new Set([
+  // Revisión de seguridad 2026-12-19: también las que DAN acceso (leer el correo de un buzón, desviarlo
+  // entero a otra dirección, o entrar por FTP o a una base de datos), no solo las que borran.
+  'webcloud.buzon.contrasena',
+  'webcloud.buzon.reenvio',
+  'webcloud.ftp.crear',
+  'webcloud.ftp.contrasena',
+  'webcloud.bd_usuario.crear',
+  'webcloud.bd_usuario.contrasena',
   'webcloud.buzon.borrar',
   'webcloud.ftp.borrar',
   'webcloud.bd.borrar',
