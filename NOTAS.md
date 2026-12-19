@@ -248,3 +248,20 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
     - **Cuando no está disponible:** sin permisos de WHMCS (hoy), la lista y la ficha lo dicen y enlazan a los tickets del área de clientes de WHMCS y al teléfono 900 433 400. Con `WHMCS_WRITE_ENABLED=false`, en lugar de los formularios sale un aviso con enlace a abrir o ver el ticket en WHMCS (no el aviso estándar, que manda a abrir un ticket). Nunca un botón que no funciona.
     - **Demo:** tickets 701 (respondido, servicio 5101), 702 (cerrado), 704 (respondido, con un mensaje con HTML y un adjunto PNG de Cloudin, dominio asociado) y 705 (esperando respuesta, con adjunto TXT). El 703 es del otro cliente.
     - **Pruebas:** Vitest (`server/soporte/*.test.ts`: reglas, adjuntos, pintado seguro, acciones con los guardas reales y el WHMCS simulado, y el cliente real de WHMCS contra respuestas con la forma de su documentación) y Playwright (`tests/e2e/soporte.spec.ts`: filtros, HTML como texto, descargas, propiedad, origen, abrir con precarga y adjunto, responder, cerrar, validación, 390 px y escrituras apagadas).
+
+49. **Panel: Web Cloud, alojamientos y correo con Plesk (2026-12-19, rama `feat/panel-webcloud`).**
+    - **Alojamientos:** lista (dominio, plan, estado, disco, servidor, renovación) y ficha con pestañas:
+        - **Resumen:** plan, servidor, IP, usuario FTP/SSH, PHP, bases de datos, renovación, consumo, certificado y HTTPS, contraseña del alojamiento (`ModuleChangePw` de WHMCS, acción sensible) y lo que va por ticket (gestor de ficheros, SSH).
+        - **Correo:** buzones (crear, contraseña, tamaño, alias, reenvío, respuesta automática, antispam, borrar), datos IMAP/POP/SMTP y enlace al webmail.
+        - **FTP:** cuentas adicionales (crear, contraseña, borrar) y datos de conexión.
+        - **Bases de datos:** crear y borrar, usuarios (crear, contraseña, borrar); phpMyAdmin por ticket.
+        - **Dominios:** subdominios y alias de dominio; dominio adicional con su web, por ticket.
+        - **Apps:** WordPress con WP Toolkit (lista, versión, actualizar, instalar); otras aplicaciones por ticket.
+        - **Copias:** lista y «hacer una copia ahora»; **restaurar se pide por ticket** con la copia elegida (sobrescribe web y correo).
+        - **Servidor:** versión de PHP y sus ajustes (memoria, tiempo, subida), forzar HTTPS; cron por ticket.
+        - **Seguridad:** certificado Let's Encrypt (dominio, subdominios y alias, con www), carpetas protegidas con contraseña; cortafuegos (ModSecurity) y certificados propios por ticket.
+        - **Consumo:** disco con desglose, tráfico del mes y recursos del plan con sus límites; informe de visitas por ticket.
+    - **Correo:** los planes de solo correo tienen su ficha con los buzones; la lista enlaza también al correo de cada alojamiento.
+    - **Seguridad:** cada acción pasa por sesión → guarda de propiedad del servicio y de su suscripción de Plesk → alojamiento activo (suspendido = solo lectura) → zod → identidad confirmada si es sensible (borrar buzón, FTP, base de datos, usuario o subdominio; contraseña del alojamiento) → límite de uso → Plesk → auditoría. El cliente de Plesk vuelve a comprobar que el buzón, la base de datos, el usuario o el subdominio es de esa suscripción antes de escribir, y que el usuario del sistema coincide con el de WHMCS.
+    - **Lo que funciona hoy solo con el simulado:** todo lo de Plesk. El cliente real está escrito con la documentación de Plesk Obsidian y probado contra un Plesk falso; falta `PLESK_SERVERS` (clave de API de cada uno de los 6 servidores, API remota activada e IP del panel permitida). La contraseña del alojamiento necesita además `ModuleChangePw` en la credencial de WHMCS.
+    - **Tras guardar,** la ficha se recarga entera y enseña el aviso de «hecho»; los enlaces a la ficha de un buzón son `<a>` (ver decisiones).

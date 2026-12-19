@@ -7,6 +7,7 @@ import type {
   HostingCapability,
   HostingOverview,
   HostingProvider,
+  HostingUsage,
   Mailbox,
   MailboxUpdate,
   NewMailboxInput,
@@ -305,6 +306,37 @@ export class MockHosting implements HostingProvider {
     const s = this.write(ref, 'deleteProtectedDirectory');
     this.find(s.protectedDirs, p => p.path === path, 'deleteProtectedDirectory');
     s.protectedDirs = s.protectedDirs.filter(p => p.path !== path);
+  }
+
+  // Área webcloud (2026-12-19): consumo con desglose, a partir de los datos de la suscripción simulada.
+  async usage(ref: SubscriptionRef): Promise<HostingUsage> {
+    const s = this.sub(ref, 'usage');
+    const mail = s.mailboxes.reduce((n, m) => n + (m.usedMb ?? 0), 0);
+    const dbs = s.databases.reduce((n, d) => n + (d.sizeMb ?? 0), 0);
+    const used = s.overview.diskUsedMb ?? 0;
+    const logs = Math.round(used * 0.04);
+    const backups = Math.round(used * 0.1);
+    return {
+      diskUsedMb: s.overview.diskUsedMb,
+      diskLimitMb: s.overview.diskLimitMb,
+      trafficUsedMb: s.overview.trafficUsedMb,
+      trafficLimitMb: s.overview.trafficLimitMb,
+      breakdown: [
+        { key: 'web', usedMb: Math.max(0, used - mail - dbs - logs - backups) },
+        { key: 'mail', usedMb: mail },
+        { key: 'databases', usedMb: dbs },
+        { key: 'logs', usedMb: logs },
+        { key: 'backups', usedMb: backups },
+        { key: 'other', usedMb: 0 },
+      ],
+      resources: [
+        { key: 'mailboxes', used: s.mailboxes.length, limit: s.overview.planName === 'Starter' ? 5 : 50 },
+        { key: 'databases', used: s.databases.length, limit: s.overview.planName === 'Starter' ? 2 : null },
+        { key: 'ftp', used: s.ftp.length, limit: 10 },
+        { key: 'subdomains', used: s.subdomains.length, limit: null },
+        { key: 'aliases', used: s.aliases.length, limit: null },
+      ],
+    };
   }
 
   private sub(ref: SubscriptionRef, action: string): MockSubscription {

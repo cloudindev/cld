@@ -293,3 +293,12 @@ Lista con filtros (`?estado=abiertos|respondidos|cerrados`), conversación, abri
 - **`SUPPORT_DEPARTMENT_IDS`** (opcional): departamentos que se ofrecen al abrir un ticket.
 - **Hoy, con el WHMCS real:** la credencial no tiene permisos de tickets, así que la lista y la ficha dicen que aún no se pueden ver desde aquí y enlazan al área de clientes de WHMCS y al teléfono. Con `WHMCS_WRITE_ENABLED=false`, abrir, responder y cerrar tampoco se ofrecen.
 - **Pruebas:** `npx vitest run server/soporte` y `BASE_URL=… npx playwright test tests/e2e/soporte.spec.ts`. La prueba de escrituras apagadas necesita un servidor con `MOCK_WRITES_DISABLED=true` y `E2E_WRITES_DISABLED=true` al lanzar Playwright.
+
+### Web Cloud: alojamientos y correo (Plesk)
+
+Área `webcloud` (rama `feat/panel-webcloud`). Detalles en NOTAS.md (punto 49) y decisiones en `docs/panel/decisions.md`.
+
+- **Rutas:** `/panel/web-cloud/alojamientos/` (lista) y la ficha `/panel/web-cloud/alojamientos/<id>/` con pestañas Resumen · Correo · FTP · Bases de datos · Dominios · Apps · Copias · Servidor · Seguridad · Consumo; `/panel/web-cloud/correo/` (planes de solo correo y correo de cada alojamiento) y `/panel/web-cloud/correo/<id>/`. Un buzón: `…/correo/buzon/?direccion=info%40dominio.es`.
+- **Código:** cliente real de Plesk en `server/providers/hosting/plesk-*.ts` (REST `/api/v2`, XML `agent.php`, CLI por REST con lista blanca); DNS de Plesk para el área de Dominios en `plesk-dns.ts`; acciones y reglas en `server/webcloud/`; formularios en `components/panel/webcloud/`.
+- **Configuración:** `PLESK_SERVERS='[{"id":<serverid de WHMCS>,"host":"sN.cloudinhosting.com","apiKey":"…","port":8443,"hostnames":["otro nombre en WHMCS"]}]'` y `PLESK_WRITE_ENABLED=true` para escribir. Sin `PLESK_SERVERS` cada sección dice «todavía no disponible» con un ticket. La contraseña del alojamiento usa `ModuleChangePw` de WHMCS (`WHMCS_WRITE_ENABLED`).
+- **Probar:** `npx vitest run server/providers/hosting server/webcloud` y, con el servidor simulado arrancado, `BASE_URL=… npx playwright test tests/e2e/webcloud.spec.ts`.

@@ -24,6 +24,11 @@ export interface SubscriptionRef {
   domain: string;
   /** Usuario del sistema de la suscripción (`username` del servicio), si se conoce. */
   systemUser?: string | null;
+  /**
+   * Nombre del servidor según WHMCS (`serverhostname`). Respaldo para encontrar el servidor en
+   * PLESK_SERVERS si su id no está (área webcloud, 2026-12-19).
+   */
+  serverHostname?: string | null;
 }
 
 export interface HostingOverview {
@@ -138,6 +143,18 @@ export interface ProtectedDirectory {
   users: string[];
 }
 
+/** Consumo del alojamiento (pestaña «Consumo»). Área webcloud, 2026-12-19. */
+export interface HostingUsage {
+  diskUsedMb: number | null;
+  diskLimitMb: number | null;
+  trafficUsedMb: number | null;
+  trafficLimitMb: number | null;
+  /** Desglose del disco por tipo de contenido. */
+  breakdown: { key: 'web' | 'mail' | 'databases' | 'logs' | 'backups' | 'other'; usedMb: number }[];
+  /** Recursos contados con su límite del plan (null = ilimitado o desconocido). */
+  resources: { key: 'mailboxes' | 'databases' | 'ftp' | 'subdomains' | 'aliases'; used: number | null; limit: number | null }[];
+}
+
 export type HostingCapability =
   | 'mail'
   | 'ftp'
@@ -207,4 +224,7 @@ export interface HostingProvider {
   listProtectedDirectories(ref: SubscriptionRef): Promise<ProtectedDirectory[]>;
   createProtectedDirectory(ref: SubscriptionRef, input: { path: string; realm: string; user: string; password: string }): Promise<void>;
   deleteProtectedDirectory(ref: SubscriptionRef, path: string): Promise<void>;
+
+  // consumo (área webcloud, 2026-12-19)
+  usage(ref: SubscriptionRef): Promise<HostingUsage>;
 }
