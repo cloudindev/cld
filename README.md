@@ -252,3 +252,12 @@ npm run whmcs:check                                    # lectura real de un clie
 ```
 
 Las pruebas de la web (`tools/*.mjs` y `node tools/checks.mjs`) usan `http://localhost:3000` o el que indique `BASE_URL`.
+
+### Web Cloud: alojamientos y correo (Plesk)
+
+Área `webcloud` (rama `feat/panel-webcloud`). Detalles en NOTAS.md (punto «Panel: Web Cloud») y decisiones en `docs/panel/decisions.md`.
+
+- **Rutas:** `/panel/web-cloud/alojamientos/` (lista) y la ficha `/panel/web-cloud/alojamientos/<id>/` con pestañas Resumen · Correo · FTP · Bases de datos · Dominios · Apps · Copias · Servidor · Seguridad · Consumo; `/panel/web-cloud/correo/` (planes de solo correo y correo de cada alojamiento) y `/panel/web-cloud/correo/<id>/`. Un buzón: `…/correo/buzon/?direccion=info%40dominio.es`.
+- **Código:** cliente real de Plesk en `server/providers/hosting/plesk-*.ts` (REST `/api/v2`, XML `agent.php`, CLI por REST con lista blanca); DNS de Plesk para el área de Dominios en `plesk-dns.ts`; acciones y reglas en `server/webcloud/`; formularios en `components/panel/webcloud/`.
+- **Configuración:** `PLESK_SERVERS='[{"id":<serverid de WHMCS>,"host":"sN.cloudinhosting.com","apiKey":"…","port":8443,"hostnames":["otro nombre en WHMCS"]}]'` y `PLESK_WRITE_ENABLED=true` para escribir. Sin `PLESK_SERVERS` cada sección dice «todavía no disponible» con un ticket. La contraseña del alojamiento usa `ModuleChangePw` de WHMCS (`WHMCS_WRITE_ENABLED`).
+- **Probar:** `npx vitest run server/providers/hosting server/webcloud` y, con el servidor simulado arrancado, `BASE_URL=… npx playwright test tests/e2e/webcloud.spec.ts`.

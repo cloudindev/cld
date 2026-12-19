@@ -199,3 +199,19 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
     - **Plesk, DonDominio, dinahosting, DNS y Stripe:** interfaces completas y simulados; los clientes reales son esqueletos que responden «no configurado» (no hay credenciales de Cloudin) y los terminan los agentes de Web Cloud, Dominios y Cuenta. La CLI de Plesk ya tiene su lista blanca.
     - **Registrador de cada dominio:** el de WHMCS; si no tiene, se busca en DonDominio y dinahosting; si no aparece, solo lectura y «Abrir ticket». Los dominios nuevos se registran con DonDominio.
     - **Zona DNS según los servidores DNS:** Cloudin → Plesk; DonDominio o dinahosting → su API; otros → solo lectura («DNS externo»).
+47. **Panel: Web Cloud, alojamientos y correo con Plesk (2026-12-19, rama `feat/panel-webcloud`).** El número se ajusta al hacer el merge.
+    - **Alojamientos:** lista (dominio, plan, estado, disco, servidor, renovación) y ficha con pestañas:
+        - **Resumen:** plan, servidor, IP, usuario FTP/SSH, PHP, bases de datos, renovación, consumo, certificado y HTTPS, contraseña del alojamiento (`ModuleChangePw` de WHMCS, acción sensible) y lo que va por ticket (gestor de ficheros, SSH).
+        - **Correo:** buzones (crear, contraseña, tamaño, alias, reenvío, respuesta automática, antispam, borrar), datos IMAP/POP/SMTP y enlace al webmail.
+        - **FTP:** cuentas adicionales (crear, contraseña, borrar) y datos de conexión.
+        - **Bases de datos:** crear y borrar, usuarios (crear, contraseña, borrar); phpMyAdmin por ticket.
+        - **Dominios:** subdominios y alias de dominio; dominio adicional con su web, por ticket.
+        - **Apps:** WordPress con WP Toolkit (lista, versión, actualizar, instalar); otras aplicaciones por ticket.
+        - **Copias:** lista y «hacer una copia ahora»; **restaurar se pide por ticket** con la copia elegida (sobrescribe web y correo).
+        - **Servidor:** versión de PHP y sus ajustes (memoria, tiempo, subida), forzar HTTPS; cron por ticket.
+        - **Seguridad:** certificado Let's Encrypt (dominio, subdominios y alias, con www), carpetas protegidas con contraseña; cortafuegos (ModSecurity) y certificados propios por ticket.
+        - **Consumo:** disco con desglose, tráfico del mes y recursos del plan con sus límites; informe de visitas por ticket.
+    - **Correo:** los planes de solo correo tienen su ficha con los buzones; la lista enlaza también al correo de cada alojamiento.
+    - **Seguridad:** cada acción pasa por sesión → guarda de propiedad del servicio y de su suscripción de Plesk → alojamiento activo (suspendido = solo lectura) → zod → identidad confirmada si es sensible (borrar buzón, FTP, base de datos, usuario o subdominio; contraseña del alojamiento) → límite de uso → Plesk → auditoría. El cliente de Plesk vuelve a comprobar que el buzón, la base de datos, el usuario o el subdominio es de esa suscripción antes de escribir, y que el usuario del sistema coincide con el de WHMCS.
+    - **Lo que funciona hoy solo con el simulado:** todo lo de Plesk. El cliente real está escrito con la documentación de Plesk Obsidian y probado contra un Plesk falso; falta `PLESK_SERVERS` (clave de API de cada uno de los 6 servidores, API remota activada e IP del panel permitida). La contraseña del alojamiento necesita además `ModuleChangePw` en la credencial de WHMCS.
+    - **Tras guardar,** la ficha se recarga entera y enseña el aviso de «hecho»; los enlaces a la ficha de un buzón son `<a>` (ver decisiones).

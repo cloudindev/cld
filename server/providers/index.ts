@@ -8,7 +8,7 @@ import { createRealDns } from './dns/real';
 import { MockDns } from './dns/mock';
 import { resolveDnsKind, type DnsResolution } from './dns/resolve';
 import type { DnsKind, DnsProvider } from './dns/types';
-import { createPleskHosting, parsePleskServers } from './hosting/plesk';
+import { createPleskDns, createPleskHosting, parsePleskServers } from './hosting/plesk';
 import { MockHosting } from './hosting/mock';
 import type { HostingProvider } from './hosting/types';
 import { createStripePayments } from './payment/stripe';
@@ -103,18 +103,25 @@ export function hosting(): HostingProvider {
   if (!r.hosting) {
     const e = env();
     if (isMocked('plesk', e)) r.hosting = new MockHosting({ writeEnabled: mockWrites() });
-    else {
-      let servers: ReturnType<typeof parsePleskServers> = [];
-      try {
-        servers = parsePleskServers(e.PLESK_SERVERS);
-      } catch (error) {
-        log.error('plesk.config', { message: error instanceof Error ? error.message : 'error' });
-      }
-      r.hosting = createPleskHosting({ servers, writeEnabled: e.PLESK_WRITE_ENABLED });
-    }
+    else r.hosting = createPleskHosting({ servers: pleskServers(e), writeEnabled: e.PLESK_WRITE_ENABLED, logger: pleskLogger });
   }
   return r.hosting;
 }
+
+// Área webcloud (2026-12-19): servidores y registro comunes al alojamiento y al DNS de Plesk.
+function pleskServers(e: ServerEnv): ReturnType<typeof parsePleskServers> {
+  try {
+    return parsePleskServers(e.PLESK_SERVERS);
+  } catch (error) {
+    log.error('plesk.config', { message: error instanceof Error ? error.message : 'error' });
+    return [];
+  }
+}
+
+const pleskLogger = {
+  info: (f: Record<string, unknown>) => log.info('plesk.call', f),
+  warn: (f: Record<string, unknown>) => log.warn('plesk.call', f),
+};
 
 // ─── RegistrarProvider ──────────────────────────────────────────────────────
 
@@ -177,7 +184,12 @@ export function dns(kind: DnsKind): DnsProvider {
   const e = env();
   const mocked = kind === 'plesk' ? isMocked('plesk', e) : kind === 'dondominio' ? isMocked('dondominio', e) : kind === 'dinahosting' ? isMocked('dinahosting', e) : e.USE_MOCK_PROVIDERS;
   const writeEnabled = kind === 'plesk' ? e.PLESK_WRITE_ENABLED : e.REGISTRAR_WRITE_ENABLED;
-  const provider = mocked ? new MockDns(kind, { writeEnabled: mockWrites() }) : createRealDns(kind, { writeEnabled, why: 'cliente DNS pendiente de implementar' });
+  // La zona en Plesk la sirve el cliente del área webcloud (hosting/plesk-dns.ts); el resto, dns/real.ts.
+  const provider = mocked
+    ? new MockDns(kind, { writeEnabled: mockWrites() })
+    : kind === 'plesk'
+      ? createPleskDns({ servers: pleskServers(e), writeEnabled, logger: pleskLogger })
+      : createRealDns(kind, { writeEnabled, why: 'cliente DNS pendiente de implementar' });
   r.dns[kind] = provider;
   return provider;
 }
