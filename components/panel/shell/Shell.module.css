@@ -1,0 +1,123 @@
+/* Cáscara del panel: barra superior marina con universos, menú lateral claro y contenido. */
+.root { display: flex; flex-direction: column; min-height: 100vh; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 20px;
+  height: var(--p-topbar-h); padding: 0 20px;
+  background: var(--p-navy); color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; color: #fff; text-decoration: none; }
+.brand img { height: 22px; width: auto; filter: brightness(0) invert(1); }
+.brandTag {
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(0, 252, 239, 0.14); color: var(--p-cyan);
+  font: 600 11px/1.6 var(--font-poppins); letter-spacing: 0.6px; text-transform: uppercase;
+}
+.brand:hover { color: #fff; }
+
+.universes { display: flex; align-items: stretch; height: 100%; gap: 4px; margin-left: 12px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.universes::-webkit-scrollbar { display: none; }
+.universe {
+  position: relative; display: inline-flex; align-items: center; padding: 0 14px;
+  color: rgba(255, 255, 255, 0.78); text-decoration: none; white-space: nowrap;
+  font: 500 14px/1 var(--font-poppins);
+}
+[data-panel] .universe { color: rgba(255, 255, 255, 0.78); }
+[data-panel] .universe:hover { color: #fff; }
+[data-panel] .universe[aria-current='page'] { color: #fff; }
+.universe[aria-current='page']::after {
+  content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+  background: var(--p-cyan);
+}
+
+.actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.iconLink {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 8px;
+  font: 500 13px/1 var(--font-poppins); text-decoration: none;
+}
+[data-panel] .iconLink { color: rgba(255, 255, 255, 0.85); }
+[data-panel] .iconLink:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+.account { position: relative; }
+.accountBtn {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px 0 4px;
+  border: 0; border-radius: 999px; background: transparent; color: #fff; cursor: pointer;
+}
+.accountBtn:hover { background: rgba(255, 255, 255, 0.08); }
+.avatar {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--p-cyan); color: var(--p-navy); font: 700 13px/1 var(--font-poppins);
+}
+.accountName { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px/1 var(--font-poppins); }
+.menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; min-width: 240px; padding: 8px;
+  border: 1px solid var(--p-border); border-radius: var(--p-radius); background: #fff; color: var(--p-text);
+  box-shadow: 0 12px 32px rgba(1, 33, 58, 0.18);
+}
+.menuHead { padding: 8px 10px 10px; border-bottom: 1px solid var(--p-border); margin-bottom: 6px; }
+.menuName { font: 600 14px/1.3 var(--font-poppins); color: var(--p-navy); }
+.menuMeta { font: 400 12px/1.4 var(--font-poppins); color: var(--p-muted); overflow-wrap: anywhere; }
+.menuItem {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px;
+  background: none; text-align: left; font: 400 14px/1.2 var(--font-poppins); cursor: pointer; text-decoration: none;
+}
+[data-panel] .menuItem { color: var(--p-text); }
+[data-panel] .menuItem:hover { background: var(--p-bg); color: var(--p-navy); }
+
+.burger { display: none; width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
+.burger:hover { background: rgba(255, 255, 255, 0.08); }
+
+.body { flex: 1; display: flex; min-height: 0; }
+.side {
+  position: sticky; top: var(--p-topbar-h); align-self: flex-start;
+  width: var(--p-side-w); flex-shrink: 0; height: calc(100vh - var(--p-topbar-h)); overflow-y: auto;
+  padding: 22px 14px; border-right: 1px solid var(--p-border); background: var(--p-surface);
+}
+.sideTitle { margin: 0 10px 10px; font: 700 11px/1.4 var(--font-poppins); letter-spacing: 1px; text-transform: uppercase; color: var(--p-muted); }
+.sideList { display: flex; flex-direction: column; gap: 2px; }
+.sideLink {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px;
+  font: 500 14px/1.2 var(--font-poppins); text-decoration: none; border-left: 3px solid transparent;
+}
+[data-panel] .sideLink { color: var(--p-text); }
+[data-panel] .sideLink:hover { background: var(--p-bg); color: var(--p-navy); }
+[data-panel] .sideLink[aria-current='page'] { background: var(--p-pastel-turq); color: var(--p-navy); border-left-color: var(--p-turq); font-weight: 600; }
+.sideLink svg { flex-shrink: 0; color: var(--p-muted); }
+.sideLink[aria-current='page'] svg { color: var(--p-turq); }
+
+.sideFoot { margin-top: 24px; padding: 14px; border-radius: var(--p-radius); background: var(--p-pastel-lilac); font-size: 13px; }
+.sideFoot strong { display: block; margin-bottom: 4px; color: var(--p-navy); }
+
+.main { flex: 1; min-width: 0; padding: 28px 32px 56px; }
+.mainInner { max-width: 1200px; margin: 0 auto; }
+
+.drawerBackdrop { display: none; }
+
+@media (max-width: 991px) {
+  .universes { display: none; }
+  .accountName { display: none; }
+  .burger { display: inline-grid; place-items: center; }
+  .topbar { padding: 0 12px; gap: 8px; }
+  .side {
+    position: fixed; top: var(--p-topbar-h); left: 0; bottom: 0; z-index: 45; height: auto;
+    width: min(86vw, 320px); transform: translateX(-100%); transition: transform 0.25s ease;
+    box-shadow: 0 0 40px rgba(1, 33, 58, 0.2);
+  }
+  .sideOpen { transform: none; }
+  .drawerBackdrop { display: block; position: fixed; inset: var(--p-topbar-h) 0 0 0; z-index: 44; background: rgba(1, 33, 58, 0.35); border: 0; }
+  .main { padding: 20px 16px 48px; }
+  .mobileUniverses { display: flex; }
+}
+@media (min-width: 992px) {
+  .mobileUniverses { display: none; }
+}
+.mobileUniverses { flex-direction: column; gap: 2px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--p-border); }
+@media (max-width: 480px) {
+  .brandTag { display: none; }
+  .iconLabel { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side { transition: none; }
+}
