@@ -57,7 +57,11 @@ function AccountMenu({ user }: { user: ShellUser }) {
   );
 }
 
-export function PanelShell({ user, children }: { user: ShellUser; children: React.ReactNode }) {
+/**
+ * `itemBadges`: contador opcional junto a un ítem del menú, por su href (p. ej. tickets con respuesta nueva
+ * en «Soporte»). Lo pinta el layout del panel con un componente de servidor dentro de <Suspense>.
+ */
+export function PanelShell({ user, children, itemBadges }: { user: ShellUser; children: React.ReactNode; itemBadges?: Partial<Record<string, React.ReactNode>> }) {
   const pathname = usePathname() ?? '/panel/';
   const current = universeOf(pathname);
   const universe = UNIVERSES.find(u => u.key === current) ?? UNIVERSES[0]!;
@@ -114,6 +118,7 @@ export function PanelShell({ user, children }: { user: ShellUser; children: Reac
                     <Link href={item.href} className={s.sideLink} aria-current={active ? 'page' : undefined}>
                       <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
                       <span>{item.label}</span>
+                      {itemBadges?.[item.href]}
                     </Link>
                   </li>
                 );

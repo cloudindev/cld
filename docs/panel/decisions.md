@@ -104,3 +104,18 @@ Denegados hoy, y que el panel ya usa, por grupo:
 3. Se activa `WHMCS_WRITE_ENABLED=true` acción por acción, con aprobación del propietario.
 
 Sin `ValidateLogin` y `GetUsers`, el acceso real responde «el acceso desde la web todavía se está activando» y enlaza a WHMCS. En modo simulado funciona todo.
+
+## 2026-12-19 · Soporte (rama `feat/panel-soporte`)
+
+1. **Envío por Route Handlers, no Server Actions.** Las Server Actions admiten 1 MB por defecto y los adjuntos llegan a 3 MB. Cambiar `serverActions.bodySizeLimit` en `next.config.ts` habría tocado la base. Cada POST llama a `assertSameOrigin()` y a `requireActionContext()`. Con `Accept: application/json` responde JSON; sin JavaScript, redirige con 303.
+2. **Límites de los adjuntos:** 3 archivos, 2 MB cada uno y 3 MB en total. Tipos: JPG, PNG, GIF, PDF, TXT, LOG y ZIP, comprobando también la firma del contenido. Salen de los 4,5 MB por petición de Vercel y de los 8 MB habituales de `post_max_size` en WHMCS, que recibe el archivo en base64 dentro de un JSON en base64 (unas 1,8 veces el tamaño). Los tipos deben coincidir con «Allowed File Attachment Types» de WHMCS.
+3. **Descarga de adjuntos.** Además de `requireOwnedTicket`, el mensaje y el índice deben ser de ese ticket (`attachmentRequest`). El primer mensaje de `GetTicket` (`replyid` 0) se pide con `type=ticket` y el id del ticket; las respuestas, con `type=reply`. Siempre `Content-Disposition: attachment`, `nosniff` y `Content-Security-Policy: default-src 'none'; sandbox`. Los tipos que no son imagen, PDF, texto o ZIP van como `application/octet-stream`.
+4. **Mensajes como texto.** Se quitan las etiquetas HTML reales, luego se decodifican las entidades y todo se pinta con React como texto. Solo se enlazan las URL http/https.
+5. **Departamentos.** `GetSupportDepartments` con `ignore_dept_assignments` devuelve también los ocultos al cliente, y WHMCS no dice cuáles son. `SUPPORT_DEPARTMENT_IDS` (opcional) limita los que se ofrecen; el servidor rechaza un id que no esté en la lista.
+6. **Contador del menú.** `PanelShell` recibe `itemBadges` (un nodo por href) y el layout pasa `<SupportNavBadge>` dentro de `<Suspense>`. Son tres líneas en ficheros de la base (`PanelShell.tsx` y `app/panel/layout.tsx`), sin cambiar nada de lo que había. Cuenta los tickets «Answered» (respuesta nueva).
+7. **Fallback sin permisos o con escrituras apagadas.** Se enlaza a `supporttickets.php`, `submitticket.php` y `viewticket.php?tid=` del área de clientes (`WHMCS_CLIENT_AREA_URL`) y al teléfono. No se usa `WritesDisabledNotice` porque manda a abrir un ticket.
+8. **Error encontrado en la base (pendiente de «base»).** Next compila las páginas y los Route Handlers en capas distintas, cada una con su copia de `server/providers/errors.ts`. El registro de proveedores vive en `globalThis` y lo crea la primera capa que lo usa. Por eso un `ProviderError` lanzado por ese proveedor no pasa `instanceof` en la otra capa. Visto con `next start`: un `writes_disabled` en un Route Handler salía como error genérico (HTTP 500).
+   - Soporte usa `providerErrorOf()` (`server/soporte/errors.ts`), que lo reconoce por su forma.
+   - Propuesta para «base»: que `isProviderError` haga lo mismo (`name === 'ProviderError'` y `kind` de texto), para que lo aprovechen todas las áreas.
+9. **Lista sin precarga.** Los enlaces de la lista de tickets llevan `prefetch={false}`: cada ficha es un `GetTicket` a WHMCS por el reenviador.
+10. **Datos de demo añadidos** (sin cambiar ids existentes): tickets 704 y 705 del cliente 9001, con adjuntos.

@@ -729,6 +729,28 @@ export class MockBilling implements Billing {
       date: this.dateTime(-1), lastReply: this.dateTime(-1), related: null,
       messages: [{ replyId: 7031, date: this.dateTime(-1), author: 'client', authorName: 'Mario Otro Demo', message: 'Este ticket no debe verlo nadie más.', attachments: [] }],
     });
+
+    // ── área «soporte»: más tickets de la demo (adjuntos y un mensaje con HTML que debe verse como texto) ──
+    const PNG_1PX = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+    const dept = (id: number) => MOCK_DEPARTMENTS.find(d => d.departmentId === id)?.name ?? null;
+    this.tickets.push({
+      ticketId: 704, tid: 'CLD-512077', clientId: 9001, departmentId: 1, departmentName: dept(1), subject: 'Error al pagar en la tienda <b>online</b>', status: 'Answered', priority: 'High',
+      date: this.dateTime(-1), lastReply: this.dateTime(0), related: { kind: 'domain', id: 8101 },
+      messages: [
+        { replyId: 7041, date: this.dateTime(-1), author: 'client', authorName: 'Lucía Martín Demo', message: 'Al pagar sale <img src=x onerror="alert(1)"> y &lt;script&gt;alert(2)&lt;/script&gt;.\nLa página es https://panaderia-espiga-demo.es/tienda/ (os paso captura).', attachments: [] },
+        { replyId: 7042, date: this.dateTime(0), author: 'staff', authorName: 'Soporte Cloudin', message: 'Hola, Lucía:<br />\n\nEra la caché del plugin de pagos. Te adjuntamos la captura de la configuración correcta.', attachments: [{ index: 0, filename: 'configuracion-pagos.png' }] },
+      ],
+      attachmentsData: { '7042:0': { filename: 'configuracion-pagos.png', dataBase64: PNG_1PX } },
+    });
+    this.tickets.push({
+      ticketId: 705, tid: 'CLD-512090', clientId: 9001, departmentId: 3, departmentName: dept(3), subject: 'Presupuesto para una tienda nueva', status: 'Customer-Reply', priority: 'Medium',
+      date: this.dateTime(-8), lastReply: this.dateTime(-7), related: null,
+      messages: [
+        { replyId: 7051, date: this.dateTime(-8), author: 'client', authorName: 'Lucía Martín Demo', message: 'Queremos una tienda con WooCommerce. Os adjunto el listado de productos.', attachments: [{ index: 0, filename: 'productos.txt' }] },
+        { replyId: 7052, date: this.dateTime(-7), author: 'client', authorName: 'Lucía Martín Demo', message: '¿Pudisteis verlo?', attachments: [] },
+      ],
+      attachmentsData: { '7051:0': { filename: 'productos.txt', dataBase64: Buffer.from('Pan de masa madre\nRoscón\n', 'utf8').toString('base64') } },
+    });
   }
 
   private serviceFrom(s: (typeof MOCK_SERVICES)[number]): Service {
