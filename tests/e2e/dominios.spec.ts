@@ -60,7 +60,7 @@ test('zona DNS: añadir y borrar un registro', async ({ page }) => {
   await form.locator('input[name="value"]').fill('192.0.2.77');
   await form.getByRole('button', { name: 'Añadir registro' }).click();
   await expect(page.getByTestId('domain-flash')).toContainText('Registro A añadido');
-  await expect(page.getByRole('row', { name: new RegExp(`A ${host} 192\\.0\\.2\\.77`) })).toBeVisible();
+  await expect(page.getByRole('row', { name: new RegExp(`${host} A 192\\.0\\.2\\.77`) })).toBeVisible();
 
   // Un valor no válido no llega al proveedor y se explica junto al campo.
   await form.locator('input[name="value"]').fill('999.1.1.1');
@@ -69,7 +69,7 @@ test('zona DNS: añadir y borrar un registro', async ({ page }) => {
 
   page.once('dialog', d => d.accept());
   await page.getByTestId(`delete-A-${host}`).getByRole('button', { name: 'Borrar' }).click();
-  await expect(page.getByRole('row', { name: new RegExp(`A ${host} `) })).toHaveCount(0);
+  await expect(page.getByRole('row', { name: new RegExp(`${host} A `) })).toHaveCount(0);
 });
 
 test('código de transferencia: se enseña una vez y no queda en la página', async ({ page }) => {
