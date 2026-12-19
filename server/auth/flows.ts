@@ -37,6 +37,8 @@ export async function loginFlow(raw: unknown): Promise<FlowResult> {
   try {
     await enforceRateLimit('loginIp', meta.ip ?? 'sin-ip');
     await enforceRateLimit('login', `${meta.ip ?? 'sin-ip'}|${email}`);
+    // Por cuenta, venga de la IP que venga (contraseñas probadas desde muchas IPs contra un mismo correo).
+    await enforceRateLimit('loginAccount', email);
   } catch (error) {
     if (error instanceof RateLimitedError) return { kind: 'error', message: error.customerMessage };
     throw error;
@@ -63,21 +65,43 @@ export async function loginFlow(raw: unknown): Promise<FlowResult> {
   }
 
   let clientId: number | null = null;
+  let invitedOnly = false;
   try {
     const links = await b.clientsForUser({ userId: validated.userId, email });
-    clientId = links.find(l => l.isOwner)?.clientId ?? links[0]?.clientId ?? null;
+    // Solo el TITULAR entra en el panel: un usuario invitado en WHMCS 8 tiene permisos limitados (p. ej.
+    // solo tickets) que el panel no sabe aplicar; con `links[0]` tenía acceso total y se quedaba con la
+    // cuenta local (y el 2FA) del titular. Revisión de seguridad 2026-12-19.
+    clientId = links.find(l => l.isOwner)?.clientId ?? null;
+    invitedOnly = clientId === null && links.length > 0;
   } catch (error) {
     log.warn('auth.login_clients_error', { kind: isProviderError(error) ? error.kind : 'unknown' });
     return { kind: 'error', message: UNAVAILABLE };
   }
   if (clientId === null) {
-    await audit({ action: 'auth.login', result: 'failure', detail: 'usuario sin cliente' });
+    await audit({ action: 'auth.login', result: 'failure', detail: invitedOnly ? 'usuario invitado, no titular' : 'usuario sin cliente' });
+    if (invitedOnly) {
+      return {
+        kind: 'error',
+        message: 'Tu usuario tiene acceso a la cuenta de otro titular. De momento este panel solo admite al titular de la cuenta: entra desde el panel de clientes.',
+        fallbackLink: { label: 'Ir al panel de clientes', href: `${WHMCS_CLIENT_AREA}/index.php?rp=/login` },
+      };
+    }
     return { kind: 'error', message: 'Tu usuario no tiene ninguna cuenta de cliente. Escríbenos y lo revisamos.' };
   }
 
   const account = await linkAccount({ source: b.source, whmcsClientId: clientId, whmcsUserId: validated.userId, email });
   await clearRateLimit('login', `${meta.ip ?? 'sin-ip'}|${email}`);
   if (account.disabledAt) return { kind: 'error', message: 'Esta cuenta está desactivada. Escríbenos y lo revisamos.' };
+  // 2FA de WHMCS: el panel no puede comprobar ese código, así que sin el 2FA propio del panel no se entra
+  // solo con la contraseña (sería saltarse la verificación que el cliente activó). Revisión 2026-12-19.
+  if (validated.twoFactorEnabled && !account.totpSecretEnc) {
+    await audit({ accountId: account.id, whmcsClientId: clientId, action: 'auth.login', result: 'denied', detail: '2FA de WHMCS sin 2FA del panel' });
+    return {
+      kind: 'error',
+      message: 'Tienes activada la verificación en dos pasos en el panel de clientes y aquí todavía no podemos comprobar ese código. Entra desde el panel de clientes o, si quieres usar este panel, desactívala allí, entra aquí y actívala en Mi cuenta › Seguridad.',
+      fallbackLink: { label: 'Ir al panel de clientes', href: `${WHMCS_CLIENT_AREA}/index.php?rp=/login` },
+    };
+  }
   if (account.totpSecretEnc) {
     await setPendingMfa(account.id, next, remember);
     await audit({ accountId: account.id, whmcsClientId: clientId, action: 'auth.login.password', result: 'success', detail: 'falta 2FA' });

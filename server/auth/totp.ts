@@ -8,6 +8,8 @@ import { accounts, db, recoveryCodes } from '../db';
 import { env, requireEnv } from '../env';
 import { cookieBase, TOTP_SETUP_COOKIE } from './cookies';
 import { verifyTotpCode } from './totp-core';
+import { enforceRateLimit } from '../security/limits';
+import { RateLimitedError } from '../security/rate-limit';
 
 /**
  * Segundo factor TOTP opcional (copiado de OLA src/server/auth/totp.ts). El secreto se guarda CIFRADO
@@ -61,11 +63,26 @@ export async function generateRecoveryCodes(accountId: string): Promise<string[]
   return codes;
 }
 
+/**
+ * Un código TOTP correcto vale UNA vez: quien lo vea (por encima del hombro, un registro de pulsaciones…)
+ * no puede reutilizarlo en los ~90 s que sigue siendo válido. Se apunta como «límite» de 1 uso por cuenta y
+ * código en la tabla de límites (sin migración). Revisión de seguridad 2026-12-19.
+ */
+async function claimTotpCode(accountId: string, code: string): Promise<boolean> {
+  try {
+    await enforceRateLimit('totpReplay', `${accountId}|${code.replace(/\s/g, '')}`);
+    return true;
+  } catch (error) {
+    if (error instanceof RateLimitedError) return false;
+    throw error;
+  }
+}
+
 /** Acepta un código TOTP o uno de recuperación (de un solo uso). */
 export async function verifySecondFactor(account: { id: string; totpSecretEnc: string | null }, code: string): Promise<boolean> {
   if (!account.totpSecretEnc) return false;
   const secret = decryptSecret(account.totpSecretEnc, requireEnv('AUTH_SECRET'));
-  if (secret && verifyTotpCode(secret, code)) return true;
+  if (secret && verifyTotpCode(secret, code)) return claimTotpCode(account.id, code);
   const normalized = code.trim().toLowerCase();
   if (!/^[a-z2-7]{5}-[a-z2-7]{5}$/.test(normalized)) return false;
   const used = await db()

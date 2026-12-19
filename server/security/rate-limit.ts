@@ -16,6 +16,10 @@ export interface RateLimitRule {
 export const RATE_LIMITS = {
   /** Por IP + email. */
   login: { limit: 8, windowMs: 10 * 60_000 },
+  /** Por email, desde cualquier IP (fuerza bruta repartida). Holgado para no bloquear al titular. */
+  loginAccount: { limit: 30, windowMs: 60 * 60_000 },
+  /** Un código TOTP ya usado no vale otra vez dentro de su ventana (clave: cuenta + código). */
+  totpReplay: { limit: 1, windowMs: 3 * 60_000 },
   /** Por IP, para frenar el relleno de credenciales con muchos emails. */
   loginIp: { limit: 40, windowMs: 10 * 60_000 },
   register: { limit: 5, windowMs: 60 * 60_000 },

@@ -1,6 +1,6 @@
 import 'server-only';
-import { and, eq } from 'drizzle-orm';
-import { accounts, db } from '../db';
+import { and, eq, isNull } from 'drizzle-orm';
+import { accounts, db, recoveryCodes, sessions } from '../db';
 import type { Account } from './session';
 
 /**
@@ -17,11 +17,25 @@ export async function linkAccount(input: { source: 'whmcs' | 'mock'; whmcsClient
     if (existing.email !== email) {
       await db().update(accounts).set({ email: `${existing.id}@reasignado.invalid` }).where(and(eq(accounts.source, input.source), eq(accounts.email, email)));
     }
+    // Otra PERSONA (otro usuario de WHMCS, p. ej. el titular ha cambiado): el 2FA y las sesiones abiertas
+    // eran de la anterior. Se quitan antes de entregarle la cuenta local. Revisión de seguridad 2026-12-19.
+    const otherPerson = identityChanged(existing.whmcsUserId, input.whmcsUserId);
     const updated = await db()
       .update(accounts)
-      .set({ whmcsClientId: input.whmcsClientId, whmcsUserId: input.whmcsUserId, email, displayName: input.displayName ?? existing.displayName, updatedAt: new Date() })
+      .set({
+        whmcsClientId: input.whmcsClientId,
+        whmcsUserId: input.whmcsUserId,
+        email,
+        displayName: input.displayName ?? existing.displayName,
+        updatedAt: new Date(),
+        ...(otherPerson ? { totpSecretEnc: null, totpEnabledAt: null } : {}),
+      })
       .where(eq(accounts.id, existing.id))
       .returning();
+    if (otherPerson) {
+      await db().update(recoveryCodes).set({ usedAt: new Date() }).where(and(eq(recoveryCodes.accountId, existing.id), isNull(recoveryCodes.usedAt)));
+      await db().update(sessions).set({ revokedAt: new Date() }).where(and(eq(sessions.accountId, existing.id), isNull(sessions.revokedAt)));
+    }
     return updated[0]!;
   }
   const inserted = await db()
@@ -29,6 +43,11 @@ export async function linkAccount(input: { source: 'whmcs' | 'mock'; whmcsClient
     .values({ source: input.source, whmcsClientId: input.whmcsClientId, whmcsUserId: input.whmcsUserId, email, displayName: input.displayName ?? null })
     .returning();
   return inserted[0]!;
+}
+
+/** ¿La cuenta local pasa a otra persona? Solo si los dos ids de usuario de WHMCS se conocen y difieren. */
+export function identityChanged(previous: number | null, next: number | null): boolean {
+  return previous !== null && next !== null && previous !== next;
 }
 
 export async function findAccountById(id: string): Promise<Account | null> {
