@@ -54,6 +54,8 @@ export const DONDOMINIO_CAPABILITIES: readonly RegistrarCapability[] = [
   'info', 'availability', 'register', 'transfer', 'renew', 'nameservers', 'lock', 'authcode', 'contacts', 'privacy', 'dnssec', 'glue',
 ];
 
+/** Consultas `domain/check` simultáneas. */
+const CHECK_CONCURRENCY = 4;
 /** Como mucho se consultan estos dominios por llamada a `checkAvailability` (política de uso de DonDominio). */
 export const MAX_CHECKS_PER_CALL = 12;
 
@@ -120,22 +122,33 @@ export class DonDominioRegistrar implements RegistrarProvider {
   }
 
   async checkAvailability(domains: readonly string[]): Promise<DomainAvailabilityResult[]> {
-    const out: DomainAvailabilityResult[] = [];
-    for (const raw of domains.slice(0, MAX_CHECKS_PER_CALL)) {
-      const domain = raw.toLowerCase();
-      try {
-        const r = await this.api.call('domain/check', { domain }, ddCheckSchema);
-        const d = r.domains[0];
-        out.push(d
-          ? { domain, available: d.available, premium: d.premium, costCents: d.available ? toCents(d.price) : null, reason: d.available ? null : 'Registrado' }
-          : { domain, available: false, premium: false, costCents: null, reason: 'Sin respuesta' });
-      } catch (error) {
-        // TLD no soportado o nombre no válido: se informa de ese dominio y se sigue con los demás.
-        if (isProviderError(error) && error.kind === 'api_error') out.push({ domain, available: false, premium: false, costCents: null, reason: 'No se puede registrar' });
-        else throw error;
+    // `domain/check` es de un dominio por llamada y tarda 1-2 s: de CHECK_CONCURRENCY en CHECK_CONCURRENCY
+    // (una búsqueda de 8 pasa de ~12 s a ~3 s), conservando el orden pedido.
+    const list = domains.slice(0, MAX_CHECKS_PER_CALL).map(d => d.toLowerCase());
+    const out: DomainAvailabilityResult[] = new Array(list.length);
+    let next = 0;
+    const worker = async () => {
+      while (next < list.length) {
+        const i = next++;
+        out[i] = await this.checkOne(list[i]!);
       }
-    }
+    };
+    await Promise.all(Array.from({ length: Math.min(CHECK_CONCURRENCY, list.length) }, worker));
     return out;
+  }
+
+  private async checkOne(domain: string): Promise<DomainAvailabilityResult> {
+    try {
+      const r = await this.api.call('domain/check', { domain }, ddCheckSchema);
+      const d = r.domains[0];
+      return d
+        ? { domain, available: d.available, premium: d.premium, costCents: d.available ? toCents(d.price) : null, reason: d.available ? null : 'Registrado' }
+        : { domain, available: false, premium: false, costCents: null, reason: 'Sin respuesta' };
+    } catch (error) {
+      // TLD no soportado o nombre no válido: se informa de ese dominio y se sigue con los demás.
+      if (isProviderError(error) && error.kind === 'api_error') return { domain, available: false, premium: false, costCents: null, reason: 'No se puede registrar' };
+      throw error;
+    }
   }
 
   async checkTransfer(domain: string): Promise<TransferCheckResult> {
