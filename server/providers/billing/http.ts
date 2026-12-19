@@ -16,6 +16,7 @@ import type {
   DomainWhoisContact,
   DomainWhoisInfo,
   InvoiceDetail,
+  InvoicePaymentRecord,
   InvoiceSummary,
   ListInvoicesFilter,
   NewClientInput,
@@ -474,6 +475,31 @@ export class HttpBilling implements Billing {
   async listPaymentGateways(): Promise<PaymentGateway[]> {
     const r = await this.request('GetPaymentMethods', {}, S.getPaymentMethodsSchema, { retry: true });
     return r.paymentmethods.map(m => ({ module: m.module, displayName: m.displayname }));
+  }
+
+  // Cobro de facturas (área «cuenta»). Ninguna de las dos se reintenta: un reintento podría cobrar o
+  // registrar el pago dos veces.
+  async capturePayment(invoiceId: number): Promise<void> {
+    this.assertWrite('CapturePayment');
+    await this.request('CapturePayment', { invoiceid: invoiceId }, S.ackSchema, { retry: false });
+  }
+
+  async addInvoicePayment(input: InvoicePaymentRecord): Promise<void> {
+    this.assertWrite('AddInvoicePayment');
+    await this.request(
+      'AddInvoicePayment',
+      {
+        invoiceid: input.invoiceId,
+        transid: input.transactionId,
+        gateway: input.gateway,
+        date: input.date,
+        amount: centsToDecimal(input.amountCents),
+        fees: input.feesCents === undefined ? undefined : centsToDecimal(input.feesCents),
+        noemail: false,
+      },
+      S.ackSchema,
+      { retry: false },
+    );
   }
 
   // ── catálogo y pedidos ────────────────────────────────────────────────────

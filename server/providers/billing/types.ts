@@ -236,6 +236,22 @@ export interface PaymentGateway {
   displayName: string;
 }
 
+/**
+ * Pago ya cobrado fuera de WHMCS (p. ej. un PaymentIntent de Stripe) que se registra en la factura con
+ * `AddInvoicePayment`. Área «cuenta».
+ */
+export interface InvoicePaymentRecord {
+  invoiceId: number;
+  /** Id de la transacción en la pasarela (`pi_…`). WHMCS lo guarda como `transid`. */
+  transactionId: string;
+  /** Pasarela en formato de sistema de WHMCS (`stripe`). */
+  gateway: string;
+  amountCents: number;
+  feesCents?: number;
+  /** `AAAA-MM-DD hh:mm:ss`. */
+  date: string;
+}
+
 // ─── catálogo y pedidos ──────────────────────────────────────────────────────
 
 export interface ProductPricing {
@@ -578,6 +594,10 @@ export interface Billing {
   deletePayMethod(clientId: number, payMethodId: number): Promise<void>;
   /** `GetPaymentMethods`: pasarelas activas. */
   listPaymentGateways(): Promise<PaymentGateway[]>;
+  /** `CapturePayment`: cobra la factura con la forma de pago guardada (la predeterminada del cliente). Escritura (área «cuenta»). */
+  capturePayment(invoiceId: number): Promise<void>;
+  /** `AddInvoicePayment`: registra un pago ya cobrado fuera de WHMCS (Stripe). Escritura; nunca se reintenta (área «cuenta»). */
+  addInvoicePayment(input: InvoicePaymentRecord): Promise<void>;
 
   // catálogo y pedidos
   /** `GetProducts` (todo el catálogo, o los pid indicados). */

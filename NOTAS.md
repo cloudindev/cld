@@ -199,3 +199,39 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
     - **Plesk, DonDominio, dinahosting, DNS y Stripe:** interfaces completas y simulados; los clientes reales son esqueletos que responden «no configurado» (no hay credenciales de Cloudin) y los terminan los agentes de Web Cloud, Dominios y Cuenta. La CLI de Plesk ya tiene su lista blanca.
     - **Registrador de cada dominio:** el de WHMCS; si no tiene, se busca en DonDominio y dinahosting; si no aparece, solo lectura y «Abrir ticket». Los dominios nuevos se registran con DonDominio.
     - **Zona DNS según los servidores DNS:** Cloudin → Plesk; DonDominio o dinahosting → su API; otros → solo lectura («DNS externo»).
+47. **Panel: cuenta y facturación (2026-12-19, rama `feat/panel-cuenta`).** Inicio del panel salvo Soporte: facturas, pedidos, saldo, formas de pago y mi cuenta. Sustituyen a los «En construcción». Detalle y rutas en el README («Panel: cuenta y facturación»); decisiones en `docs/panel/decisions.md`.
+    - **Facturas:**
+        - lista con filtros por estado (todas, pendientes, pagadas, canceladas) y año, paginada de 20 en 20;
+        - arriba, lo pendiente, las vencidas y el saldo; los borradores no se ven;
+        - en el detalle, conceptos, totales, pagos y «Descargar PDF»: el original de WHMCS si hay acceso de un solo uso, si no, una copia imprimible con los mismos datos.
+    - **Pagar** (solo lo que se puede usar):
+        - saldo a favor;
+        - tarjeta guardada predeterminada;
+        - tarjeta nueva con Stripe Elements (la tarjeta va directa a Stripe; el importe sale siempre de WHMCS y el pago se anota en la factura una sola vez);
+        - transferencia con IBAN, importe y concepto;
+        - como último recurso, la factura en el área de cliente de WHMCS.
+        - Si la factura se domicilia, lo dice.
+    - **Pedidos** con su contenido y su factura. **Saldo:** el saldo a favor, sus movimientos y todos los pagos y devoluciones.
+    - **Formas de pago:**
+        - tarjetas (siempre con Stripe; nunca se ve ni se guarda el número);
+        - cuentas para domiciliación SEPA, con el IBAN validado y la orden aceptada (después solo se ven los 4 últimos dígitos);
+        - marcar como predeterminada y eliminar, con confirmación.
+    - **Mi cuenta,** en tres pestañas:
+        - *Datos de facturación:* NIF/NIE/CIF validado, NIF-IVA europeo comprobado en VIES; el email no se cambia aquí.
+        - *Contactos:* crear, editar y borrar, y qué emails recibe cada uno.
+        - *Seguridad:* cambiar la contraseña (WHMCS envía el enlace), verificación en dos pasos con QR y 8 códigos de recuperación, y sesiones abiertas (cerrar una o todas las demás).
+    - **Seguridad:**
+        - cada acción comprueba que la factura, forma de pago, contacto o pedido es del cliente de la sesión (también dentro de la operación);
+        - lo que cambia datos o formas de pago pide haber confirmado la identidad en los últimos 10 minutos;
+        - límites de uso y auditoría de todo (con el IBAN enmascarado).
+        - Con el interruptor de WHMCS apagado o sin permiso, cada botón lo dice («todavía no disponible» + abrir ticket).
+    - **Tras una acción** la página se recarga entera y el resultado sale como aviso: el refresco por el router se quedaba a veces colgado (decisión 11 del área).
+    - **Hoy, con el WHMCS real:**
+        - funcionan, en lectura, las facturas (lista, detalle, copia imprimible) y los datos de facturación;
+        - pedidos, saldo, formas de pago y contactos esperan permisos de la credencial;
+        - los pagos y cambios esperan `WHMCS_WRITE_ENABLED` y las claves de Stripe de Cloudin.
+    - **Pruebas:**
+        - Vitest en `server/cuenta/` (propiedad entre clientes 9001 y 9002, Stripe por HTTP, VIES, IBAN, NIF, opciones de pago y copia imprimible);
+        - Playwright en `tests/e2e/cuenta.spec.ts` (simulado recién arrancado: los pagos gastan las facturas pendientes de la demo);
+        - lectura real con `npx tsx tools/panel/cuenta-check.ts`.
+

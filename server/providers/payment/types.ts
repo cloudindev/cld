@@ -38,6 +38,14 @@ export interface PaymentIntentResult {
   status: 'requires_payment_method' | 'requires_confirmation' | 'requires_action' | 'processing' | 'succeeded' | 'canceled';
 }
 
+/** Estado de un SetupIntent tras confirmarlo en el navegador (área «cuenta»). */
+export interface SetupIntentStatus {
+  setupIntentId: string;
+  status: 'requires_payment_method' | 'requires_confirmation' | 'requires_action' | 'processing' | 'succeeded' | 'canceled';
+  customerId: string | null;
+  paymentMethodId: string | null;
+}
+
 export interface PaymentProvider {
   readonly name: 'stripe' | 'mock';
   readonly configured: boolean;
@@ -46,4 +54,6 @@ export interface PaymentProvider {
   describePaymentMethod(paymentMethodId: string): Promise<PaymentMethodSummary>;
   createInvoicePayment(input: InvoicePaymentInput): Promise<PaymentIntentResult>;
   getPayment(paymentIntentId: string): Promise<PaymentIntentResult & { amountCents: number; invoiceId: number | null }>;
+  /** Lee un SetupIntent para comprobar, en el servidor, que es del cliente y que terminó bien (área «cuenta»). */
+  getSetupIntent(setupIntentId: string): Promise<SetupIntentStatus>;
 }

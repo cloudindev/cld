@@ -104,3 +104,68 @@ Denegados hoy, y que el panel ya usa, por grupo:
 3. Se activa `WHMCS_WRITE_ENABLED=true` acción por acción, con aprobación del propietario.
 
 Sin `ValidateLogin` y `GetUsers`, el acceso real responde «el acceso desde la web todavía se está activando» y enlaza a WHMCS. En modo simulado funciona todo.
+
+## 2026-12-19 · Cuenta y facturación (rama `feat/panel-cuenta`)
+
+1. **Facturas.**
+   - La lista lee hasta 250 facturas (`GetInvoices`) y filtra y pagina en el servidor (estado y año): WHMCS no filtra por fecha.
+   - Los borradores (`Draft`) no se enseñan, como en el área de cliente de WHMCS.
+   - Funciona hoy con el WHMCS real, en lectura (comprobado con `npx tsx tools/panel/cuenta-check.ts`, sin datos personales).
+2. **PDF.**
+   - Con el permiso `CreateSsoToken` y `WHMCS_WRITE_ENABLED`, «Descargar PDF» abre el PDF original de WHMCS (`dl.php?type=i&id=`) con un acceso de un solo uso.
+   - Si no se puede (hoy, o en la demo), se sirve una **copia imprimible** con los datos de `GetInvoice`: HTML propio, todo escapado y con una CSP estricta. El navegador la guarda como PDF.
+   - El emisor sale del aviso legal de la web.
+3. **Pagar una factura,** de lo más directo a lo menos:
+   1. **Saldo a favor:** `ApplyCredit`, por lo que alcance.
+   2. **Tarjeta guardada predeterminada:** `CapturePayment`. WHMCS no deja elegir la forma de pago por la API: se cobra la predeterminada.
+   3. **Tarjeta nueva con Stripe Elements:**
+      - un PaymentIntent por el pendiente que dice WHMCS;
+      - el navegador confirma;
+      - el servidor relee el PaymentIntent en Stripe, exige que sea de esa factura y esté cobrado, y lo anota con `AddInvoicePayment` (transid = `pi_…`), una sola vez.
+      - **Antes de cobrar se exige `WHMCS_WRITE_ENABLED`:** nunca se cobra algo que luego no se pueda anotar.
+   4. **Transferencia:** datos de `CLOUDIN_BANK_TRANSFER_*`, porque la API no da los de la pasarela `banktransfer`.
+   5. **Área de cliente de WHMCS por SSO:** solo como último recurso (`POST /panel/facturas/<id>/whmcs/`, mismo origen) y nunca en la demo.
+4. **Stripe sin SDK.**
+   - Cliente propio por HTTP en `server/providers/payment/stripe-http.ts`. Sin dependencia nueva: así no cambian el `package-lock` ni el `node_modules` que comparten los worktrees.
+   - Versión fija de la API (`2024-06-20`) y claves de idempotencia en las creaciones.
+   - Un cliente de Stripe por cliente de WHMCS, buscado por `metadata.whmcs_client_id`.
+   - Se añadió `getSetupIntent` al puerto `PaymentProvider` (y a su simulado).
+5. **Tarjetas guardadas en WHMCS.**
+   - `AddPayMethod` de tipo `RemoteCreditCard`, pasarela `stripe`, con `remote_token` = `{"customer":"cus_…","method":"pm_…"}` (formato del módulo de Stripe de WHMCS).
+   - **Pendiente de verificar en un WHMCS de pruebas:** `remote_token` no aparece en la referencia pública de `AddPayMethod`.
+   - El número de tarjeta nunca pasa por Cloudin.
+6. **Cuenta bancaria (SEPA).**
+   - IBAN validado (longitud por país y mod 97) y orden de domiciliación aceptada.
+   - El IBAN va directo a WHMCS. No se guarda en la base de datos, no se registra, y en la auditoría queda enmascarado.
+   - **Aviso para «base»:** el adaptador manda `bank_code` vacío y la referencia de `AddPayMethod` lo marca obligatorio para `BankAccount`. Habrá que mandar el BIC o la entidad cuando se active.
+7. **Datos de facturación.**
+   - `UpdateClient` con NIF/NIE/CIF validado en España.
+   - En otros países de la UE, NIF-IVA con la forma del país y consulta a **VIES** (API REST oficial, 5 s, nunca lanza):
+     - «no existe» bloquea el guardado;
+     - «VIES no responde» guarda y avisa.
+   - Con el WHMCS simulado se usa un VIES simulado (las pruebas no salen a Internet).
+   - El email no se cambia desde aquí: es el de acceso (ticket a Facturación).
+8. **Contraseña.** La API de WHMCS 8 no permite fijar la contraseña de un usuario: `UpdateClient` ya no la admite y `UpdateUser` no tiene ese campo. «Cambiar contraseña» pide a WHMCS su email de cambio (`ResetPassword`).
+9. **2FA y sesiones.**
+   - Se usan las funciones de `server/auth/totp.ts`.
+   - Al activar el 2FA, la sesión actual se marca como verificada (si no, el cliente quedaría fuera al instante).
+   - Desactivarlo o regenerar los códigos pide un código de la aplicación o de recuperación.
+   - Sesiones: lista de las vivas de la cuenta, cerrar una o todas las demás (las consultas filtran siempre por `account_id`).
+10. **Seguridad de las acciones** (`server/cuenta/run.ts`):
+    - confirmación reciente en todo lo que cambia datos de la cuenta o formas de pago;
+    - límites de uso (`sensitive`, `payment`, `vies`, nuevos en `RATE_LIMITS`);
+    - auditoría de éxitos, fallos y omitidos;
+    - el interruptor apagado o un permiso que falta se muestran como «todavía no disponible» con «Abrir ticket»;
+    - las operaciones (`server/cuenta/services.ts`) vuelven a comprobar la propiedad aunque ya pasaron por el guarda.
+    - Guarda propia para pedidos (`server/cuenta/orders.ts`).
+11. **Sin refresco por el router tras una acción.**
+    - Con `revalidatePath` o `router.refresh()`, la actualización de la página actual se quedaba colgada a veces en el navegador (servidor bien, respuesta completa, sin commit).
+    - Pasaba también con `router.refresh()` en `/panel/`.
+    - Las acciones del área recargan la página entera al terminar bien, con el resultado como aviso de un solo uso (`components/panel/cuenta/flash.tsx`).
+    - Lo mismo pasa a veces con la navegación de cliente (`Link`) entre páginas del panel con la máquina cargada: los filtros y el paginador de facturas son enlaces normales (carga completa).
+    - **Conviene que «base» lo revise** en la cáscara (prefetch de los enlaces del menú).
+
+### Permisos de WHMCS que necesita el área (además de los ya listados)
+
+`CapturePayment` y `AddInvoicePayment` (nuevos en el puerto `Billing`), y para el área: `UpdateClient`, `GetContacts`, `AddContact`, `UpdateContact`, `DeleteContact`, `GetPayMethods`, `AddPayMethod`, `UpdatePayMethod`, `DeletePayMethod`, `GetPaymentMethods`, `GetCredits`, `GetTransactions`, `ApplyCredit`, `GetOrders`, `CreateSsoToken` y `ResetPassword`. Comprobado hoy en lectura: `GetPayMethods`, `GetContacts`, `GetOrders`, `GetCredits`, `GetTransactions` y `GetPaymentMethods` responden `permission_denied`.
+
