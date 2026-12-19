@@ -5,6 +5,7 @@ export default function PanelNotFound() {
   return (
     <Card>
       <EmptyState
+        heading
         title="No encontramos esta página"
         text="Puede que la dirección no sea correcta o que este elemento no pertenezca a tu cuenta."
         action={<ButtonLink href="/panel/">Volver al resumen</ButtonLink>}

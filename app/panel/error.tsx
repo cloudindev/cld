@@ -10,6 +10,7 @@ export default function PanelError({ error, reset }: { error: Error & { digest?:
   return (
     <Card>
       <ErrorState
+        heading
         title="Algo ha fallado al cargar esta página"
         message={`Inténtalo de nuevo. Si sigue pasando, abre un ticket${error.digest ? ` e indica el código ${error.digest}` : ''}.`}
         action={<button type="button" className={buttonClass('primary')} onClick={reset}>Reintentar</button>}

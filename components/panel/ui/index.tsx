@@ -108,22 +108,25 @@ export function DataTable<T>({ columns, rows, rowKey, caption }: { columns: Colu
 }
 
 // ─── estados ────────────────────────────────────────────────────────────────
-export function EmptyState({ title, text, action, icon }: { title: string; text?: React.ReactNode; action?: React.ReactNode; icon?: React.ReactNode }) {
+/** `heading`: cuando el estado ocupa toda la página (404, error) su título es el h1 de la página. */
+export function EmptyState({ title, text, action, icon, heading }: { title: string; text?: React.ReactNode; action?: React.ReactNode; icon?: React.ReactNode; heading?: boolean }) {
+  const Title = heading ? 'h1' : 'p';
   return (
     <div className={s.empty}>
       <span className={s.emptyIcon} aria-hidden="true">{icon ?? <Inbox size={26} />}</span>
-      <p className={s.emptyTitle}>{title}</p>
+      <Title className={s.emptyTitle}>{title}</Title>
       {text && <p className={s.emptyText}>{text}</p>}
       {action}
     </div>
   );
 }
 
-export function ErrorState({ title = 'No hemos podido cargar esta información', message, action }: { title?: string; message?: string; action?: React.ReactNode }) {
+export function ErrorState({ title = 'No hemos podido cargar esta información', message, action, heading }: { title?: string; message?: string; action?: React.ReactNode; heading?: boolean }) {
+  const Title = heading ? 'h1' : 'p';
   return (
     <div className={s.empty} role="alert">
       <span className={s.emptyIcon} style={{ background: 'var(--p-danger-bg)', color: 'var(--p-danger)' }} aria-hidden="true"><OctagonAlert size={26} /></span>
-      <p className={s.emptyTitle}>{title}</p>
+      <Title className={s.emptyTitle}>{title}</Title>
       <p className={s.emptyText}>{message ?? 'Puede ser algo temporal. Recarga la página en unos minutos o abre un ticket si sigue pasando.'}</p>
       {action}
     </div>
