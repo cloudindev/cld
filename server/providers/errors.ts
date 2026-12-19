@@ -5,7 +5,9 @@
  * `customerMessage`, en español y sin detalles internos. Ningún error lleva credenciales.
  */
 
-export type ProviderName = 'whmcs' | 'plesk' | 'dondominio' | 'dinahosting' | 'whmcs-registrar' | 'dns' | 'stripe';
+export type ProviderName = 'whmcs' | 'plesk' | 'dondominio' | 'dinahosting' | 'whmcs-registrar' | 'dns' | 'stripe'
+  /** Proveedor de infraestructura de VPS y dedicados (área «baremetal», server/providers/infra/). */
+  | 'infra';
 
 export type ProviderErrorKind =
   /** El proveedor respondió con un error de negocio (dato no válido, acción no permitida…). */

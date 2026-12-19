@@ -1,17 +1,9 @@
 import type { Metadata } from 'next';
-import { UnderConstruction } from '@/components/panel/ui';
+import { ServiceListPage } from '@/components/panel/baremetal/ListPage';
 
-export const metadata: Metadata = { title: "Licencias" };
+export const metadata: Metadata = { title: 'Licencias' };
 
-// /panel/bare-metal/licencias/ · marcador del área «baremetal» (docs/panel/areas.md). La sesión la exige el layout del panel.
+// /panel/bare-metal/licencias/ · lista del área «baremetal» (docs/panel/areas.md). Sesión y cliente en ServiceListPage.
 export default function Page() {
-  return (
-    <UnderConstruction
-      area="baremetal"
-      title="Licencias"
-      intro="Tus licencias de servidor (Plesk y otras)."
-      planned={["Lista con el servidor al que se aplican","Renovación y cancelación"]}
-      crumbs={[{"href":"/panel/bare-metal/vps/","label":"Bare Metal"},{"label":"Licencias"}]}
-    />
-  );
+  return <ServiceListPage route="licencias" />;
 }

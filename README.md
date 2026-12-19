@@ -252,3 +252,19 @@ npm run whmcs:check                                    # lectura real de un clie
 ```
 
 Las pruebas de la web (`tools/*.mjs` y `node tools/checks.mjs`) usan `http://localhost:3000` o el que indique `BASE_URL`.
+
+### Bare Metal y Otros (área «baremetal»)
+
+VPS, servidores dedicados, licencias e IP (`/panel/bare-metal/…`) y servicios de agencia y productos sin módulo (`/panel/otros/`). Detalles en NOTAS.md (punto «Panel: Bare Metal y Otros»).
+
+- **Listas** con estado, IP, vencimiento e importe; lo cancelado o terminado va plegado aparte.
+- **Ficha** (`…/<id>/`) con pestañas: Resumen (datos, características, complementos y facturas del servicio), Gestión (solo VPS y dedicados), Cambiar de plan y Cancelar.
+- **Gestión de la máquina** con `InfraProvider` (`server/providers/infra/`), elegido con `INFRA_PROVIDER`:
+  - `none` (por defecto en producción): no hay API del proveedor de los VPS y dedicados, así que cada gestión es un «Abrir ticket» con el servidor ya elegido;
+  - `mock` (con `USE_MOCK_PROVIDERS=true`): encender, apagar, reiniciar, consola, reinstalar y snapshots en memoria (máquinas 5202 y 5203 de la demo).
+- **Cambio de plan** con `UpgradeProduct` (`calconly` para el precio y pedido con confirmación) y **cancelación** con `AddCancelRequest` (confirmar identidad, motivo y casilla). Las dos detrás de `WHMCS_WRITE_ENABLED`.
+
+```bash
+BASE_URL=http://localhost:3000 npx playwright test tests/e2e/baremetal.spec.ts   # con el servidor simulado
+npx tsx tools/panel/baremetal-check.ts                                           # lectura real de WHMCS: recuentos, sin datos personales
+```

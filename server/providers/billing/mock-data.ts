@@ -135,3 +135,42 @@ export const MOCK_DEPARTMENTS = [
   { departmentId: 2, name: 'Facturación' },
   { departmentId: 3, name: 'Comercial' },
 ] as const;
+
+// ─── área «baremetal» (añadido el 2026-12-19) ─────────────────────────────────
+
+/**
+ * Opciones configurables y campos personalizados de los servicios de Bare Metal de la demo, como los guarda
+ * WHMCS en los productos sin módulo. El «Contraseña root» es FICTICIO y está para comprobar que el panel
+ * nunca enseña un campo con nombre de secreto (server/baremetal/specs.ts y tests/e2e/baremetal.spec.ts).
+ */
+export const MOCK_SERVICE_CONFIG_OPTIONS: Readonly<Record<number, readonly { option: string; value: string }[]>> = {
+  5201: [
+    { option: 'vCPU', value: '2' },
+    { option: 'Memoria RAM', value: '4 GB' },
+    { option: 'Disco SSD', value: '80 GB NVMe' },
+    { option: 'Sistema operativo', value: 'AlmaLinux 9 + Plesk Obsidian' },
+  ],
+  5202: [
+    { option: 'vCPU', value: '2' },
+    { option: 'Memoria RAM', value: '4 GB' },
+    { option: 'Disco', value: '80 GB NVMe' },
+    { option: 'Ubicación', value: 'Madrid' },
+  ],
+  5203: [
+    { option: 'Procesador', value: 'Intel Xeon E-2388G · 8 núcleos' },
+    { option: 'Memoria RAM', value: '32 GB ECC' },
+    { option: 'Almacenamiento', value: '2 × 960 GB SSD (RAID 1)' },
+    { option: 'Ancho de banda', value: '1 Gbps ilimitado' },
+  ],
+};
+
+export const MOCK_SERVICE_CUSTOM_FIELDS: Readonly<Record<number, readonly { name: string; value: string }[]>> = {
+  5202: [
+    { name: 'Contraseña root', value: 'demo-root-no-es-real-7Q' },
+    { name: 'Uso previsto', value: 'Tienda online y API de pedidos' },
+  ],
+  5205: [
+    { name: 'IP de la licencia', value: '192.0.2.50' },
+    { name: 'Clave de licencia', value: 'PLSK.DEMO-NO-REAL-0000' },
+  ],
+};

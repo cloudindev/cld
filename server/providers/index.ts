@@ -21,6 +21,8 @@ import { registrarFromWhmcs, UNKNOWN_REGISTRAR_MESSAGE, type RegistrarResolution
 import { createWhmcsModuleRegistrar } from './registrar/whmcs-module';
 import type { RegistrarProvider } from './registrar/types';
 import { notConfiguredProvider } from './stub';
+import { cachedInfra } from './infra/config';
+import type { InfraProvider } from './infra/types';
 
 /**
  * REGISTRO DE PROVEEDORES: el ÚNICO sitio donde se construyen clientes de WHMCS, Plesk, registradores,
@@ -206,6 +208,16 @@ export function payments(): PaymentProvider {
     r.payments = isMocked('stripe', e) ? new MockPayments() : createStripePayments({ configured: !!e.STRIPE_SECRET_KEY });
   }
   return r.payments;
+}
+
+// ─── InfraProvider (VPS y dedicados; área «baremetal») ─────────────────────
+
+/**
+ * Proveedor de infraestructura de VPS y dedicados: INFRA_PROVIDER = none (por defecto) | mock.
+ * Configuración y caché propias en `infra/config.ts`. Con `none`, toda gestión es un ticket.
+ */
+export function infra(): InfraProvider {
+  return cachedInfra();
 }
 
 // ─── estado (para el README y una futura página interna) ───────────────────

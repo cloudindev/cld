@@ -104,3 +104,17 @@ Denegados hoy, y que el panel ya usa, por grupo:
 3. Se activa `WHMCS_WRITE_ENABLED=true` acción por acción, con aprobación del propietario.
 
 Sin `ValidateLogin` y `GetUsers`, el acceso real responde «el acceso desde la web todavía se está activando» y enlaza a WHMCS. En modo simulado funciona todo.
+
+## 2026-12-19 · Bare Metal y Otros (rama `feat/panel-baremetal`)
+
+1. **Proveedor de infraestructura propio del área.** `InfraProvider` (`server/providers/infra/types.ts`) con encendido, consola, reinstalación y snapshots. Se elige con `INFRA_PROVIDER` (`none` | `mock`), leída en `infra/config.ts` para no tocar `server/env.ts`. Sin valor: `mock` con `USE_MOCK_PROVIDERS=true` y `none` en los demás casos. No hay cliente real: los VPS KVM y dedicados no tienen módulo en WHMCS y no se sabe aún el proveedor ni su API. Con `none`, cada gestión es un ticket.
+2. **`ProviderName` amplía con `infra`** (`server/providers/errors.ts`, una línea) para que los errores de este proveedor sigan el contrato común. `server/providers/index.ts` añade la fábrica `infra()`.
+3. **Qué pide confirmar la identidad:** cancelar un servicio, apagar, abrir la consola, reinstalar, restaurar y borrar snapshots. Reiniciar y crear snapshots solo piden la casilla o el nombre; el cambio de plan, la casilla (genera una factura, no borra nada). Todas auditadas con antes y después; límite `sensitive` para las que piden identidad y `write` para el resto.
+4. **Planes a los que se puede cambiar:** mismo grupo, mismo tipo y misma sección del panel, con precio en el ciclo del servicio. La API de WHMCS no da los «upgrade packages» de cada producto; si WHMCS no admite el cambio, `calconly` lo rechaza. Solo cambios de producto, no de opciones configurables.
+5. **Cancelaciones ya pedidas** se leen del registro de auditoría (`baremetal.service.cancel`, último año): WHMCS no tiene una acción de cliente para listarlas. Con el simulado, en memoria.
+6. **Idempotencia** con la tabla `idempotency_keys` (token por formulario que cambia tras cada respuesta): un doble clic no repite un pedido, una cancelación ni una operación de la máquina. El enlace de la consola no se guarda.
+7. **Sin `revalidatePath` en las acciones del área.** Con el panel transmitido por partes, la respuesta de la acción no terminaba (y `router.refresh()` se cancelaba a veces). Las operaciones de la máquina devuelven el estado nuevo (`InfraOk.live`) y la pantalla lo pinta; cambio de plan y cancelación enseñan su propio resultado.
+8. **Campos personalizados con nombre de secreto** (contraseña de root, clave de licencia, usuario…) nunca se pintan. Recomendación para «base»: filtrarlos también en el adaptador de WHMCS (`toService`), porque hoy llegan al objeto `Service` del servidor.
+9. **Lo anterior, plegado.** En el WHMCS real hay 875 servicios en Otros (563 activos; el resto, cancelados, terminados o completados): las listas enseñan arriba los activos, suspendidos y pendientes, y el resto en «Dados de baja o finalizados».
+
+**Permisos de WHMCS que usa el área** (ya en la lista de arriba): `GetClientsAddons` (comprobado hoy: denegado), `UpgradeProduct` y `AddCancelRequest` (no se prueban porque escriben). Lecturas que ya funcionan: `GetProducts`, `GetClientsProducts`, `GetInvoices`, `GetInvoice`.
