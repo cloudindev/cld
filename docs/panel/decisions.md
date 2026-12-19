@@ -272,3 +272,13 @@ Sin `ValidateLogin` y `GetUsers`, el acceso real responde «el acceso desde la w
 ### Permisos de WHMCS que siguen faltando (todas las áreas)
 
 `ValidateLogin`, `GetUsers`, `AddClient`, `CreateSsoToken`, `ResetPassword`, `UpdateClient`, `GetContacts`, `AddContact`, `UpdateContact`, `DeleteContact`, `GetPayMethods`, `AddPayMethod`, `UpdatePayMethod`, `DeletePayMethod`, `GetPaymentMethods`, `GetCredits`, `GetTransactions`, `ApplyCredit`, `CapturePayment`, `AddInvoicePayment`, `GetOrders`, `AddOrder`, `GetTickets`, `GetTicket`, `GetSupportDepartments`, `OpenTicket`, `AddTicketReply`, `UpdateTicket`, `GetTicketAttachment`, `GetClientsAddons`, `UpgradeProduct`, `ModuleChangePw`, `AddCancelRequest`, `DomainGetNameservers`, `DomainUpdateNameservers`, `DomainGetLockingStatus`, `DomainUpdateLockingStatus`, `DomainRequestEPP`, `DomainGetWhoisInfo`, `DomainUpdateWhoisInfo`, `DomainToggleIdProtect`, `DomainRenew`, `UpdateClientDomain`.
+
+## 2026-12-19 · Revisión de seguridad (rama `feat/panel`)
+
+1. **Estado del dominio antes que el proveedor.** Que el dominio esté en la lista de WHMCS del cliente no basta: una fila pendiente (pedido sin pagar), cancelada, transferida, fraudulenta o caducada puede ser de un dominio que hoy es de otro. Solo `Active`, `Grace` y `Redemption` llegan al registrador o a la zona (`isManageableDomainStatus`, en `registrarFor`/`dnsFor`, así ninguna página ni acción se lo puede saltar). `Expired` queda fuera a propósito: tras el borrado lo puede registrar otro cliente en la misma cuenta de DonDominio. Renovar no depende de esto.
+2. **Solo el titular.** El panel no sabe aplicar los permisos de usuario de WHMCS 8, así que solo entra el usuario titular del cliente (`isOwner`). Los invitados siguen en el área de cliente de WHMCS.
+3. **2FA de WHMCS.** La API no comprueba su código; con `twoFactorEnabled` hace falta el 2FA del panel. Si la cuenta local pasa a otro usuario de WHMCS, se quitan el 2FA y las sesiones del anterior.
+4. **TOTP de un solo uso** con la tabla de límites (`totpReplay`, 1 uso por cuenta y código en 3 minutos): sin migración.
+5. **Plesk:** sin usuario del sistema en el servicio no se gestiona la suscripción (no se puede casar solo por dominio).
+6. **Web Cloud sensibles:** además de borrar, todo lo que da acceso (contraseñas de buzón, FTP y base de datos; altas FTP y de usuarios de base de datos; reenvío del correo).
+7. **No cambia:** el alta sigue diciendo si el correo ya existe (WHMCS `AddClient` lo diría igual; límite de 5 por hora e IP). Pendiente de decidir: comprobar en cada petición que el usuario sigue siendo titular (coste: una llamada a WHMCS por petición) y si los alias de Plesk pueden ser cualquier dominio.

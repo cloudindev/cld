@@ -359,3 +359,13 @@ BASE_URL=http://localhost:3000 npx playwright test tests/e2e/integracion.spec.ts
 ```
 
 **Variables de entorno en Vercel** (nombres; valores solo en `.env.local` y en Vercel): `WHMCS_API_URL`, `WHMCS_IDENTIFIER`, `WHMCS_SECRET`, `WHMCS_PROXY_URL`, `WHMCS_PROXY_TOKEN`, `WHMCS_WRITE_ENABLED`, `WHMCS_CLIENT_AREA_URL` (opcional), `DATABASE_URL`, `AUTH_SECRET`, `APP_URL`; cuando existan: `PLESK_SERVERS`, `PLESK_WRITE_ENABLED`, `DONDOMINIO_API_USER`, `DONDOMINIO_API_PASSWORD`, `DINAHOSTING_USER`, `DINAHOSTING_PASSWORD`, `REGISTRAR_API_LIVE`, `REGISTRAR_WRITE_ENABLED`, `REGISTRAR_PROXY_URL`, `REGISTRAR_PROXY_TOKEN`, `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `CLOUDIN_BANK_TRANSFER_HOLDER`, `CLOUDIN_BANK_TRANSFER_IBAN` (y `…_BANK`, `…_BIC`), `SUPPORT_DEPARTMENT_IDS`, `INFRA_PROVIDER`, `INFRA_WRITE_ENABLED`. `DIRECT_URL` y `SUPABASE_PROJECT_REF` solo hacen falta para migrar. Nunca en producción: `USE_MOCK_PROVIDERS`, `MOCK_*`, `RATE_LIMITS_RELAXED`, `WHMCS_DIRECT`.
+
+### Revisión de seguridad del panel (2026-12-19)
+
+NOTAS.md, punto 54; decisiones en `docs/panel/decisions.md`. Reglas que hay que mantener:
+
+- **Dominios:** solo un dominio activo (o en gracia o redención) llega al registrador o a la zona DNS (`isManageableDomainStatus` en `registrarFor` y `dnsFor`). Uno pendiente, caducado, cancelado o transferido se ve en solo lectura.
+- **Acceso:** solo entra el titular de la cuenta de WHMCS; con el 2FA de WHMCS activo hace falta el 2FA del panel; un código TOTP vale una vez; límite de intentos por IP, por IP + correo y por correo.
+- **Plesk:** el usuario del sistema de la suscripción tiene que coincidir con el del servicio de WHMCS (sin usuario no se gestiona).
+- **Web Cloud:** confirmar la identidad también para cambiar contraseñas de buzón, FTP o base de datos, crear usuarios FTP o de base de datos y desviar el correo.
+- **Pruebas:** `server/security/cross-tenant.test.ts` (el cliente A contra lo del cliente B en cada área), `server/auth/flows.test.ts` y `server/auth/totp.test.ts`.
