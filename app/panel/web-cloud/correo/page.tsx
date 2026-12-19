@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Mail } from 'lucide-react';
-import { buttonClass, Card, DataTable, EmptyState, ErrorState, PageHeader, StatusBadge, uiStyles as s } from '@/components/panel/ui';
+import { buttonClass, Card, DataTable, EmptyState, ErrorState, OpenTicketButton, PageHeader, StatusBadge, uiStyles as s } from '@/components/panel/ui';
 import { formatDate } from '@/lib/panel/format';
 import { requirePanelContext } from '@/server/panel/context';
 import { servicesIn } from '@/server/panel/services';
@@ -30,7 +30,7 @@ export default async function MailListPage() {
       <PageHeader title="Correo" description="Tus buzones de correo profesional: crea direcciones, cambia contraseñas, alias, reenvíos y respuestas automáticas." crumbs={crumbs} />
       <Card title="Planes de correo" flush>
         {plans.length === 0 ? (
-          <EmptyState icon={<Mail size={26} />} title="No tienes planes de solo correo" text="El correo de tus alojamientos está más abajo. Si quieres correo profesional sin web, ábrenos un ticket comercial." />
+          <EmptyState icon={<Mail size={26} />} title="No tienes planes de solo correo" text="El correo de tus alojamientos está más abajo. Si quieres correo profesional sin web, ábrenos un ticket comercial." action={<OpenTicketButton label="Pedir correo profesional" department="comercial" subject="Correo profesional sin alojamiento" small />} />
         ) : (
           <DataTable
             caption="Planes de correo"
