@@ -123,7 +123,7 @@ async function AddonsCard({ clientId, service }: { clientId: number; service: Cl
           columns={[
             { key: 'name', label: 'Complemento', primary: true, render: a => a.name },
             { key: 'status', label: 'Estado', render: a => <StatusBadge status={a.status} /> },
-            { key: 'due', label: 'Vence', render: a => formatDate(a.nextDueDate) },
+            { key: 'due', label: 'Vence', nowrap: true, render: a => formatDate(a.nextDueDate) },
             { key: 'price', label: 'Importe', align: 'right', render: a => <span className={s.nowrap}>{formatMoney(a.recurringCents)}<span className={s.sub}>{billingCycleLabel(a.billingCycle)}</span></span> },
           ]}
         />
@@ -148,8 +148,8 @@ async function InvoicesCard({ clientId, service }: { clientId: number; service: 
           rows={invoices.data}
           rowKey={i => i.invoiceId}
           columns={[
-            { key: 'n', label: 'Factura', primary: true, render: i => <Link href={`/panel/facturas/${i.invoiceId}/`}>{i.invoiceNumber ?? `#${i.invoiceId}`}</Link> },
-            { key: 'date', label: 'Fecha', render: i => formatDate(i.date) },
+            { key: 'n', label: 'Factura', nowrap: true, primary: true, render: i => <Link href={`/panel/facturas/${i.invoiceId}/`}>{i.invoiceNumber ?? `#${i.invoiceId}`}</Link> },
+            { key: 'date', label: 'Fecha', nowrap: true, render: i => formatDate(i.date) },
             { key: 'st', label: 'Estado', render: i => <StatusBadge status={invoiceDisplayStatus(i.status, i.dueDate, today)} /> },
             { key: 'total', label: 'Total', align: 'right', render: i => formatMoney(i.totalCents, i.currencyCode ?? 'EUR') },
           ]}
@@ -203,7 +203,7 @@ export async function OverviewTab({ route, params }: { route: ServiceRoute; para
     <div className={ui.stack}>
       {service.classification.managedBy === 'plesk' && infraKind && (
         <Notice tone="info" title="VPS con Plesk administrado por Cloudin">
-          Nosotros nos encargamos del sistema y de Plesk. Para cualquier cambio en el servidor, abre un ticket desde «¿Necesitas algo más?» y lo hacemos por ti.
+          Nosotros nos encargamos del sistema y de Plesk. Para cualquier cambio en el servidor, abre un ticket desde esta ficha y lo hacemos por ti.
         </Notice>
       )}
       <div className={`${ui.grid} ${ui.grid2}`}>
