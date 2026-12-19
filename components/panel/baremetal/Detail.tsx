@@ -4,7 +4,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { Receipt } from 'lucide-react';
-import { Card, DataTable, DefinitionList, EmptyState, ErrorState, Notice, OpenTicketButton, PageHeader, Skeleton, StatusBadge, uiStyles as ui, WritesDisabledNotice, buttonClass } from '@/components/panel/ui';
+import { ButtonLink, Card, DataTable, DefinitionList, EmptyState, ErrorState, Notice, OpenTicketButton, PageHeader, Skeleton, StatusBadge, uiStyles as ui, WritesDisabledNotice, buttonClass } from '@/components/panel/ui';
 import { TabNav } from '@/components/panel/ui/TabNav';
 import { billingCycleLabel, daysUntil, formatDate, formatMoney, relativeDays } from '@/lib/panel/format';
 import { invoiceDisplayStatus } from '@/lib/panel/status';
@@ -203,7 +203,7 @@ export async function OverviewTab({ route, params }: { route: ServiceRoute; para
     <div className={ui.stack}>
       {service.classification.managedBy === 'plesk' && infraKind && (
         <Notice tone="info" title="VPS con Plesk administrado por Cloudin">
-          Nosotros nos encargamos del sistema y de Plesk. Para cualquier cambio en el servidor, abre un ticket desde esta ficha y lo hacemos por ti.
+          Nosotros nos encargamos del sistema y de Plesk. Para cualquier cambio en el servidor, abre un ticket desde la pestaña «Gestión» y lo hacemos por ti.
         </Notice>
       )}
       <div className={`${ui.grid} ${ui.grid2}`}>
@@ -238,7 +238,13 @@ export async function OverviewTab({ route, params }: { route: ServiceRoute; para
         <InvoicesCard clientId={ctx.clientId} service={service} />
       </Suspense>
       {!infraKind && <ManualTasksCard route={route} service={service} />}
-      {infraKind && !server && <ManualTasksCard route={route} service={service} title="Gestión del servidor" />}
+      {infraKind && !server && (
+        // Las gestiones por ticket están en la pestaña «Gestión»; aquí solo el acceso, para no repetirlas.
+        <Card title="Gestión del servidor">
+          <p className={ui.muted} style={{ margin: '0 0 14px' }}>Reiniciar, reinstalar, snapshots, DNS inverso, cortafuegos o más recursos: elige lo que necesitas y abrimos el ticket con el servidor ya indicado.</p>
+          <ButtonLink href={detailHref(route, service.serviceId, 'gestion')} variant="secondary">Ver las gestiones</ButtonLink>
+        </Card>
+      )}
     </div>
   );
 }
