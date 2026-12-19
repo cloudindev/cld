@@ -163,7 +163,7 @@ export const needs = {
 
 /* ---------- Casos de éxito (RevSlider slider-7, carrusel de 3 diapositivas) ---------- */
 export const portfolio = {
-  eyebrow: '20 AÑOS CAMBIANDO LAS REGLAS',
+  eyebrow: 'DOS DÉCADAS ROMPIENDO MOLDES',
   title: ['Y LOS MEJORES ', 'CLIENTES ', 'DEL MUNDO'],
   // Cada diapositiva: 4 (o 3) imágenes en dos columnas.
   slides: [

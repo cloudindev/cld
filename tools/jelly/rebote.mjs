@@ -15,7 +15,7 @@ const OUT = [700, 40];   // fuera del bloque de tarjetas
 
 async function open(ctxOpts, tag) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...ctxOpts });
-  await ctx.route('**/video/hero-cloudin.mp4', r => r.abort());   // el vídeo hero no hace falta aquí
+  await ctx.route('**/video/hero-*.mp4*', r => r.abort());   // el vídeo hero no hace falta aquí
   const p = await ctx.newPage();
   p.on('pageerror', e => errors.push(`${tag}: ${e.message}`));
   p.on('console', m => { if (m.type() === 'error' && !/google|olabrain|Failed to load resource|RSC payload/i.test(m.text())) errors.push(`${tag}: ${m.text()}`); });
