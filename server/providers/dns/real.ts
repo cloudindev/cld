@@ -1,19 +1,19 @@
 import { env } from '../../env';
 import { log } from '../../log';
-import { parsePleskServers } from '../hosting/plesk';
+import { createPleskDns, parsePleskServers } from '../hosting/plesk';
 import { dinahostingConfigFromEnv } from '../registrar/dinahosting';
 import { donDominioConfigFromEnv } from '../registrar/dondominio';
 import { registrarApiLive } from '../registrar/form-transport';
 import { notConfiguredProvider } from '../stub';
 import { DINAHOSTING_DNS_CAPABILITIES, DinahostingDns } from './dinahosting-dns';
 import { DONDOMINIO_DNS_CAPABILITIES, DonDominioDns } from './dondominio-dns';
-import { PLESK_DNS_CAPABILITIES, PleskDns } from './plesk-dns';
+import { PLESK_DNS_CAPABILITIES } from './plesk-dns';
 import { EXTERNAL_DNS_CAPABILITIES, PublicDns } from './public-dns';
 import type { DnsCapability, DnsKind, DnsProvider } from './types';
 
 /**
  * Clientes reales de DNS (área «dominios»):
- *  - plesk: REST v2 del servidor Plesk que tiene la zona (plesk-dns.ts), con PLESK_SERVERS;
+ *  - plesk: el cliente de Web Cloud (hosting/plesk-dns.ts), con PLESK_SERVERS; el registro lo crea con su logger;
  *  - dondominio: módulo `service` de DonDominio (dondominio-dns.ts);
  *  - dinahosting: `Domain_Zone_*`, `Domain_Redirection_*`, `Domain_Parking_*` (dinahosting-dns.ts);
  *  - external: DNS público, solo lectura (public-dns.ts). Funciona sin credenciales.
@@ -39,7 +39,7 @@ export function createRealDns(kind: DnsKind, options: { writeEnabled: boolean; w
     } catch (error) {
       log.error('plesk_dns.config', { message: error instanceof Error ? error.message : 'error' });
     }
-    return servers.length === 0 ? notConfigured('faltan PLESK_SERVERS') : new PleskDns({ servers, writeEnabled: options.writeEnabled });
+    return servers.length === 0 ? notConfigured('faltan PLESK_SERVERS') : createPleskDns({ servers, writeEnabled: options.writeEnabled });
   }
 
   if (!registrarApiLive()) return notConfigured('REGISTRAR_API_LIVE apagado');

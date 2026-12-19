@@ -18,7 +18,7 @@ const config = [
   {
     // Entre la web pública y el panel se navega con <a> (carga completa) a propósito: así el panel no hereda
     // Google Analytics ni Olabrain de la web (docs/panel/decisions.md, 2026-12-19).
-    files: ['components/layout/AccountButton.tsx', 'components/panel/**', 'app/panel/**'],
+    files: ['components/layout/AccountButton.tsx', 'components/panel/**', 'app/panel/**', 'components/compra/**', 'app/(site)/comprar/**'],
     rules: { '@next/next/no-html-link-for-pages': 'off' },
   },
 ];

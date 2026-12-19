@@ -11,6 +11,7 @@ import { buyerOf, paymentDeps } from '@/server/compra/order';
 import { orderInvoice } from '@/server/compra/order-core';
 import { payments } from '@/server/providers';
 import type { InvoiceDetail } from '@/server/providers/billing/types';
+import { ticketLink } from '@/components/panel/soporte/ticket-link';
 
 export const metadata: Metadata = { title: { absolute: '¡Pedido recibido! | Cloudin' }, robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
@@ -28,8 +29,7 @@ export default async function Page() {
           <p className={s.lead}>La conexión con nuestro sistema de facturación se cortó al enviarlo. No lo repitas: en unos minutos revisa tus pedidos o abre un ticket y lo comprobamos por ti.</p>
           <div className={s.actions} style={{ marginTop: 18 }}>
             <a className={s.btn} href="/panel/pedidos/">Ver mis pedidos</a>
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- al panel con <a>: no hereda los scripts de la web */}
-            <a className={s.btnGhost} href="/panel/soporte/nuevo/?departamento=facturacion&asunto=Pedido%20sin%20confirmar">Abrir un ticket</a>
+            <a className={s.btnGhost} href={ticketLink({ department: 'facturacion', subject: 'Pedido sin confirmar' })}>Abrir un ticket</a>
           </div>
         </section>
       </CheckoutFrame>

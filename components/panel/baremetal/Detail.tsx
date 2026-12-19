@@ -4,7 +4,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { Receipt } from 'lucide-react';
-import { Card, DataTable, DefinitionList, EmptyState, ErrorState, Notice, OpenTicketButton, openTicketHref, PageHeader, Skeleton, StatusBadge, uiStyles as ui, WritesDisabledNotice, buttonClass } from '@/components/panel/ui';
+import { Card, DataTable, DefinitionList, EmptyState, ErrorState, Notice, OpenTicketButton, PageHeader, Skeleton, StatusBadge, uiStyles as ui, WritesDisabledNotice, buttonClass } from '@/components/panel/ui';
 import { TabNav } from '@/components/panel/ui/TabNav';
 import { billingCycleLabel, daysUntil, formatDate, formatMoney, relativeDays } from '@/lib/panel/format';
 import { invoiceDisplayStatus } from '@/lib/panel/status';
@@ -22,6 +22,7 @@ import { CancelForm } from './CancelForm';
 import { InfraControls } from './InfraControls';
 import { UpgradeForm } from './UpgradeForm';
 import s from './baremetal.module.css';
+import { ticketLink } from '@/components/panel/soporte/ticket-link';
 
 type Params = Promise<{ id: string }>;
 
@@ -98,7 +99,7 @@ function ManualTasksCard({ route, service, withInfra = [], title = '¿Necesitas 
           <li key={t.title} className={s.task}>
             <p className={s.taskTitle}>{t.title}</p>
             <p className={s.taskText}>{t.description}</p>
-            <Link className={buttonClass('secondary', true)} href={openTicketHref({ serviceId: service.serviceId, subject: t.subject, department: t.department })}>Abrir ticket</Link>
+            <Link className={buttonClass('secondary', true)} href={ticketLink({ serviceId: service.serviceId, subject: t.subject, department: t.department })}>Abrir ticket</Link>
           </li>
         ))}
       </ul>
@@ -353,7 +354,7 @@ export async function CancelTab({ route, params }: { route: ServiceRoute; params
     <div className={ui.stack}>
       {pending ? (
         <Notice tone="info" title="Cancelación solicitada">
-          Ya nos has pedido la cancelación de este servicio el {formatDate(pending.requestedAt)} ({CANCELLATION_TYPE_LABEL[pending.type].toLowerCase()}). La estamos tramitando. Si quieres anularla, <Link href={openTicketHref({ serviceId: service.serviceId, subject: `Anular la cancelación · ${name}`, department: 'facturacion' })}>abre un ticket</Link>.
+          Ya nos has pedido la cancelación de este servicio el {formatDate(pending.requestedAt)} ({CANCELLATION_TYPE_LABEL[pending.type].toLowerCase()}). La estamos tramitando. Si quieres anularla, <Link href={ticketLink({ serviceId: service.serviceId, subject: `Anular la cancelación · ${name}`, department: 'facturacion' })}>abre un ticket</Link>.
         </Notice>
       ) : !eligibility.ok ? (
         <Card><EmptyState title="No hace falta cancelar" text={eligibility.reason} /></Card>

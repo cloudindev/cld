@@ -335,7 +335,8 @@ describe('DNS de Plesk', () => {
     expect(r[0]!.readOnly).toBe(true);
     expect(r.find(x => x.type === 'MX')!.priority).toBe(10);
     expect(relativeHost('www.a.es.', 'a.es')).toBe('www');
-    expect(toPleskRecord({ type: 'MX', host: '@', value: 'mx.a.es', ttl: 3600, priority: 5 })).toEqual({ type: 'MX', host: '', value: 'mx.a.es', opt: '5', ttl: 3600 });
+    expect(toPleskRecord({ type: 'MX', host: '@', value: 'mx.a.es', ttl: 3600, priority: 5 }, 'a.es')).toEqual({ type: 'MX', host: 'a.es.', value: 'mx.a.es.', opt: '5', ttl: 3600 });
+    expect(toPleskRecord({ type: 'SRV', host: '_sip._tls', value: '1 443 sip.example.net', ttl: 3600, priority: 100 }, 'a.es')).toMatchObject({ host: '_sip._tls.a.es.', value: 'sip.example.net.', opt: '100 1 443' });
   });
   it('no borra un registro de otra zona (los ids son de todo el servidor) ni los NS', async () => {
     const { d, fake } = dns();
@@ -351,6 +352,7 @@ describe('DNS de Plesk', () => {
   });
   it('zona en ningún servidor: not_found; escrituras apagadas: no llama', async () => {
     await expect(dns().d.listRecords('otra-zona.es')).rejects.toMatchObject({ kind: 'not_found' });
+    await expect(dns().d.listRecords('x.es/../../api')).rejects.toMatchObject({ kind: 'not_found' });
     const { d, fake } = dns(false);
     await expect(d.addRecord(REF.domain, { type: 'TXT', host: '@', value: 'x', ttl: 300 })).rejects.toMatchObject({ kind: 'writes_disabled' });
     expect(fake.calls).toHaveLength(0);

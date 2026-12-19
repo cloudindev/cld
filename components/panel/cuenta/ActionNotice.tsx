@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { ButtonLink, Notice } from '@/components/panel/ui';
 import { confirmHref, type ActionState } from '@/server/cuenta/state';
+import { ticketLink } from '@/components/panel/soporte/ticket-link';
 
 /**
  * Respuesta de una Server Action del área «cuenta»: hecho, error, «todavía no disponible» (interruptor o
@@ -17,7 +18,7 @@ export function ActionNotice<T>({ state }: { state: ActionState<T> }) {
     return (
       <Notice tone="warning" title="Todavía no disponible desde el panel">
         <p style={{ margin: '0 0 8px' }}>{state.message}</p>
-        <ButtonLink href="/panel/soporte/nuevo/?departamento=facturacion" variant="secondary" small>Abrir ticket</ButtonLink>
+        <ButtonLink href={ticketLink({ department: 'facturacion' })} variant="secondary" small>Abrir ticket</ButtonLink>
       </Notice>
     );
   }

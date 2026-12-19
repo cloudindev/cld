@@ -5,7 +5,7 @@ import { buttonClass, ButtonLink, Card, DataTable, EmptyState, ErrorState, Notic
 import { daysUntil, formatDate, formatMoney, relativeDays } from '@/lib/panel/format';
 import { invoiceDisplayStatus } from '@/lib/panel/status';
 import { requirePanelContext } from '@/server/panel/context';
-import { DAYS_AHEAD, loadSummary, UNIVERSE_HREF } from '@/server/panel/summary';
+import { DAYS_AHEAD, loadSummary, universeHref, universeSections, type SectionLink } from '@/server/panel/summary';
 
 export const metadata: Metadata = { title: 'Resumen' };
 
@@ -109,19 +109,29 @@ export default async function PanelHome() {
         {!sum.services.ok ? (
           <ErrorState message={sum.services.message} />
         ) : (
-          <div className={`${s.grid} ${s.grid4}`}>
-            <Stat label="Bare Metal" value={sum.services.data.byUniverse['bare-metal']} hint="VPS, dedicados, licencias e IP" href={UNIVERSE_HREF['bare-metal']} />
-            <Stat label="Web Cloud" value={sum.services.data.byUniverse['web-cloud']} hint="Alojamientos y correo" href={UNIVERSE_HREF['web-cloud']} />
-            <Stat label="Dominios" value={sum.domains.ok ? sum.domains.data.active : '—'} hint={sum.domains.ok && sum.domains.data.expiringSoon > 0 ? `${sum.domains.data.expiringSoon} vencen pronto` : 'Registrados con nosotros'} href="/panel/dominios/" />
-            <Stat label="Otros" value={sum.services.data.byUniverse.otros} hint="Servicios de agencia y más" href={UNIVERSE_HREF.otros} />
-          </div>
+          <>
+            <div className={`${s.grid} ${s.grid4}`}>
+              <Stat label="Bare Metal" value={sum.services.data.byUniverse['bare-metal']} hint="VPS, dedicados, licencias e IP" href={universeHref('bare-metal', sum.services.data.bySection)} />
+              <Stat label="Web Cloud" value={sum.services.data.byUniverse['web-cloud']} hint="Alojamientos y correo" href={universeHref('web-cloud', sum.services.data.bySection)} />
+              <Stat label="Dominios" value={sum.domains.ok ? sum.domains.data.active : '—'} hint={sum.domains.ok && sum.domains.data.expiringSoon > 0 ? `${sum.domains.data.expiringSoon} vencen pronto` : 'Registrados con nosotros'} href="/panel/dominios/" />
+              <Stat label="Otros" value={sum.services.data.byUniverse.otros} hint="Servicios de agencia y más" href={universeHref('otros', sum.services.data.bySection)} />
+            </div>
+            <SectionLinks
+              links={[
+                ...universeSections(sum.services.data.bySection)['bare-metal'],
+                ...universeSections(sum.services.data.bySection)['web-cloud'],
+                { label: 'Dominios', href: '/panel/dominios/', count: sum.domains.ok ? sum.domains.data.active : 0 },
+                ...universeSections(sum.services.data.bySection).otros,
+              ]}
+            />
+          </>
         )}
       </Card>
 
       <div className={`${s.grid} ${s.grid3}`}>
         <Card title="Contratar">
           <p className={s.muted} style={{ marginBottom: 14 }}>Hosting, VPS y dominios con el mismo panel.</p>
-          <a href="/hosting/" className={buttonClass('secondary')}><ShoppingCart size={16} aria-hidden="true" /> Ver planes</a>
+          <a href="/comprar/" className={buttonClass('secondary')}><ShoppingCart size={16} aria-hidden="true" /> Contratar</a>
         </Card>
         <Card title="Datos de facturación">
           <p className={s.muted} style={{ marginBottom: 14 }}>Revisa la dirección y el NIF que salen en tus facturas.</p>
@@ -133,5 +143,18 @@ export default async function PanelHome() {
         </Card>
       </div>
     </div>
+  );
+}
+
+/** Accesos directos a cada lista con su número (solo las que tienen algo). */
+function SectionLinks({ links }: { links: SectionLink[] }) {
+  const shown = links.filter(l => l.count > 0);
+  if (shown.length === 0) return <p className={s.muted} style={{ marginTop: 14 }}>Todavía no tienes servicios. <a href="/comprar/">Contrata el primero</a>.</p>;
+  return (
+    <nav aria-label="Ir a mis servicios" style={{ marginTop: 14, display: 'flex', flexWrap: 'wrap', gap: '6px 16px' }}>
+      {shown.map(l => (
+        <Link key={l.href} href={l.href}>{l.label} ({l.count})</Link>
+      ))}
+    </nav>
   );
 }

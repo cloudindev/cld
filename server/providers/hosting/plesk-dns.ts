@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { notConfigured, ProviderError, unsupported, writesDisabled } from '../errors';
-import type { DnsCapability, DnsProvider, DnsRecord, DnsRecordType, MailForward, NewDnsRecord, WebRedirect } from '../dns/types';
-import { DNS_RECORD_TYPES } from '../dns/types';
+import type { DnsCapability, DnsProvider, DnsRecord, MailForward, NewDnsRecord, WebRedirect } from '../dns/types';
+import { toRelativeHost } from '../dns/names';
+import { pleskToRecord, recordToPlesk } from '../dns/plesk-dns';
 import type { PleskServer } from './plesk-config';
 import { PleskTransport, xmlOk, type PleskLogger } from './plesk-transport';
 import { packet, textAt, xml } from './plesk-xml';
@@ -24,45 +25,28 @@ import { packet, textAt, xml } from './plesk-xml';
 
 export const PLESK_DNS_CAPABILITIES: readonly DnsCapability[] = ['records', 'reset'];
 
-const recordRow = z.object({ id: z.coerce.number(), type: z.string(), host: z.string(), value: z.string(), opt: z.string().nullable().optional(), ttl: z.coerce.number().nullable().optional() }).passthrough();
+const recordRow = z.object({ id: z.coerce.number(), type: z.string(), host: z.string(), value: z.string(), opt: z.union([z.string(), z.number()]).nullable().optional(), ttl: z.union([z.string(), z.number()]).nullable().optional() }).passthrough();
 const domainRow = z.object({ id: z.coerce.number(), name: z.string() }).passthrough();
 
 const ZONE_TTL_MS = 10 * 60_000;
-
-function stripDot(s: string): string {
-  return s.trim().replace(/\.$/, '');
-}
+const ZONE_RE = /^(?=.{3,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/;
 
 /** `www.ejemplo.es.` en la zona `ejemplo.es` → `www`; el ápice → `@`. */
 export function relativeHost(host: string, zone: string): string {
-  const h = stripDot(host).toLowerCase();
-  const z = zone.toLowerCase();
-  if (h === '' || h === z) return '@';
-  return h.endsWith(`.${z}`) ? h.slice(0, -(z.length + 1)) : h;
+  return toRelativeHost(host, zone);
 }
 
+/**
+ * Registro de Plesk → panel. Integración (2026-12-19): el formato es el del área de Dominios
+ * (`dns/plesk-dns.ts`), que es quien pinta y edita la zona: SRV como «peso puerto destino» + prioridad.
+ */
 export function fromPleskRecord(r: z.infer<typeof recordRow>, zone: string): DnsRecord | null {
-  const type = r.type.toUpperCase() as DnsRecordType;
-  if (!(DNS_RECORD_TYPES as readonly string[]).includes(type)) return null; // SOA, PTR, DS…: no se enseñan
-  const host = relativeHost(r.host, zone);
-  const opt = (r.opt ?? '').trim();
-  const priority = type === 'MX' || type === 'SRV' ? Number(opt.split(/\s+/)[0]) || 0 : null;
-  return {
-    id: String(r.id),
-    type,
-    host,
-    value: ['CNAME', 'MX', 'NS', 'SRV'].includes(type) ? stripDot(r.value) : r.value,
-    ttl: r.ttl && r.ttl > 0 ? r.ttl : 3600,
-    priority,
-    readOnly: type === 'NS' && host === '@',
-  };
+  return pleskToRecord({ ...r, id: String(r.id) }, zone);
 }
 
-/** Cuerpo para `POST /dns/records`: host relativo (vacío en el ápice) y la prioridad en `opt`. */
-export function toPleskRecord(record: NewDnsRecord): { type: string; host: string; value: string; opt: string; ttl: number } {
-  const host = record.host === '@' ? '' : record.host;
-  const opt = record.type === 'MX' || record.type === 'SRV' ? String(record.priority ?? 10) : '';
-  return { type: record.type, host, value: record.value, opt, ttl: record.ttl };
+/** Panel → cuerpo para `POST /dns/records` (nombres completos con punto final, SRV con «prioridad peso puerto» en `opt`). */
+export function toPleskRecord(record: NewDnsRecord, zone: string): { type: string; host: string; value: string; opt: string; ttl: number } {
+  return recordToPlesk(record, zone);
 }
 
 export class PleskDns implements DnsProvider {
@@ -85,7 +69,9 @@ export class PleskDns implements DnsProvider {
   /** Servidor que tiene la zona. */
   private async locate(zone: string, action: string): Promise<PleskTransport> {
     if (this.servers.length === 0) throw notConfigured('plesk', action, 'faltan PLESK_SERVERS');
-    const name = zone.trim().toLowerCase();
+    const name = zone.trim().toLowerCase().replace(/\.$/, '');
+    // Una zona con caracteres raros no llega a Plesk.
+    if (!ZONE_RE.test(name)) throw new ProviderError('zona no válida', { provider: 'plesk', action, kind: 'not_found' });
     const hit = this.zones.get(name);
     if (hit && this.now() - hit.at < ZONE_TTL_MS) return hit.t;
     for (const t of this.transports) {
@@ -122,7 +108,7 @@ export class PleskDns implements DnsProvider {
     this.assertWrite('addRecord');
     if (record.type === 'NS' && record.host === '@') throw new ProviderError('NS del ápice: solo lectura', { provider: 'plesk', action: 'addRecord', kind: 'unsupported' });
     const t = await this.locate(zone, 'addRecord');
-    const r = await t.rest('POST', '/dns/records', { action: 'addRecord', schema: z.object({ id: z.coerce.number() }).passthrough(), query: { domain: zone.toLowerCase() }, body: toPleskRecord(record) });
+    const r = await t.rest('POST', '/dns/records', { action: 'addRecord', schema: z.object({ id: z.coerce.number() }).passthrough(), query: { domain: zone.toLowerCase() }, body: toPleskRecord(record, zone.toLowerCase()) });
     return { id: String(r.id) };
   }
 
@@ -139,7 +125,7 @@ export class PleskDns implements DnsProvider {
     this.assertWrite('updateRecord');
     const { t } = await this.ownedRecord(zone, id, 'updateRecord');
     if (record.type === 'NS' && record.host === '@') throw new ProviderError('NS del ápice: solo lectura', { provider: 'plesk', action: 'updateRecord', kind: 'unsupported' });
-    await t.rest('POST', '/dns/records', { action: 'updateRecord', schema: z.unknown(), query: { domain: zone.toLowerCase() }, body: toPleskRecord(record) });
+    await t.rest('POST', '/dns/records', { action: 'updateRecord', schema: z.unknown(), query: { domain: zone.toLowerCase() }, body: toPleskRecord(record, zone.toLowerCase()) });
     await t.rest('DELETE', '/dns/records/:id', { action: 'updateRecord', schema: z.unknown(), params: { id } });
   }
 

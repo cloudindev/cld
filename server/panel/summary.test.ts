@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MockBilling } from '../providers/billing/mock';
 import { classifyProduct } from './classify';
-import { upcomingRenewals, serviceHref, type Renewal } from './summary';
+import { upcomingRenewals, serviceHref, universeHref, universeSections, type Renewal } from './summary';
 import type { ClassifiedService } from './services';
 
 describe('resumen', () => {
@@ -27,5 +27,12 @@ describe('resumen', () => {
     expect(href(5204)).toBe('/panel/bare-metal/ip/5204/');
     expect(href(5205)).toBe('/panel/bare-metal/licencias/5205/');
     expect(href(5301)).toBe('/panel/otros/5301/');
+  });
+  it('accesos por universo: la tarjeta lleva a la primera sección con servicios', () => {
+    expect(universeHref('bare-metal', { dedicated: 1 })).toBe('/panel/bare-metal/dedicados/');
+    expect(universeHref('bare-metal', {})).toBe('/panel/bare-metal/vps/');
+    expect(universeHref('web-cloud', { email: 2 })).toBe('/panel/web-cloud/correo/');
+    expect(universeSections({ vps: 1, 'baremetal-addon': 2, agency: 3, ssl: 1 })['bare-metal'][0]!.count).toBe(3);
+    expect(universeSections({ agency: 3, ssl: 1 }).otros[0]!.count).toBe(4);
   });
 });

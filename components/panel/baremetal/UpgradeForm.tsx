@@ -11,6 +11,7 @@ import type { OrderOk, QuoteOk } from '@/server/baremetal/operations';
 import type { ServiceRoute } from '@/server/baremetal/sections';
 import { Feedback, useFormToken, type FormState } from './Feedback';
 import s from './baremetal.module.css';
+import { ticketLink } from '@/components/panel/soporte/ticket-link';
 
 export interface PlanOption {
   pid: number;
@@ -94,7 +95,7 @@ export function UpgradeForm({ serviceId, route, cycleLabel, plans, gateways, def
           </div>
           {!writeEnabled && (
             <Notice tone="warning" title="Todavía no disponible desde el panel">
-              Puedes calcular el precio, pero el pedido aún no se puede crear desde aquí. <Link href={`/panel/soporte/nuevo/?servicio=${serviceId}&asunto=${encodeURIComponent(`Cambio de plan a ${quote.planName}`)}&departamento=comercial`}>Pídelo por ticket</Link> y lo hacemos nosotros.
+              Puedes calcular el precio, pero el pedido aún no se puede crear desde aquí. <Link href={ticketLink({ serviceId, subject: `Cambio de plan a ${quote.planName}`, department: 'comercial' })}>Pídelo por ticket</Link> y lo hacemos nosotros.
             </Notice>
           )}
           <label className={f.field} style={{ maxWidth: 320 }}>

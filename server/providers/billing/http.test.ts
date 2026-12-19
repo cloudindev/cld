@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HttpBilling, centsToDecimal, classifyApiError, parseRelated, PROXY_TOKEN_FIELD } from './http';
+import { bankCodeFromIban, HttpBilling, centsToDecimal, classifyApiError, parseRelated, PROXY_TOKEN_FIELD } from './http';
 import { parseFormattedMoney, stripSecrets } from './schemas';
 
 type Call = { url: string; headers: Record<string, string>; body: URLSearchParams };
@@ -25,7 +25,7 @@ const productsResponse = {
     paymentmethod: 'stripe', paymentmethodname: 'Tarjeta', billingcycle: 'Annually', nextduedate: '2027-01-01', status: 'Active',
     username: 'demo', password: 'CONTRASEÑA-EN-CLARO', subscriptionid: '', promoid: 0, overideautosuspend: 0, overidesuspenduntil: '0000-00-00',
     ns1: '', ns2: '', assignedips: '', notes: '', diskusage: 100, disklimit: 2000, bwusage: 10, bwlimit: 0, lastupdate: '0000-00-00 00:00:00',
-    customfields: { customfield: [] }, configoptions: { configoption: [{ id: 1, option: 'Disco', type: 'dropdown', value: '20 GB' }] },
+    customfields: { customfield: [{ id: 1, name: 'Contraseña root', translated_name: 'Contraseña root', value: 'ROOT-EN-CLARO' }, { id: 2, name: 'Sistema operativo', translated_name: 'Sistema operativo', value: 'Debian 12' }] }, configoptions: { configoption: [{ id: 1, option: 'Disco', type: 'dropdown', value: '20 GB' }] },
   }] },
 };
 
@@ -38,6 +38,9 @@ describe('HttpBilling', () => {
     expect(services[0]).not.toHaveProperty('password');
     expect(services[0]!.recurringCents).toBe(8950);
     expect(services[0]!.configOptions).toEqual([{ option: 'Disco', value: '20 GB' }]);
+    // Campos personalizados con nombre de secreto: fuera en el adaptador.
+    expect(JSON.stringify(services)).not.toContain('ROOT-EN-CLARO');
+    expect(services[0]!.customFields).toEqual([{ name: 'Sistema operativo', value: 'Debian 12' }]);
     expect(services[0]!.usage.updatedAt).toBeNull();
   });
 
@@ -143,5 +146,12 @@ describe('utilidades de WHMCS', () => {
   it('stripSecrets en profundidad', () => {
     expect(stripSecrets({ a: 1, password: 'x', nested: [{ eppcode: 'y', ok: true }] })).toEqual({ a: 1, nested: [{ ok: true }] });
     expect(stripSecrets({ eppcode: 'y' }, ['eppcode'])).toEqual({ eppcode: 'y' });
+  });
+});
+
+describe('bankCodeFromIban', () => {
+  it('saca la entidad del IBAN (WHMCS exige bank_code)', () => {
+    expect(bankCodeFromIban('ES91 2100 0418 4502 0005 1332')).toBe('2100');
+    expect(bankCodeFromIban('x')).toBe('');
   });
 });

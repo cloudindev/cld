@@ -30,7 +30,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 // /comprar/buscar/ (cookie corta) o, desde el panel, con ?q=. Disponibilidad: DonDominio (respaldo WHMCS).
 export default async function Page({ searchParams }: { searchParams: Search }) {
   const sp = await searchParams;
-  const transfer = one(sp.tipo) === 'transferir';
+  const transfer = one(sp.tipo) === 'transferir' || one(sp.tipo) === 'transferencia';
   const query = (one(sp.q) ?? '').slice(0, 120) || (await readDomainQuery());
   if (!checkoutEnabled()) return <CheckoutFrame step={0}><CheckoutUnavailable fallbackHref={whmcsDomainCart(query || undefined)} what="tu dominio" /></CheckoutFrame>;
 

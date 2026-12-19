@@ -8,6 +8,7 @@ import { detailHref, OTHER_SECTION_LABEL, OTHER_SECTION_ORDER, ROUTES, type Serv
 import { requirePanelContext } from '@/server/panel/context';
 import type { ClassifiedService } from '@/server/panel/services';
 import s from './baremetal.module.css';
+import { ticketLink } from '@/components/panel/soporte/ticket-link';
 
 const INTRO: Record<ServiceRoute, string> = {
   vps: 'Tus servidores virtuales: estado, IP, recursos y vencimiento. Entra en cada uno para gestionarlo, cambiar de plan o cancelarlo.',
@@ -80,7 +81,7 @@ function columnsFor(route: ServiceRoute): Column<ClassifiedService>[] {
         status,
         due,
         price,
-        { key: 'actions', label: 'Acciones', render: svc => <span className={s.nowrap}><Link href="/panel/facturas/">Facturas</Link> · <Link href={`/panel/soporte/nuevo/?servicio=${svc.serviceId}&departamento=comercial`}>Ticket</Link></span> },
+        { key: 'actions', label: 'Acciones', render: svc => <span className={s.nowrap}><Link href="/panel/facturas/">Facturas</Link> · <Link href={ticketLink({ serviceId: svc.serviceId, department: 'comercial' })}>Ticket</Link></span> },
       ];
   }
 }

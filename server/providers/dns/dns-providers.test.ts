@@ -3,7 +3,7 @@ import { kindOf } from '../../dominios/test-errors';
 import { dinahostingRowToRecord, DinahostingDns, parseSrvHost } from './dinahosting-dns';
 import { DonDominioDns } from './dondominio-dns';
 import { decodeRecordKey, encodeRecordKey, parsePriority, parseTtl, toFqdn, toRelativeHost } from './names';
-import { PleskDns, pleskToRecord, recordToPlesk } from './plesk-dns';
+import { pleskToRecord, recordToPlesk } from './plesk-dns';
 import { lookupNameservers, PublicDns, type MiniResolver } from './public-dns';
 
 describe('nombres DNS', () => {
@@ -32,33 +32,8 @@ describe('Plesk DNS', () => {
     expect(recordToPlesk({ type: 'CNAME', host: 'www', value: 'ejemplo.es', ttl: 3600 }, zone)).toEqual({ type: 'CNAME', host: 'www.ejemplo.es.', value: 'ejemplo.es.', opt: '', ttl: 3600 });
     expect(recordToPlesk({ type: 'SRV', host: '_sip._tls', value: '1 443 sip.example.net', ttl: 3600, priority: 100 }, zone)).toMatchObject({ value: 'sip.example.net.', opt: '100 1 443' });
   });
-
-  it('busca el servidor de la zona y no toca ids que no sean de esa zona', async () => {
-    const calls: string[] = [];
-    const fetchImpl: typeof fetch = async (input, init) => {
-      const url = String(input);
-      calls.push(`${init?.method} ${url}`);
-      if (url.includes('s1.') && url.includes('/api/v2/domains')) return new Response('[]');
-      if (url.includes('s2.') && url.includes('/api/v2/domains')) return new Response(JSON.stringify([{ id: 4, name: zone }]));
-      if (url.includes('/api/v2/dns/records?domain=')) return new Response(JSON.stringify([{ id: 11, type: 'A', host: `${zone}.`, value: '192.0.2.1', opt: '' }, { id: 12, type: 'NS', host: `${zone}.`, value: 'ns1.cloudinhosting.com.', opt: '' }]));
-      return new Response('{}');
-    };
-    const dns = new PleskDns({ servers: [{ id: 1, host: 's1.example.test', apiKey: 'k'.repeat(10), port: 8443 }, { id: 2, host: 's2.example.test', apiKey: 'k'.repeat(10), port: 8443 }], writeEnabled: true, fetchImpl });
-    expect((await dns.listRecords(zone)).map(r => r.id)).toEqual(['11', '12']);
-    // Id ajeno a la zona (p. ej. un registro de otro cliente en el mismo servidor): se rechaza sin borrar.
-    expect(await kindOf(dns.deleteRecord(zone, '999'))).toBe('not_found');
-    expect(await kindOf(dns.deleteRecord(zone, '12'))).toBe('not_found');
-    expect(calls.some(c => c.startsWith('DELETE'))).toBe(false);
-    await dns.deleteRecord(zone, '11');
-    expect(calls.filter(c => c.startsWith('DELETE'))).toEqual(['DELETE https://s2.example.test:8443/api/v2/dns/records/11']);
-    // Una zona con caracteres raros no llega a Plesk.
-    expect(await kindOf(dns.listRecords('x.es/../../api'))).toBe('not_found');
-  });
-
-  it('escrituras apagadas', async () => {
-    const dns = new PleskDns({ servers: [], writeEnabled: false, fetchImpl: async () => new Response('[]') });
-    expect(await kindOf(dns.resetZone(zone))).toBe('writes_disabled');
-  });
+  // El cliente (localizar el servidor de la zona, ids ajenos, escrituras apagadas) se prueba en
+  // hosting/plesk.test.ts: es uno solo para Web Cloud y Dominios.
 });
 
 describe('DonDominio DNS', () => {

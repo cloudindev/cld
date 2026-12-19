@@ -34,7 +34,6 @@ export const RATE_LIMITS = {
   payment: { limit: 15, windowMs: 60 * 60_000 },
   /** Consultas a VIES (NIF-IVA europeo), por cuenta. Área «cuenta». */
   vies: { limit: 20, windowMs: 60 * 60_000 },
-
   /** Compra: pedidos y pagos, por cuenta (área «compra»). */
   checkout: { limit: 10, windowMs: 60 * 60_000 },
   /** Compra: cambios en el carrito, por IP (área «compra»). */

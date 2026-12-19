@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { CartSummary } from '@/components/compra/CartSummary';
 import { CheckoutEvent } from '@/components/compra/CheckoutEvent';
 import { CheckoutFrame } from '@/components/compra/CheckoutFrame';
@@ -25,6 +26,15 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 // (catálogo de la web: hosting, servidores y dominios). Área «compra», NOTAS.md, punto «Compra en la web».
 export default async function Page({ searchParams }: { searchParams: Search }) {
   const sp = await searchParams;
+  // Desde el panel (Dominios › Registrar / Transferir): /comprar/?dominio=X&tipo=registro|transferencia.
+  // Integración 2026-12-19: se entrega a la búsqueda de dominios con el nombre ya puesto.
+  const handoff = (one(sp.dominio) ?? '').trim().toLowerCase().slice(0, 120);
+  if (handoff) {
+    const tipo = one(sp.tipo);
+    const q = new URLSearchParams({ q: handoff });
+    if (tipo === 'transferencia' || tipo === 'transferir') q.set('tipo', 'transferir');
+    redirect(`/comprar/dominio/?${q.toString()}`);
+  }
   const pid = Number(one(sp.pid));
   const wantedCycle = one(sp.billingcycle);
   if (!checkoutEnabled()) {

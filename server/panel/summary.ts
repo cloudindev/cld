@@ -3,7 +3,7 @@ import { billing } from '../providers';
 import { customerMessageOf } from '../providers/errors';
 import type { ClientDetails, Domain, InvoiceSummary, TicketCounts } from '../providers/billing/types';
 import { classifiedServices, type ClassifiedService } from './services';
-import type { Universe } from './classify';
+import type { Section, Universe } from './classify';
 
 /**
  * Datos de la página Resumen (/panel/). Cada bloque se carga por separado: si uno falla (p. ej. los
@@ -51,7 +51,7 @@ export function serviceHref(s: ClassifiedService): string {
 export interface Summary {
   client: Block<ClientDetails>;
   invoices: Block<{ unpaid: InvoiceSummary[]; totalDueCents: number; currency: string }>;
-  services: Block<{ byUniverse: Record<Universe, number>; active: number; suspended: number }>;
+  services: Block<{ byUniverse: Record<Universe, number>; bySection: Partial<Record<Section, number>>; active: number; suspended: number }>;
   domains: Block<{ active: number; expiringSoon: number }>;
   renewals: Block<Renewal[]>;
   tickets: Block<TicketCounts>;
@@ -105,6 +105,10 @@ export async function loadSummary(clientId: number, now = new Date()): Promise<S
             },
             { 'bare-metal': 0, 'web-cloud': 0, otros: 0 },
           ),
+          bySection: services.data.reduce<Partial<Record<Section, number>>>((acc, s) => {
+            if (['Active', 'Suspended', 'Pending'].includes(s.status)) acc[s.classification.section] = (acc[s.classification.section] ?? 0) + 1;
+            return acc;
+          }, {}),
           active: services.data.filter(s => s.status === 'Active').length,
           suspended: services.data.filter(s => s.status === 'Suspended').length,
         },
@@ -130,3 +134,32 @@ export async function loadSummary(clientId: number, now = new Date()): Promise<S
 }
 
 export { UNIVERSE_HREF };
+
+/** Accesos del Resumen por universo (integración, 2026-12-19): cada sección con su número y su lista. */
+export interface SectionLink {
+  label: string;
+  href: string;
+  count: number;
+}
+
+export function universeSections(bySection: Partial<Record<Section, number>>): Record<Universe, SectionLink[]> {
+  const n = (...keys: Section[]) => keys.reduce((sum, k) => sum + (bySection[k] ?? 0), 0);
+  return {
+    'bare-metal': [
+      { label: 'VPS', href: '/panel/bare-metal/vps/', count: n('vps', 'baremetal-addon') },
+      { label: 'Dedicados', href: '/panel/bare-metal/dedicados/', count: n('dedicated') },
+      { label: 'Licencias', href: '/panel/bare-metal/licencias/', count: n('licenses') },
+      { label: 'IP', href: '/panel/bare-metal/ip/', count: n('ip') },
+    ],
+    'web-cloud': [
+      { label: 'Alojamientos', href: '/panel/web-cloud/alojamientos/', count: n('hosting') },
+      { label: 'Correo', href: '/panel/web-cloud/correo/', count: n('email') },
+    ],
+    otros: [{ label: 'Servicios', href: '/panel/otros/', count: n('ssl', 'software-license', 'domain-service', 'agency') }],
+  };
+}
+
+/** La lista a la que lleva la tarjeta de un universo: la primera sección con servicios. */
+export function universeHref(universe: Universe, bySection: Partial<Record<Section, number>>): string {
+  return universeSections(bySection)[universe].find(x => x.count > 0)?.href ?? UNIVERSE_HREF[universe];
+}

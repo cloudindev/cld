@@ -1,6 +1,7 @@
 'use client';
 // Botón de la derecha de la cabecera. Sin sesión: «Iniciar sesión» (igual que siempre; el HTML estático
-// no cambia). Con sesión: «Mi panel» y un menú (Panel, Facturas, Soporte, Cerrar sesión).
+// no cambia). Con sesión: «Mi panel» y un menú (Panel, dominios, alojamientos, servidores, Facturas,
+// Soporte, Mi cuenta, Cerrar sesión).
 // Los enlaces al panel son <a> (carga completa) para no llevar al panel los scripts de la web.
 // Las páginas son estáticas: solo si existe la pista `cld_hint` se pregunta a /api/sesion/ (NOTAS.md, punto 44).
 import Link from 'next/link';
@@ -70,8 +71,12 @@ export function AccountButton({ mobile = false, onNavigate }: { mobile?: boolean
         <div className={s.accountMenu} role="menu">
           {session.name && <p className={s.accountHello}>Hola, {session.name}</p>}
           <a role="menuitem" href="/panel/">Ir al panel</a>
+          <a role="menuitem" href="/panel/dominios/">Mis dominios</a>
+          <a role="menuitem" href="/panel/web-cloud/alojamientos/">Mis alojamientos</a>
+          <a role="menuitem" href="/panel/bare-metal/vps/">Mis servidores</a>
           <a role="menuitem" href="/panel/facturas/">Facturas</a>
           <a role="menuitem" href="/panel/soporte/">Soporte</a>
+          <a role="menuitem" href="/panel/cuenta/">Mi cuenta</a>
           <form action="/api/auth/salir/" method="post">
             <button role="menuitem" type="submit">Cerrar sesión</button>
           </form>

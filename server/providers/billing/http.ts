@@ -449,7 +449,8 @@ export class HttpBilling implements Billing {
             type: 'BankAccount',
             bank_name: input.bankName,
             bank_account: input.iban.replace(/\s+/g, ''),
-            bank_code: '',
+            // WHMCS exige `bank_code` en las cuentas bancarias: se saca del IBAN (integración, 2026-12-19).
+            bank_code: bankCodeFromIban(input.iban),
             bank_account_type: 'Checking',
             description: input.description ?? input.accountHolder,
             set_as_default: input.setDefault ?? false,
@@ -1125,8 +1126,28 @@ export function toService(row: z.output<typeof S.serviceRowSchema>): Service {
       updatedAt: row.lastupdate,
     },
     configOptions: row.configoptions.map(o => ({ option: String(o.option ?? ''), value: String(o.value ?? '') })),
-    customFields: row.customfields.map(f => ({ name: String(f.name ?? ''), value: String(f.value ?? '') })),
+    // Campos personalizados con nombre de secreto (contraseña root, clave de licencia, token…): fuera ya en el
+    // adaptador, como las contraseñas de servicio (integración, 2026-12-19).
+    customFields: row.customfields
+      .map(f => ({ name: String(f.name ?? ''), value: String(f.value ?? '') }))
+      .filter(f => !isSecretCustomFieldName(f.name)),
   };
+}
+
+const SECRET_CUSTOM_FIELD = /contrase|password|passwd|\bpass\b|clave|secret|token|api[ _-]?key|licen[cs]e[ _-]?key|\bpin\b|passphrase|private[ _-]?key|epp|auth[ _-]?code/i;
+
+/** ¿El nombre del campo personalizado sugiere que su valor es un secreto? */
+export function isSecretCustomFieldName(name: string): boolean {
+  return SECRET_CUSTOM_FIELD.test(name.normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+}
+
+/**
+ * Código de la entidad a partir del IBAN: en España, los 4 dígitos tras el control (ES91 **2100** …); en
+ * el resto, los 4 primeros caracteres del BBAN (el identificador del banco en casi todos los países SEPA).
+ */
+export function bankCodeFromIban(iban: string): string {
+  const clean = iban.replace(/\s+/g, '').toUpperCase();
+  return clean.length >= 8 ? clean.slice(4, 8) : '';
 }
 
 export function toDomain(row: z.output<typeof S.domainRowSchema>): Domain {

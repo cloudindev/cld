@@ -41,7 +41,21 @@ export interface ProviderErrorOptions {
   cause?: unknown;
 }
 
+/**
+ * Marca común a todas las copias del módulo. Next compila páginas, Server Actions y Route Handlers en capas
+ * distintas, cada una con su copia de este fichero, y el registro de proveedores vive en `globalThis`: un
+ * error creado en una capa no pasaba `instanceof ProviderError` en la otra (un `writes_disabled` salía como
+ * HTTP 500). Con `Symbol.for` + `Symbol.hasInstance`, `instanceof` e `isProviderError` reconocen el error
+ * venga de la copia que venga (integración, 2026-12-19).
+ */
+const PROVIDER_ERROR_BRAND = Symbol.for('cloudin.ProviderError');
+
 export class ProviderError extends Error {
+  static [Symbol.hasInstance](value: unknown): boolean {
+    return typeof value === 'object' && value !== null && (value as Record<symbol, unknown>)[PROVIDER_ERROR_BRAND] === true;
+  }
+
+  readonly [PROVIDER_ERROR_BRAND] = true;
   readonly provider: ProviderName;
   readonly action: string;
   readonly kind: ProviderErrorKind;

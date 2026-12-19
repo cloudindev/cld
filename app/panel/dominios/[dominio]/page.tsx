@@ -11,6 +11,7 @@ import { loadDomainDetail, routeName, zoneFor } from '@/server/dominios/load';
 import { canRequestRenewal, DNS_KIND_LABEL, expiryInfo, REGISTRAR_LABEL } from '@/server/dominios/view';
 import { requirePanelContext } from '@/server/panel/context';
 import { billing } from '@/server/providers';
+import { ticketLink } from '@/components/panel/soporte/ticket-link';
 
 export const metadata: Metadata = { title: 'Dominio' };
 
@@ -55,7 +56,7 @@ export default async function DomainSummary({ params }: { params: Promise<{ domi
                 </DomainActionForm>
               ) : (
                 <Notice tone="warning" title="Renovar desde el panel todavía no está disponible">
-                  Te enviaremos la factura de renovación antes de que caduque. Si quieres renovarlo ya, <Link href={`/panel/soporte/nuevo/?dominio=${domain.domainId}&asunto=${encodeURIComponent(`Renovar ${domain.domain}`)}`}>abre un ticket</Link>.
+                  Te enviaremos la factura de renovación antes de que caduque. Si quieres renovarlo ya, <Link href={ticketLink({ domainId: domain.domainId, subject: `Renovar ${domain.domain}` })}>abre un ticket</Link>.
                 </Notice>
               )
             ) : (
