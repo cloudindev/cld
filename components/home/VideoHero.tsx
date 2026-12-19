@@ -54,7 +54,8 @@ function PhoneAnimation({ domain }: { domain: string }) {
   );
 }
 
-export function VideoHero() {
+// `searchAction`/`searchTarget` los calcula la página en el servidor con domainSearchForm (compra de la web o carrito de WHMCS).
+export function VideoHero({ searchAction, searchTarget }: { searchAction: string; searchTarget: string | undefined }) {
   const [query, setQuery] = useState('');
   // La extensión sugerida solo aparece en la vista previa. El panel recibe la consulta original.
   const name = query.trim().toLowerCase().replace(/^https?:\/\//, '').split(/[/?#]/)[0]?.replace(/\s+/g, '-') ?? '';
@@ -66,7 +67,7 @@ export function VideoHero() {
         <div className={s.copy}>
           <h1 id="hero-title" className={s.title}>Ponle nombre<br />a tu idea.</h1>
           <p className={s.offer}>Tu dominio desde <strong>1&nbsp;€</strong></p>
-          <form className={s.form} action={domainSearch.action} method="post" target="_blank" rel="noopener" aria-label="Buscar dominio">
+          <form className={s.form} action={searchAction} method="post" target={searchTarget} rel={searchTarget ? 'noopener' : undefined} aria-label="Buscar dominio">
             <Globe />
             <input name="query" type="text" aria-label="Dominio" placeholder="Escribe tu dominio"
               autoCapitalize="none" autoComplete="off" spellCheck={false} required maxLength={253}

@@ -39,8 +39,11 @@ test('la web manda a la compra: «Contratar» de la home y buscador de dominios'
   const contratar = page.locator('a[href^="/comprar/?pid="]').first();
   await expect(contratar).toBeVisible();
   expect(await contratar.getAttribute('href')).toMatch(/^\/comprar\/\?pid=\d+&billingcycle=(monthly|annually)$/);
-  await page.locator('form[action="/comprar/buscar/"] input[name="query"]').first().fill('espiga-busqueda-demo');
-  await page.locator('form[action="/comprar/buscar/"] input[type="submit"]').first().click();
+  // El buscador del hero («Ponle nombre a tu idea») también va a la compra, en la misma pestaña.
+  const search = page.locator('form[action="/comprar/buscar/"]').first();
+  await expect(search).not.toHaveAttribute('target', /./);
+  await search.locator('input[name="query"]').fill('espiga-busqueda-demo');
+  await search.locator('[type="submit"]').click();
   await page.waitForURL('**/comprar/dominio/');
   const results = page.getByTestId('domain-results');
   await expect(results).toContainText('espiga-busqueda-demo.es');

@@ -8,6 +8,8 @@ import { Help } from '@/components/home/Help';
 import { Partners } from '@/components/home/Partners';
 import { Cta } from '@/components/home/Cta';
 import { Family } from '@/components/home/Family';
+import { domainSearch } from '@/content/home';
+import { domainSearchForm } from '@/lib/orderLinks';
 
 export const metadata = buildMetadata('/');
 
@@ -15,10 +17,12 @@ export const metadata = buildMetadata('/');
 // (ver NOTAS.md, punto 40). «Piensa como los grandes» (Think) y las tarjetas Cloud/Hosting/Dominios
 // (ProductCards) tampoco: siguen en esa página.
 export default function HomePage() {
+  // El buscador del hero va a la compra de la web si está activa (se decide al compilar; lib/orderLinks.ts).
+  const search = domainSearchForm({ action: domainSearch.action, target: '_blank' as string | undefined });
   return (
     <>
       <JsonLd path="/" />
-      <VideoHero />
+      <VideoHero searchAction={search.action} searchTarget={search.target} />
       <HostingPlans />
       {/* personaje asomado sobre la raya + misiones de Cloudy (sustituye a «Digitaliza tu negocio», ver NOTAS.md, punto 39) */}
       <Missions />

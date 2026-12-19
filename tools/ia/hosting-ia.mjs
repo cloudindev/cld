@@ -55,8 +55,9 @@ const state = p => p.evaluate(() => {
 {
   const { ctx, p } = await open({}, 'escritorio');
   const order = await p.evaluate(() => [...document.querySelectorAll('main > *, body > div > *')].map(e => e.id || (e.className?.toString() ?? '')).filter(Boolean));
-  const iM = order.findIndex(c => /Missions_missions/.test(c)), iA = order.indexOf('hosting-ia'), iT = order.findIndex(c => /Think_section/.test(c));
-  ok('Va justo después de las misiones y antes de «Piensa como los grandes»', iM >= 0 && iA === iM + 1 && iT === iA + 1, `${iM} ${iA} ${iT}`);
+  // «Piensa como los grandes» ya no está en la home (NOTAS.md, punto 40): ahora lo sigue el portfolio.
+  const iM = order.findIndex(c => /Missions_missions/.test(c)), iA = order.indexOf('hosting-ia'), iP = order.findIndex(c => /Portfolio/.test(c));
+  ok('Va justo después de las misiones y antes del portfolio', iM >= 0 && iA === iM + 1 && iP === iA + 1, `${iM} ${iA} ${iP}`);
   const t = await p.evaluate(() => {
     const sec = document.getElementById('hosting-ia');
     return {
