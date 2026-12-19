@@ -12,25 +12,6 @@
   margin-bottom: -40px;
   background-image: var(--grad-topbar);
 }
-.topbarRow { display: flex; justify-content: center; align-items: center; height: 21.8px; }
-.topbarFigure { display: flex; justify-content: flex-end; width: 45px; margin-right: 4px; }
-.topbarFigure img { width: 18.44px; height: 18.44px; margin-top: 1.9px; }
-.topbarText {
-  font: 400 12px/12px var(--font-chivo);
-  letter-spacing: 0.1px;
-  color: #fff;
-  margin-top: 0.75px;
-}
-.topbarBtn {
-  display: inline-flex; align-items: center;
-  margin-left: 20px;
-  font: 400 12px/23.25px var(--font-chivo);
-  letter-spacing: 0.1px;
-  color: #fff;
-}
-.topbarBtn:hover, .topbarBtn:focus { color: #fff; }
-.topbarBtnIcon { display: flex; margin-left: 8px; }
-.topbarBtnIcon svg { width: 10px; height: 10px; fill: #fff; }
 
 .barWrap { position: relative; }
 .bar { position: relative; background: #fff; border-radius: 25px 25px 0 0; }
