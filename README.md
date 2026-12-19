@@ -252,3 +252,34 @@ npm run whmcs:check                                    # lectura real de un clie
 ```
 
 Las pruebas de la web (`tools/*.mjs` y `node tools/checks.mjs`) usan `http://localhost:3000` o el que indique `BASE_URL`.
+
+### Panel: cuenta y facturación (Inicio)
+
+Área «cuenta» (rama `feat/panel-cuenta`, NOTAS.md punto 47). Rutas:
+
+| Ruta | Qué hace | WHMCS |
+|---|---|---|
+| `/panel/facturas/` | Lista con filtros por estado y año, paginada; pendiente y vencidas | `GetInvoices` |
+| `/panel/facturas/<id>/` | Detalle, pagos y **pagar**: saldo, tarjeta guardada, tarjeta nueva (Stripe), transferencia y, como último recurso, el área de WHMCS | `GetInvoice`, `ApplyCredit`, `CapturePayment`, `AddInvoicePayment`, `CreateSsoToken` |
+| `/panel/facturas/<id>/pdf/` | PDF original por SSO o copia imprimible | `CreateSsoToken` / `GetInvoice` |
+| `/panel/pedidos/` y `/<id>/` | Pedidos y su detalle | `GetOrders` |
+| `/panel/saldo/` | Saldo a favor, abonos, pagos y devoluciones | `GetClientsDetails`, `GetCredits`, `GetTransactions` |
+| `/panel/formas-de-pago/` | Tarjetas (Stripe Elements) y cuentas SEPA: añadir, predeterminada, eliminar | `GetPayMethods`, `AddPayMethod`, `UpdatePayMethod`, `DeletePayMethod` |
+| `/panel/cuenta/` | Datos de facturación con validación de NIF y VIES | `GetClientsDetails`, `UpdateClient` |
+| `/panel/cuenta/contactos/` | Contactos: crear, editar, borrar | `GetContacts`, `AddContact`, `UpdateContact`, `DeleteContact` |
+| `/panel/cuenta/seguridad/` | Contraseña (email de WHMCS), 2FA y sesiones | `ResetPassword` |
+
+- **Código:**
+  - servidor en `server/cuenta/`: reglas, servicios, Server Actions en `actions/`, VIES, IBAN y copia imprimible;
+  - componentes en `components/panel/cuenta/`;
+  - Stripe real en `server/providers/payment/stripe-http.ts`.
+- **Hoy con el WHMCS real** funcionan, en lectura: facturas, detalle, copia imprimible y datos de facturación. El resto dice «todavía no disponible» hasta que la credencial tenga los permisos (`docs/panel/decisions.md`).
+- **Tarjetas:** solo con `STRIPE_SECRET_KEY` y `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` de Cloudin. En la demo, una tarjeta de prueba simulada (no se carga Stripe).
+- **Transferencia:** `CLOUDIN_BANK_TRANSFER_HOLDER`, `CLOUDIN_BANK_TRANSFER_IBAN` (y opcionales `…_BANK`, `…_BIC`).
+
+```bash
+npx vitest run server/cuenta                        # reglas, servicios (propiedad), Stripe, VIES, IBAN
+BASE_URL=http://localhost:3000 npx playwright test tests/e2e/cuenta.spec.ts   # con el servidor simulado RECIÉN arrancado
+npx tsx tools/panel/cuenta-check.ts                 # lectura real de WHMCS para el área (sin datos personales)
+```
+

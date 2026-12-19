@@ -12,6 +12,7 @@ import type {
   DomainAvailability,
   DomainWhoisInfo,
   InvoiceDetail,
+  InvoicePaymentRecord,
   InvoiceSummary,
   ListInvoicesFilter,
   NewClientInput,
@@ -293,6 +294,35 @@ export class MockBilling implements Billing {
       { module: 'banktransfer', displayName: 'Transferencia bancaria' },
       { module: 'directdebit', displayName: 'Domiciliación bancaria' },
     ];
+  }
+
+  // Cobro de facturas (área «cuenta»).
+  async capturePayment(invoiceId: number): Promise<void> {
+    this.assertWrite('CapturePayment');
+    const inv = this.invoices.find(i => i.invoiceId === invoiceId);
+    if (!inv) throw notFound('CapturePayment');
+    if (inv.balanceCents <= 0 || inv.status !== 'Unpaid') throw new ProviderError('Invoice is not unpaid', { provider: 'whmcs', action: 'CapturePayment', kind: 'api_error' });
+    const card = this.payMethods.find(p => p.clientId === inv.clientId && p.isDefault && (p.type === 'remote_card' || p.type === 'card'));
+    if (!card) throw new ProviderError('Payment Attempt Failed', { provider: 'whmcs', action: 'CapturePayment', kind: 'api_error' });
+    this.recordPayment(inv, `ch_mock_${this.id()}`, card.gateway ?? 'stripe', inv.balanceCents);
+  }
+
+  async addInvoicePayment(input: InvoicePaymentRecord): Promise<void> {
+    this.assertWrite('AddInvoicePayment');
+    const inv = this.invoices.find(i => i.invoiceId === input.invoiceId);
+    if (!inv) throw notFound('AddInvoicePayment');
+    this.recordPayment(inv, input.transactionId, input.gateway, input.amountCents);
+  }
+
+  private recordPayment(inv: InvoiceDetail, transactionId: string, gateway: string, amountCents: number): void {
+    const date = this.dateTime(0);
+    inv.transactions.push({ transactionId, date, gateway, amountCents });
+    inv.balanceCents = Math.max(0, inv.balanceCents - amountCents);
+    if (inv.balanceCents === 0) {
+      inv.status = 'Paid';
+      inv.datePaid = this.day(0);
+    }
+    this.transactions.push({ clientId: inv.clientId, id: this.id(), invoiceId: inv.invoiceId, date: this.day(0), gateway, description: `Pago de la factura #${inv.invoiceId}`, amountInCents: amountCents, amountOutCents: 0, feesCents: 0 });
   }
 
   // ── catálogo y pedidos ────────────────────────────────────────────────────

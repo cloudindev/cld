@@ -30,6 +30,10 @@ export const RATE_LIMITS = {
   domainCheck: { limit: 60, windowMs: 10 * 60_000 },
   /** Tickets nuevos y respuestas, por cuenta. */
   ticket: { limit: 20, windowMs: 60 * 60_000 },
+  /** Intentos de pago de facturas (tarjeta, forma guardada, saldo), por cuenta. Área «cuenta». */
+  payment: { limit: 15, windowMs: 60 * 60_000 },
+  /** Consultas a VIES (NIF-IVA europeo), por cuenta. Área «cuenta». */
+  vies: { limit: 20, windowMs: 60 * 60_000 },
 } as const satisfies Record<string, RateLimitRule>;
 
 export type RateLimitName = keyof typeof RATE_LIMITS;
