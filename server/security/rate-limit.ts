@@ -30,6 +30,10 @@ export const RATE_LIMITS = {
   domainCheck: { limit: 60, windowMs: 10 * 60_000 },
   /** Tickets nuevos y respuestas, por cuenta. */
   ticket: { limit: 20, windowMs: 60 * 60_000 },
+  /** Compra: pedidos y pagos, por cuenta (área «compra»). */
+  checkout: { limit: 10, windowMs: 60 * 60_000 },
+  /** Compra: cambios en el carrito, por IP (área «compra»). */
+  checkoutCart: { limit: 150, windowMs: 10 * 60_000 },
 } as const satisfies Record<string, RateLimitRule>;
 
 export type RateLimitName = keyof typeof RATE_LIMITS;

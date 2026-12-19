@@ -104,3 +104,23 @@ Denegados hoy, y que el panel ya usa, por grupo:
 3. Se activa `WHMCS_WRITE_ENABLED=true` acción por acción, con aprobación del propietario.
 
 Sin `ValidateLogin` y `GetUsers`, el acceso real responde «el acceso desde la web todavía se está activando» y enlaza a WHMCS. En modo simulado funciona todo.
+
+## 2026-12-19 · Compra (rama `feat/panel-compra`)
+
+1. **La compra nueva solo se enseña si puede terminar.** Hace falta escribir en WHMCS (`AddClient`, `AddOrder`), así que los «Contratar» y buscadores de dominio de la web van a `/comprar/` solo con el WHMCS simulado o con `WHMCS_WRITE_ENABLED=true` (`lib/orderLinks.ts`). Si no, siguen yendo al carrito de WHMCS (respaldo), y `/comprar/` manda allí con el mismo producto o dominio. Se decide al compilar: las páginas públicas siguen siendo estáticas.
+2. **Carrito en Postgres con cookie opaca** (`cld_cart`, sha256 en `checkout_sessions`), 30 días, retomable desde la cuenta. Un carrito con dueño solo lo usa esa cuenta (`canUseCart`); sin migración nueva (las columnas de la base bastan).
+3. **Precios siempre de WHMCS**, recalculados antes de pedir. Dominios a 1 año (el precio de varios años de `GetTLDPricing` aún no se expone en `TldPrice`). Productos vendibles: `PLAN_IDS` y el extra pid 16.
+4. **`AddOrder` exactamente una vez:** el carrito pasa de `open` a `submitted` con un UPDATE condicional antes de llamar; nunca se reintenta. Si WHMCS no responde, el carrito queda `failed` y se pide revisar «Pedidos» o abrir un ticket.
+5. **Registrador de los dominios nuevos:** WHMCS `AddOrder` no tiene parámetro de registrador; después del pedido se llama a `UpdateClientDomain&registrar=dondominio` por cada `domainid`. Si falla, el pedido vale y queda auditado.
+6. **Disponibilidad:** DonDominio (`newDomainRegistrar().checkAvailability`) y, si no está configurado o falla, `DomainWhois` de WHMCS (permitido hoy). Premium: no se vende desde la web.
+7. **EPP de transferencias:** se piden en la revisión y van directos a `AddOrder`; no se guardan en el carrito.
+8. **Pago con tarjeta:** importe = lo pendiente de la factura de WHMCS. Con Stripe configurado, Payment Element y, tras confirmar con Stripe que el PaymentIntent es de esa factura y está cobrado, `AddInvoicePayment` (método nuevo `Billing.recordInvoicePayment`). Si WHMCS no deja apuntarlo (interruptor o permiso), se audita como `skipped` y se dice al cliente que el pago está recibido. El cliente real de Stripe (`payment/stripe.ts`) sigue siendo del área de cuenta: la compra solo usa la interfaz. Sin Stripe, «Tarjeta» paga la factura desde el panel.
+9. **IVA estimado** en la revisión (reglas en `server/compra/tax.ts`); manda la factura de WHMCS, cuyo total se enseña en la confirmación.
+10. **La búsqueda de dominios va por POST** a `/comprar/buscar/` y se guarda en una cookie corta (`cld_dq`, ruta `/comprar/`), para que GA no vea el nombre buscado en la URL. `/comprar/dominio/?q=` se admite para enlaces desde el panel.
+11. **Tras entrar o crear la cuenta en la compra, la redirección se hace en el servidor** (`redirect()` en la acción): al poner la cookie de sesión, Next vuelve a pintar «Tu cuenta» y el formulario desaparecería antes de navegar desde el navegador.
+
+### Permisos y credenciales que necesita la compra
+
+- WHMCS: `ValidateLogin`, `GetUsers` (entrar), `AddClient` (alta), `AddOrder`, `UpdateClientDomain` (registrador), **`AddInvoicePayment`** (nuevo: pagos con Stripe), `GetClientsDetails` y `GetInvoice` (ya permitidos).
+- DonDominio: usuario de API con `domain/check` (y la IP del reenviador en su lista blanca). Sin él, `DomainWhois` de WHMCS.
+- Stripe de Cloudin (opcional): `STRIPE_SECRET_KEY` y `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, con el cliente real de `payment/stripe.ts` (que guarde `invoiceId` en los metadatos del PaymentIntent).
