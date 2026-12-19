@@ -1,6 +1,6 @@
 # cloudin.pro · réplica en Next.js
 
-Réplica 1:1 de https://cloudin.pro (WordPress + Elementor, tema Hub) en **Next.js 15 (App Router) + React 19 + TypeScript estricto**. Todas las páginas se prerenderizan (`output: 'export'`) y el resultado es HTML estático listo para cualquier hosting.
+Réplica 1:1 de https://cloudin.pro (WordPress + Elementor, tema Hub) en **Next.js 15 (App Router) + React 19 + TypeScript estricto**. Todas las páginas públicas se prerenderizan (SSG). Desde el 2026-12-19 la app corre con servidor (Vercel) porque incluye el **panel de cliente** (`/panel/`), el acceso y la compra: ver «Panel de cliente» más abajo.
 
 Documentos del proyecto:
 
@@ -20,44 +20,42 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-## Compilar
+## Compilar y servir
 
 ```bash
-npm run build        # genera out/ (HTML estático + recursos)
+npm run build        # .next/ (páginas públicas estáticas + panel dinámico)
 npm run typecheck    # TypeScript estricto, sin emitir
-npm start            # sirve out/ en http://localhost:3000 (npx serve)
+npm run lint         # ESLint (Next + TypeScript)
+npm test             # Vitest
+npm start            # next start en http://localhost:3000
+sh tools/serve.sh    # compila y sirve en :3000 (PORT=3100 para otro puerto; SKIP_BUILD=1 sin compilar)
 ```
 
-`npm run build` exporta las 89 rutas (todas las URLs del original menos la 404, que se sirve como `out/404.html`).
+Antes era una exportación estática (`out/`); ahora `next build` prerenderiza las mismas 89 URL públicas como estáticas y solo `/panel`, el acceso, la compra y `/api` son dinámicos (NOTAS.md, punto 43).
 
 ## Desplegar
 
-`out/` es un sitio estático: súbelo tal cual a cualquier hosting (Nginx, Apache, Netlify, Vercel, Cloudflare Pages, S3 + CloudFront…).
+Vercel, conectado al repositorio: cada push despliega. Variables de entorno en «Panel de cliente».
 
-- Las URLs terminan en `/` (`trailingSlash: true`): cada ruta es `ruta/index.html`.
-- Configura `404.html` como página de error.
-- **Redirecciones 301 recomendadas** (en el original lo hace WordPress):
-  - `/blog/author/admin_cdin/` → `/`
-  - `/blog/author/breno/` → `/`
-  - `/sitemap.xml` → `/sitemap_index.xml` (se incluye además una copia de `sitemap.xml`)
-
-  Ejemplo para Nginx:
-
-  ```nginx
-  error_page 404 /404.html;
-  location = /blog/author/admin_cdin/ { return 301 /; }
-  location = /blog/author/breno/ { return 301 /; }
-  ```
-
+- Las URLs terminan en `/` (`trailingSlash: true`).
+- La 404 es `app/not-found.tsx`.
+- Las páginas de autor (`/blog/author/admin_cdin/` y `/blog/author/breno/`) son 301 a `/` en `next.config.ts`, como en el original.
+- `/sitemap.xml` se sirve tal cual (copia de `sitemap_index.xml`).
 - El vídeo `/cloudin-hosting.mp4` pesa 69 MB, igual que en el original.
 
 ## Estructura
 
 ```
-app/                    Rutas (una carpeta por URL). layout.tsx = header, footer, fuentes y GA4
-  page.tsx              Home (componentes escritos a mano)
-  academy/              Academy (Centro de Ayuda): portada, temas, guías y buscador
-  <ruta>/page.tsx       Resto de páginas (generadas por tools/gen-routes.mjs)
+app/                    Rutas. layout.tsx = <html> y fuentes
+  (site)/               Web pública (layout con header, footer, GA4 y Olabrain). Las URL no llevan «(site)»
+    page.tsx            Home (componentes escritos a mano)
+    academy/            Academy (Centro de Ayuda): portada, temas, guías y buscador
+    <ruta>/page.tsx     Resto de páginas (generadas por tools/gen-routes.mjs)
+    iniciar-sesion/ registro/ recuperar/   Acceso al panel
+    comprar/            Proceso de compra
+  panel/                Panel de cliente (/panel/)
+  api/                  /api/sesion/ y /api/auth/salir/
+server/                 Servidor del panel: base de datos, acceso, guardas, proveedores (WHMCS, Plesk…)
 components/
   layout/               Header, Footer, indicador «scroll», revelado al hacer scroll
   home/                 Una sección por componente (hero, pestañas, carrusel, partners…)
@@ -119,7 +117,7 @@ Las capturas de la réplica se hacen en las mismas condiciones que las del origi
 
 ## Variables de entorno
 
-Copia `.env.example` a `.env.local` y rellena las credenciales de la API de WHMCS. Solo se usan en `npm run build`, para cargar los planes de la home; nunca llegan al navegador. Sin ellas, el build funciona igual y la sección muestra un aviso con el enlace al panel.
+Copia `.env.example` a `.env.local` y rellena los valores (lista completa en «Panel de cliente»). Las credenciales de WHMCS se usan en `npm run build` para cargar los planes de la home y, en tiempo de ejecución, en el panel; nunca llegan al navegador. Sin ellas, el build funciona igual y la sección de planes muestra un aviso con el enlace al panel.
 
 Los precios se actualizan al volver a compilar. Para refrescarlos solos, programa un build periódico, por ejemplo diario, en el CI o en el hosting.
 
@@ -166,7 +164,7 @@ Debajo de las misiones, la sección «Hosting para IA» (`components/home/AiHost
 
 ### Recalibrar las piezas 3D contra las fotos
 
-Las herramientas están en `tools/jelly/` (Python 3 con numpy y Pillow, y Playwright con Chrome). Con `out/` servido en `http://localhost:3000`:
+Las herramientas están en `tools/jelly/` (Python 3 con numpy y Pillow, y Playwright con Chrome). Con la web servida en `http://localhost:3000` (`sh tools/serve.sh`):
 
 ```bash
 python3 tools/jelly/fit_web.py        # pose, perspectiva y proporciones de la ventana → web_fit.json
@@ -187,12 +185,70 @@ Todo se escribe en `_inventory/jelly/` (no se versiona). La página `/jelly/test
 
 ## Formularios
 
-Los formularios mantienen sus campos, nombres, obligatorios y validación. El envío llama a `submitContact()` en `lib/submitContact.ts`, que está marcado con `TODO`. Ahí hay que conectar el backend que se elija; no se ha inventado ninguno. reCAPTCHA se muestra como un marcador del mismo tamaño.
+Los formularios mantienen sus campos, nombres, obligatorios y validación. El envío llama a `submitContact()` en `lib/submitContact.ts`, que está marcado con `TODO`. (El de «Iniciar sesión» ya es real: ver «Panel de cliente».) Ahí hay que conectar el backend que se elija; no se ha inventado ninguno. reCAPTCHA se muestra como un marcador del mismo tamaño.
 
 ## Asistente (Olabrain)
 
-El widget de Olabrain se carga en todas las páginas desde `app/layout.tsx` (`next/script`, `lazyOnload`). Para cambiar de agente, cambia `OLABRAIN_AGENT`. Prueba: `node tools/olabrain.mjs`. Detalles en NOTAS.md, punto 41.
+El widget de Olabrain se carga en todas las páginas públicas desde `components/layout/SiteScripts.tsx` (`next/script`, `lazyOnload`). Para cambiar de agente, cambia `OLABRAIN_AGENT`. Prueba: `node tools/olabrain.mjs`. Detalles en NOTAS.md, punto 41.
 
 ## Analítica
 
-Se mantiene Google Analytics 4 (`G-LC74SXTVHY`) igual que en el original. Para quitarlo, borra los dos `<Script>` de `app/layout.tsx`.
+Se mantiene Google Analytics 4 (`G-LC74SXTVHY`) igual que en el original. Para quitarlo, borra los dos `<Script>` de `components/layout/SiteScripts.tsx`. No se carga en el panel de cliente.
+
+
+## Panel de cliente (/panel/)
+
+Panel propio que sustituye al área de cliente de WHMCS: universos Inicio · Bare Metal · Web Cloud · Dominios · Otros, como la consola de OVH con la marca de Cloudin. Análisis y mapa de funciones en `docs/panel-cliente.md`. Arquitectura en `docs/panel/architecture.md`, reparto por áreas en `docs/panel/areas.md` y decisiones en `docs/panel/decisions.md`. Detalles en NOTAS.md, puntos 43 a 46.
+
+### Arrancar en modo simulado (sin tocar WHMCS, Plesk ni registradores)
+
+```bash
+npm install
+USE_MOCK_PROVIDERS=true npm run dev                     # desarrollo
+USE_MOCK_PROVIDERS=true RATE_LIMITS_RELAXED=true sh tools/serve.sh   # producción local en :3000
+```
+
+**Acceso de demostración (SOLO con el simulado):** `demo@cloudin.test` / `Cloudin-Demo-2026`. Hay otro cliente, `otro@cloudin.test` con la misma contraseña, para probar que nadie ve lo de otro. Los datos son ficticios: `server/providers/billing/mock-data.ts`. Las sesiones y la auditoría sí se guardan en la base de datos (`DATABASE_URL`), marcadas como `mock`.
+
+Sin `USE_MOCK_PROVIDERS` el panel usa el WHMCS real **en solo lectura**. Hoy la credencial no tiene `ValidateLogin`, así que el acceso real dice que aún se está activando (permisos que faltan: `docs/panel/decisions.md`).
+
+### Variables de entorno (también en Vercel)
+
+| Variable | Para qué |
+|---|---|
+| `WHMCS_API_URL`, `WHMCS_IDENTIFIER`, `WHMCS_SECRET` | API de WHMCS |
+| `WHMCS_PROXY_URL`, `WHMCS_PROXY_TOKEN` | Reenviador de IP fija. **Obligatorio en Vercel**: WHMCS solo admite IPs en lista blanca |
+| `WHMCS_WRITE_ENABLED` | Escrituras en WHMCS (`true` para activarlas; por defecto apagadas) |
+| `DATABASE_URL` | Supabase, pooler en modo transacción (puerto 6543) |
+| `DIRECT_URL` | Supabase, sesión (5432): solo migraciones |
+| `AUTH_SECRET` | 32+ caracteres aleatorios: firma cookies y cifra el 2FA |
+| `APP_URL` | Origen público (`https://cloudin.pro`) para la comprobación de origen |
+| `PLESK_SERVERS`, `PLESK_WRITE_ENABLED` | Servidores Plesk (JSON con id de servidor de WHMCS, host y clave) |
+| `DONDOMINIO_API_USER`, `DONDOMINIO_API_PASSWORD` | DonDominio (registros nuevos) |
+| `DINAHOSTING_USER`, `DINAHOSTING_PASSWORD` | dinahosting |
+| `REGISTRAR_WRITE_ENABLED` | Escrituras en registradores y DNS |
+| `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe de Cloudin (opcional) |
+| `USE_MOCK_PROVIDERS`, `MOCK_WHMCS`, `MOCK_PLESK`, `MOCK_DONDOMINIO`, `MOCK_DINAHOSTING`, `MOCK_STRIPE` | Proveedores simulados (todos o uno a uno) |
+| `MOCK_WRITES_DISABLED`, `RATE_LIMITS_RELAXED` | Solo pruebas con el simulado |
+
+Nombres sin valores en `.env.example`. Ningún secreto llega al navegador.
+
+### Base de datos
+
+Supabase Postgres con Drizzle (`server/db/schema.ts`):
+
+```bash
+npm run db:generate -- --name <cambio>   # nueva migración en server/db/migrations/
+npm run db:migrate                        # aplicarla (usa DIRECT_URL)
+```
+
+### Pruebas
+
+```bash
+npm run verify                                         # typecheck + lint + Vitest
+BASE_URL=http://localhost:3000 npm run e2e             # Playwright, con el servidor simulado ya arrancado
+E2E_START=1 npm run e2e                                # Playwright arranca él mismo el servidor simulado
+npm run whmcs:check                                    # lectura real de un cliente de WHMCS (sin datos personales)
+```
+
+Las pruebas de la web (`tools/*.mjs` y `node tools/checks.mjs`) usan `http://localhost:3000` o el que indique `BASE_URL`.
