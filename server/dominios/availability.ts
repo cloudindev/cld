@@ -88,7 +88,9 @@ export async function searchDomains(query: string): Promise<{ offers: DomainOffe
   try {
     results = (await newDomainRegistrar().checkAvailability(names)).map(r => ({ domain: r.domain, available: r.available, premium: r.premium }));
   } catch (error) {
-    if (!isProviderError(error) || !['not_configured', 'permission_denied', 'client_error'].includes(error.kind)) throw error;
+    // Cualquier fallo de DonDominio (sin configurar, IP no autorizada, reenviador caído, tiempo agotado…)
+    // cae a WHMCS: el cliente siempre ve un resultado y no una búsqueda rota.
+    log.warn('dominios.registrar_check_failed', { kind: isProviderError(error) ? error.kind : 'error' });
     source = 'whmcs';
     results = [];
     for (const d of names) {
@@ -161,7 +163,7 @@ export async function checkTransfer(rawDomain: string): Promise<TransferOffer | 
     if (availability[0]?.available) return { ...base, status: 'not-registered', note: 'Este dominio está libre: no hay nada que transferir, puedes registrarlo.' };
     return { ...base, status: 'blocked', note: 'Ahora mismo no se puede transferir. Suele ser porque está bloqueado en tu proveedor actual o porque se registró o transfirió hace menos de 60 días.' };
   } catch (error) {
-    if (isProviderError(error) && !['not_configured', 'permission_denied', 'client_error'].includes(error.kind)) throw error;
+    log.warn('dominios.registrar_transfer_check_failed', { kind: isProviderError(error) ? error.kind : 'error' });
   }
   // Respaldo: WHMCS DomainWhois solo dice si está registrado.
   try {

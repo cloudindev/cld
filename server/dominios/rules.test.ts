@@ -1,6 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetEnvCache } from '../env';
-import { resetProviders } from '../providers';
+import { newDomainRegistrar, resetProviders } from '../providers';
+import { ProviderError } from '../providers/errors';
 import type { DnsRecord } from '../providers/dns/types';
 import { candidatesFor, checkoutHref, checkTransfer, searchDomains } from './availability';
 import { planTemplate, templateRecords } from './templates';
@@ -119,6 +120,15 @@ describe('disponibilidad y precios', () => {
     const taken = (await searchDomains('panaderia-espiga-demo.es')).offers[0]!;
     expect(taken).toMatchObject({ available: false });
     expect(taken.note).toContain('transferirlo');
+  });
+
+  it('si DonDominio falla (reenviador caído, IP sin autorizar…), la búsqueda sigue con WHMCS', async () => {
+    const reg = newDomainRegistrar();
+    vi.spyOn(reg, 'checkAvailability').mockRejectedValue(new ProviderError('proxy: not configured', { provider: 'dondominio', action: 'domain/check', kind: 'server_error', httpStatus: 500 }));
+    const { offers, source } = await searchDomains('mi-pan-nuevo.es');
+    expect(source).toBe('whmcs');
+    expect(offers.length).toBeGreaterThan(0);
+    expect(offers.some(o => o.available !== null)).toBe(true);
   });
 
   it('transferencias y enlace a la compra', async () => {
