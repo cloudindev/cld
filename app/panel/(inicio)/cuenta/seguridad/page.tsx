@@ -23,6 +23,7 @@ export default async function SecurityPage() {
   } catch {
     sessions = null;
   }
+  if (sessions) sessions = [...sessions].sort((a, b) => Number(b.current) - Number(a.current));
   const others = (sessions ?? []).filter(x => !x.current).length;
   return (
     <div className={s.stack}>
@@ -42,21 +43,39 @@ export default async function SecurityPage() {
         {sessions === null ? (
           <ErrorState message="No hemos podido leer tus sesiones. Inténtalo de nuevo en unos minutos." />
         ) : (
-          <ul className={c.sessions} aria-label="Sesiones abiertas">
-            {sessions.map(x => (
-              <li key={x.id} className={c.session} data-testid="session-row">
-                <div>
-                  <p className={c.sessionName}>
-                    {describeAgent(x.userAgent)} {x.current && <Badge tone="success">Esta sesión</Badge>} {x.mfaVerified && <Badge tone="info">Dos pasos</Badge>}
-                  </p>
-                  <p className={c.sessionMeta}>{maskIp(x.ip)} · desde {formatDateTime(x.createdAt)} · caduca {formatDateTime(x.expiresAt)}</p>
-                </div>
-                {!x.current && <ConfirmActionForm action={revokeSessionAction} fields={{ sessionId: x.id }} label="Cerrar" confirmText="" variant="ghost" needsConfirm={false} />}
-              </li>
-            ))}
-          </ul>
+          <>
+            <SessionList sessions={sessions.slice(0, VISIBLE_SESSIONS)} label="Sesiones abiertas" />
+            {sessions.length > VISIBLE_SESSIONS && (
+              <details className={c.moreSessions}>
+                <summary>Ver {sessions.length - VISIBLE_SESSIONS} {sessions.length - VISIBLE_SESSIONS === 1 ? 'sesión más' : 'sesiones más'}</summary>
+                <SessionList sessions={sessions.slice(VISIBLE_SESSIONS)} label="Más sesiones abiertas" />
+              </details>
+            )}
+          </>
         )}
       </Card>
     </div>
+  );
+}
+
+// Con muchas sesiones (varios dispositivos o navegadores) la lista se haría eterna: se ven las primeras
+// (la actual va primero) y el resto se despliega.
+const VISIBLE_SESSIONS = 8;
+
+function SessionList({ sessions, label }: { sessions: SessionView[]; label: string }) {
+  return (
+    <ul className={c.sessions} aria-label={label}>
+      {sessions.map(x => (
+      <li key={x.id} className={c.session} data-testid="session-row">
+        <div>
+          <p className={c.sessionName}>
+            {describeAgent(x.userAgent)} {x.current && <Badge tone="success">Esta sesión</Badge>} {x.mfaVerified && <Badge tone="info">Dos pasos</Badge>}
+          </p>
+          <p className={c.sessionMeta}>{maskIp(x.ip)} · desde {formatDateTime(x.createdAt)} · caduca {formatDateTime(x.expiresAt)}</p>
+        </div>
+        {!x.current && <ConfirmActionForm action={revokeSessionAction} fields={{ sessionId: x.id }} label="Cerrar" confirmText="" variant="ghost" needsConfirm={false} />}
+      </li>
+      ))}
+    </ul>
   );
 }

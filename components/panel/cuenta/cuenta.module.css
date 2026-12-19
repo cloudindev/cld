@@ -53,6 +53,8 @@
 .secret { font: 600 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; color: var(--p-navy); overflow-wrap: anywhere; }
 
 .sessions { list-style: none; margin: 0; padding: 0; }
+.moreSessions > summary { padding: 14px 20px; color: var(--p-link); font-weight: 500; cursor: pointer; }
+.moreSessions[open] > summary { border-bottom: 1px solid var(--p-border); }
 .session { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--p-border); }
 .session:last-child { border-bottom: 0; }
 .sessionName { margin: 0; font-weight: 600; color: var(--p-navy); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
