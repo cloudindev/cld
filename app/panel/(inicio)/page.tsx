@@ -76,8 +76,8 @@ export default async function PanelHome() {
               rows={sum.invoices.data.unpaid.slice(0, 5)}
               rowKey={i => i.invoiceId}
               columns={[
-                { key: 'n', label: 'Factura', primary: true, render: i => <Link href={`/panel/facturas/${i.invoiceId}/`}>{i.invoiceNumber ?? `#${i.invoiceId}`}</Link> },
-                { key: 'due', label: 'Vence', render: i => formatDate(i.dueDate) },
+                { key: 'n', label: 'Factura', nowrap: true, primary: true, render: i => <Link href={`/panel/facturas/${i.invoiceId}/`}>{i.invoiceNumber ?? `#${i.invoiceId}`}</Link> },
+                { key: 'due', label: 'Vence', nowrap: true, render: i => formatDate(i.dueDate) },
                 { key: 'st', label: 'Estado', render: i => <StatusBadge status={invoiceDisplayStatus(i.status, i.dueDate, today)} /> },
                 { key: 'total', label: 'Importe', align: 'right', render: i => formatMoney(i.balanceCents, i.currencyCode ?? 'EUR') },
               ]}
@@ -97,8 +97,8 @@ export default async function PanelHome() {
               rowKey={r => `${r.kind}-${r.id}`}
               columns={[
                 { key: 'name', label: 'Servicio', primary: true, render: r => <><Link href={r.href}>{r.name}</Link><div className={s.muted} style={{ fontSize: 12, fontWeight: 400 }}>{r.detail}</div></> },
-                { key: 'date', label: 'Vence', render: r => { const d = daysUntil(r.date); return <span title={formatDate(r.date)} style={d !== null && d < 0 ? { color: 'var(--p-danger)' } : undefined}>{formatDate(r.date)} · {relativeDays(d)}</span>; } },
-                { key: 'amount', label: 'Renovación', align: 'right', render: r => formatMoney(r.amountCents) },
+                { key: 'date', label: 'Vence', nowrap: true, render: r => { const d = daysUntil(r.date); return <span title={formatDate(r.date)} style={d !== null && d < 0 ? { color: 'var(--p-danger)' } : undefined}>{formatDate(r.date)} · {relativeDays(d)}</span>; } },
+                { key: 'amount', label: 'Renovación', nowrap: true, align: 'right', render: r => formatMoney(r.amountCents) },
               ]}
             />
           )}
@@ -113,14 +113,14 @@ export default async function PanelHome() {
             <div className={`${s.grid} ${s.grid4}`}>
               <Stat label="Bare Metal" value={sum.services.data.byUniverse['bare-metal']} hint="VPS, dedicados, licencias e IP" href={universeHref('bare-metal', sum.services.data.bySection)} />
               <Stat label="Web Cloud" value={sum.services.data.byUniverse['web-cloud']} hint="Alojamientos y correo" href={universeHref('web-cloud', sum.services.data.bySection)} />
-              <Stat label="Dominios" value={sum.domains.ok ? sum.domains.data.active : '—'} hint={sum.domains.ok && sum.domains.data.expiringSoon > 0 ? `${sum.domains.data.expiringSoon} vencen pronto` : 'Registrados con nosotros'} href="/panel/dominios/" />
+              <Stat label="Dominios" value={sum.domains.ok ? sum.domains.data.total : '—'} hint={!sum.domains.ok ? 'Registrados con nosotros' : sum.domains.data.expiringSoon > 0 ? `${sum.domains.data.expiringSoon} vencen pronto` : `${sum.domains.data.active} activos`} href="/panel/dominios/" />
               <Stat label="Otros" value={sum.services.data.byUniverse.otros} hint="Servicios de agencia y más" href={universeHref('otros', sum.services.data.bySection)} />
             </div>
             <SectionLinks
               links={[
                 ...universeSections(sum.services.data.bySection)['bare-metal'],
                 ...universeSections(sum.services.data.bySection)['web-cloud'],
-                { label: 'Dominios', href: '/panel/dominios/', count: sum.domains.ok ? sum.domains.data.active : 0 },
+                { label: 'Dominios', href: '/panel/dominios/', count: sum.domains.ok ? sum.domains.data.total : 0 },
                 ...universeSections(sum.services.data.bySection).otros,
               ]}
             />

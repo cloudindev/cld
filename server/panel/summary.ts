@@ -52,7 +52,7 @@ export interface Summary {
   client: Block<ClientDetails>;
   invoices: Block<{ unpaid: InvoiceSummary[]; totalDueCents: number; currency: string }>;
   services: Block<{ byUniverse: Record<Universe, number>; bySection: Partial<Record<Section, number>>; active: number; suspended: number }>;
-  domains: Block<{ active: number; expiringSoon: number }>;
+  domains: Block<{ total: number; active: number; expiringSoon: number }>;
   renewals: Block<Renewal[]>;
   tickets: Block<TicketCounts>;
 }
@@ -119,6 +119,7 @@ export async function loadSummary(clientId: number, now = new Date()): Promise<S
     ? {
         ok: true,
         data: {
+          total: domains.data.length,
           active: domains.data.filter(d => d.status === 'Active').length,
           expiringSoon: domains.data.filter(d => d.status === 'Active' && d.expiryDate !== null && d.expiryDate <= until).length,
         },
