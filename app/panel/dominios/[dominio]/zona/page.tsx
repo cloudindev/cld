@@ -58,8 +58,8 @@ export default async function ZonePage({ params }: { params: Promise<{ dominio: 
             rows={sorted}
             rowKey={r => r.id}
             columns={[
-              { key: 't', label: 'Tipo', render: r => <span className={s.typeBadge}>{r.type}</span> },
               { key: 'h', label: 'Nombre', primary: true, render: r => <span className={s.mono}>{r.host}</span> },
+              { key: 't', label: 'Tipo', render: r => <span className={s.typeBadge}>{r.type}</span> },
               { key: 'v', label: 'Valor', render: r => <span className={s.recordValue}>{r.priority !== null && r.priority !== undefined ? `${r.priority} ` : ''}{r.value}</span> },
               { key: 'ttl', label: 'TTL', render: r => r.ttl },
               {
