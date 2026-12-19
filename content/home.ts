@@ -207,12 +207,22 @@ export const cta = {
 };
 
 /* ---------- Familia Cloudin ---------- */
-export const family = [
-  { src: '/wp-content/uploads/2025/01/cloudin-famil-1.png', alt: '' },
-  { src: '/wp-content/uploads/2025/01/cloudin-famil-2.png', alt: '', href: 'https://thesquads.io/es/' },
-  { src: '/wp-content/uploads/2025/01/cloudin-famil-3.png', alt: '', href: 'https://chatbotweb.io/' },
-  { src: '/wp-content/uploads/2025/02/cloudin-family-4.png', alt: 'NAS Synology', href: 'https://synology.com.es' },
-];
+// «¿Necesitas más?»: el monstruo de Cloudin y los servicios de la familia (cambiados a petición del cliente,
+// ver NOTAS.md, punto 44). Antes eran 3 imágenes: thesquads, chatbotweb y Synology.
+// TEXTOS PROVISIONALES de rentevent y visitcontrol: sus webs no dicen a qué se dedican (visitcontrol.es no respondía).
+export const family = {
+  intro: { src: '/family/necesitas-mas.webp', alt: '¿Necesitas más? Servicios powered by Cloudin' },
+  more: 'Más info',
+  newTab: '(se abre en una pestaña nueva)',
+  services: [
+    { name: 'thesquads.io', href: 'https://thesquads.io/es/', title: 'SEO', subtitle: 'Posicionamiento para inconformistas', icon: 'seo', theme: 'squads' },
+    { name: 'olabrain.com', href: 'https://olabrain.com/', title: 'IA', subtitle: 'Agentes para empresas', icon: 'ia', theme: 'olabrain' },
+    { name: 'rentevent.com', href: 'https://rentevent.com/', title: 'Alquiler', subtitle: 'Software para eventos', icon: 'tent', theme: 'rentevent' },
+    { name: 'buffetapp.es', href: 'https://buffetapp.es/', title: 'Buffets', subtitle: 'Pedidos por rondas', icon: 'buffet', theme: 'buffet' },
+    { name: 'upcamp.es', href: 'https://upcamp.es/', title: 'Campings', subtitle: 'Gestión en la nube', icon: 'camp', theme: 'upcamp' },
+    { name: 'visitcontrol.es', href: 'https://visitcontrol.es/', title: 'Visitas', subtitle: 'Control de accesos', icon: 'visit', theme: 'visit' },
+  ],
+} as const;
 
 /* ---------- Selector Hosting Web / VPS + planes (añadido; no existe en el original) ---------- */
 // TODO: subtítulo de VPS provisional, pendiente de confirmar.
