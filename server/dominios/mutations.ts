@@ -88,8 +88,8 @@ export class DomainRefusal extends Error {
 }
 
 async function registrarWith(domain: Domain, cap: RegistrarCapability, action: string): Promise<RegistrarProvider> {
-  const { provider } = await registrarFor(domain);
-  if (!provider) throw new DomainRefusal(UNKNOWN_REGISTRAR_MESSAGE);
+  const { provider, resolution } = await registrarFor(domain);
+  if (!provider) throw new DomainRefusal(resolution.kind === 'unknown' && resolution.message ? resolution.message : UNKNOWN_REGISTRAR_MESSAGE);
   if (!provider.capabilities.includes(cap)) throw unsupported(provider.name, action);
   return provider;
 }

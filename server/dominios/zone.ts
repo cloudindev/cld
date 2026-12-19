@@ -1,5 +1,6 @@
 import 'server-only';
 import { env, isMocked } from '../env';
+import { isManageableDomainStatus } from '../guards/ownership-core';
 import { dnsFor } from '../providers';
 import type { Domain } from '../providers/billing/types';
 import type { DnsResolution } from '../providers/dns/resolve';
@@ -21,7 +22,8 @@ export interface ZoneContext {
  */
 export async function resolveZone(domain: Domain): Promise<ZoneContext> {
   const mocked = env().USE_MOCK_PROVIDERS || isMocked('plesk');
-  const live = mocked ? [] : await lookupNameservers(domain.domain);
+  // Un dominio no activo no se consulta (dnsFor lo deja en solo lectura); tampoco el DNS público.
+  const live = mocked || !isManageableDomainStatus(domain.status) ? [] : await lookupNameservers(domain.domain);
   const { provider, resolution, nameservers } = await dnsFor(live.length > 0 ? { ...domain, nameservers: live } : domain);
   return { provider, resolution, nameservers, source: live.length > 0 ? 'public' : 'whmcs' };
 }

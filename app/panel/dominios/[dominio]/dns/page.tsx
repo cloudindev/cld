@@ -23,7 +23,7 @@ export default async function NameserversPage({ params }: { params: Promise<{ do
   if (!p) {
     return (
       <div className={ui.stack}>
-        <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="Cambiar servidores DNS" />
+        <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="Cambiar servidores DNS" message={registrar.resolution.kind === 'unknown' ? registrar.resolution.message : undefined} />
         <Card title="Servidores DNS actuales">
           <ul className={s.nsList}>{(zone?.nameservers ?? domain.nameservers).map(n => <li key={n} className={s.mono}>{n}</li>)}</ul>
         </Card>

@@ -7,10 +7,12 @@ import { UNKNOWN_REGISTRAR_MESSAGE } from '@/server/providers/registrar/resolve'
 import { DomainActionForm } from './DomainActionForm';
 import s from './dominios.module.css';
 
-export function UnknownRegistrarNotice({ domainId, domain, what }: { domainId: number; domain: string; what: string }) {
+/** Sin registrador: desconocido, o dominio no activo (`message` = INACTIVE_DOMAIN_MESSAGE de `registrarFor`). */
+export function UnknownRegistrarNotice({ domainId, domain, what, message }: { domainId: number; domain: string; what: string; message?: string }) {
+  const inactive = !!message && message !== UNKNOWN_REGISTRAR_MESSAGE;
   return (
-    <Notice tone="warning" title="Registrador no conectado al panel">
-      <p>{UNKNOWN_REGISTRAR_MESSAGE}</p>
+    <Notice tone="warning" title={inactive ? 'Dominio no activo' : 'Registrador no conectado al panel'}>
+      <p>{inactive ? message : UNKNOWN_REGISTRAR_MESSAGE}</p>
       <div className={f.actions} style={{ marginTop: 10 }}>
         <OpenTicketButton domainId={domainId} subject={`${what} · ${domain}`} small />
       </div>
@@ -20,7 +22,7 @@ export function UnknownRegistrarNotice({ domainId, domain, what }: { domainId: n
 
 export function ExternalDnsNotice({ reason, domainId, domain }: { reason: DnsResolution['reason']; domainId: number; domain: string }) {
   return (
-    <Notice tone="info" title="DNS externo: solo lectura">
+    <Notice tone="info" title={reason === 'inactive' ? 'Dominio no activo' : 'DNS externo: solo lectura'}>
       <p>{EXTERNAL_DNS_MESSAGE[reason] || EXTERNAL_DNS_MESSAGE['third-party']}</p>
       <div className={f.actions} style={{ marginTop: 10 }}>
         <OpenTicketButton domainId={domainId} subject={`Zona DNS · ${domain}`} small />

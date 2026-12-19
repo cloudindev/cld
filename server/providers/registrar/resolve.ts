@@ -19,6 +19,10 @@ export function registrarFromWhmcs(module: string | null | undefined): Registrar
 export const UNKNOWN_REGISTRAR_MESSAGE =
   'Este dominio está registrado con un proveedor que todavía no está conectado al panel. Puedes verlo, pero para cambiar sus servidores DNS, contactos, bloqueo o código de transferencia abre un ticket y lo hacemos por ti.';
 
+/** Dominio pendiente, cancelado, transferido o caducado: no se consulta al registrador ni a la zona. */
+export const INACTIVE_DOMAIN_MESSAGE =
+  'Este dominio no está activo en tu cuenta (pendiente, caducado, cancelado o transferido), así que no se puede gestionar desde el panel. Si está caducado puedes renovarlo; para cualquier otra cosa, abre un ticket.';
+
 export type RegistrarResolution =
   | { kind: 'provider'; name: RegistrarName; source: 'whmcs' | 'discovered' }
   | { kind: 'unknown'; message: string };

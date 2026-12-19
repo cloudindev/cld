@@ -14,7 +14,8 @@ const PATTERNS: readonly { kind: Exclude<DnsKind, 'external'>; re: RegExp }[] = 
 export interface DnsResolution {
   kind: DnsKind;
   /** Por qué es externa (para explicarlo en la ficha). */
-  reason: 'match' | 'no-nameservers' | 'mixed' | 'third-party';
+  /** `inactive`: el dominio no está activo en WHMCS y la zona no se consulta (ver `isManageableDomainStatus`). */
+  reason: 'match' | 'no-nameservers' | 'mixed' | 'third-party' | 'inactive';
 }
 
 export function resolveDnsKind(nameservers: readonly string[]): DnsResolution {
@@ -30,5 +31,6 @@ export const EXTERNAL_DNS_MESSAGE: Record<DnsResolution['reason'], string> = {
   match: '',
   'no-nameservers': 'No hemos podido leer los servidores DNS de este dominio. Si quieres que gestionemos su zona, abre un ticket.',
   mixed: 'Este dominio usa servidores DNS de varios proveedores a la vez. Te mostramos la zona en solo lectura; para cambiarla, abre un ticket.',
+  inactive: 'Este dominio no está activo en tu cuenta (pendiente, caducado, cancelado o transferido): su zona DNS no se puede ver ni cambiar desde el panel. Si necesitas algo, abre un ticket.',
   'third-party': 'La zona DNS de este dominio se gestiona fuera de Cloudin (en el proveedor de sus servidores DNS). Te la mostramos en solo lectura; los cambios se hacen allí o abriendo un ticket.',
 };

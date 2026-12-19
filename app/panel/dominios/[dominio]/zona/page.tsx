@@ -25,6 +25,8 @@ export default async function ZonePage({ params }: { params: Promise<{ dominio: 
   if (!zone.ok) return <Card><ErrorState message={zone.message} /></Card>;
 
   const { provider, resolution } = zone.data;
+  // Dominio no activo: ni registros (aunque sean públicos) ni formularios; solo la explicación.
+  if (resolution.reason === 'inactive') return <ExternalDnsNotice reason={resolution.reason} domainId={domain.domainId} domain={domain.domain} />;
   const records = await attempt('records', () => provider.listRecords(domain.domain));
   const types = recordTypesFor(provider.kind);
   const editable = !provider.readOnly && provider.writeEnabled && provider.capabilities.includes('records');

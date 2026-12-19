@@ -17,7 +17,8 @@ import type { PaymentProvider } from './payment/types';
 import { createDinahostingRegistrar } from './registrar/dinahosting';
 import { createDonDominioRegistrar } from './registrar/dondominio';
 import { MockRegistrar } from './registrar/mock';
-import { registrarFromWhmcs, UNKNOWN_REGISTRAR_MESSAGE, type RegistrarResolution } from './registrar/resolve';
+import { INACTIVE_DOMAIN_MESSAGE, registrarFromWhmcs, UNKNOWN_REGISTRAR_MESSAGE, type RegistrarResolution } from './registrar/resolve';
+import { isManageableDomainStatus } from '../guards/ownership-core';
 import { createWhmcsModuleRegistrar } from './registrar/whmcs-module';
 import type { RegistrarProvider } from './registrar/types';
 import { notConfiguredProvider } from './stub';
@@ -166,6 +167,8 @@ export async function resolveRegistrar(domain: Domain): Promise<RegistrarResolut
 
 /** Proveedor ya instanciado para un dominio del cliente, o null si el registrador es desconocido. */
 export async function registrarFor(domain: Domain): Promise<{ provider: RegistrarProvider | null; resolution: RegistrarResolution }> {
+  // Dominio pendiente, cancelado, transferido o caducado: nunca se llama al registrador (ni para descubrirlo).
+  if (!isManageableDomainStatus(domain.status)) return { provider: null, resolution: { kind: 'unknown', message: INACTIVE_DOMAIN_MESSAGE } };
   const resolution = await resolveRegistrar(domain);
   if (resolution.kind === 'unknown') return { provider: null, resolution };
   if (resolution.name === 'whmcs-registrar') {
@@ -202,6 +205,8 @@ export function dns(kind: DnsKind): DnsProvider {
  * por una consulta DNS pública.
  */
 export async function dnsFor(domain: Domain): Promise<{ provider: DnsProvider; resolution: DnsResolution; nameservers: string[] }> {
+  // Dominio no activo: zona en «solo lectura» sin consultar a nadie (ver `isManageableDomainStatus`).
+  if (!isManageableDomainStatus(domain.status)) return { provider: dns('external'), resolution: { kind: 'external', reason: 'inactive' }, nameservers: domain.nameservers };
   let nameservers = domain.nameservers;
   if (nameservers.length === 0) {
     const { provider } = await registrarFor(domain).catch(() => ({ provider: null }));

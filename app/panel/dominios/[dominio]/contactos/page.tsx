@@ -31,7 +31,7 @@ export default async function ContactsPage({ params }: { params: Promise<{ domin
   const ctx = await requirePanelContext(`/panel/dominios/${encodeURIComponent(routeName(dominio))}/contactos/`);
   const { domain, registrar } = await loadDomainDetail(ctx, routeName(dominio));
   const p = registrar.provider;
-  if (!p) return <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="Contactos del dominio" />;
+  if (!p) return <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="Contactos del dominio" message={registrar.resolution.kind === 'unknown' ? registrar.resolution.message : undefined} />;
   if (!p.capabilities.includes('contacts')) {
     return <Unavailable title="Los contactos no se pueden cambiar desde el panel" domainId={domain.domainId} subject={`Contactos · ${domain.domain}`}>Este registrador no lo permite por API.</Unavailable>;
   }

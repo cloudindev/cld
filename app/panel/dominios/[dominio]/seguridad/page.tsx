@@ -14,7 +14,7 @@ export default async function SecurityPage({ params }: { params: Promise<{ domin
   const ctx = await requirePanelContext(`/panel/dominios/${encodeURIComponent(routeName(dominio))}/seguridad/`);
   const { domain, registrar, info } = await loadDomainDetail(ctx, routeName(dominio));
   const p = registrar.provider;
-  if (!p) return <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="Seguridad del dominio (bloqueo, código de transferencia)" />;
+  if (!p) return <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="Seguridad del dominio (bloqueo, código de transferencia)" message={registrar.resolution.kind === 'unknown' ? registrar.resolution.message : undefined} />;
   const i = info?.ok ? info.data : null;
   const caps = p.capabilities;
 

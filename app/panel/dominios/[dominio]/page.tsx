@@ -28,7 +28,7 @@ export default async function DomainSummary({ params }: { params: Promise<{ domi
 
   return (
     <div className={ui.stack}>
-      {registrar.resolution.kind === 'unknown' && <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="Gestión del dominio" />}
+      {registrar.resolution.kind === 'unknown' && <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="Gestión del dominio" message={registrar.resolution.kind === 'unknown' ? registrar.resolution.message : undefined} />}
       {info && !info.ok && (
         <Notice tone="warning" title="No hemos podido leer los datos del registrador">{info.message}</Notice>
       )}

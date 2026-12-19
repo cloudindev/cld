@@ -17,7 +17,7 @@ export default async function DnssecPage({ params }: { params: Promise<{ dominio
   const ctx = await requirePanelContext(`/panel/dominios/${encodeURIComponent(routeName(dominio))}/dnssec/`);
   const { domain, registrar } = await loadDomainDetail(ctx, routeName(dominio));
   const p = registrar.provider;
-  if (!p) return <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="DNSSEC" />;
+  if (!p) return <UnknownRegistrarNotice domainId={domain.domainId} domain={domain.domain} what="DNSSEC" message={registrar.resolution.kind === 'unknown' ? registrar.resolution.message : undefined} />;
   if (!p.capabilities.includes('dnssec')) {
     return (
       <Unavailable title="DNSSEC no está disponible para este dominio desde el panel" domainId={domain.domainId} subject={`DNSSEC · ${domain.domain}`}>
