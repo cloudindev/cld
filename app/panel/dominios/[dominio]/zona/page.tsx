@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Card, DataTable, EmptyState, ErrorState, Notice, uiStyles as ui, WritesDisabledNotice } from '@/components/panel/ui';
+import { buttonClass, Card, DataTable, EmptyState, ErrorState, Notice, uiStyles as ui, WritesDisabledNotice } from '@/components/panel/ui';
 import f from '@/components/panel/forms.module.css';
 import { DomainActionForm } from '@/components/panel/dominios/DomainActionForm';
 import { ExternalDnsNotice, Unavailable } from '@/components/panel/dominios/parts';
@@ -72,7 +72,7 @@ export default async function ZonePage({ params }: { params: Promise<{ dominio: 
                   ) : (
                     <div className={s.rowActions}>
                       <details className={s.editRow}>
-                        <summary>Editar</summary>
+                        <summary className={buttonClass('secondary', true)}>Editar</summary>
                         <div className={s.editPanel}>
                           <DomainActionForm op="record.update" domain={domain.domain} hidden={{ id: r.id }} submitLabel="Guardar cambios" small>
                             <RecordFields types={types} initial={{ type: r.type, host: r.host, value: r.value, ttl: r.ttl, priority: r.priority }} />

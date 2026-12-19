@@ -27,7 +27,8 @@
 .recordValue { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; word-break: break-word; }
 .typeBadge { display: inline-block; min-width: 52px; padding: 2px 8px; border-radius: 6px; background: var(--p-navy); color: #fff; font: 600 12px/1.6 var(--font-poppins); text-align: center; }
 .rowActions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-.editRow summary { cursor: pointer; color: var(--p-link); font-size: 13px; list-style: none; }
+.editRow summary { cursor: pointer; list-style: none; }
+.editRow { text-align: right; }
 .editRow summary::-webkit-details-marker { display: none; }
 .editRow[open] { flex-basis: 100%; }
 .editPanel { margin-top: 12px; padding: 16px; border: 1px solid var(--p-border); border-radius: var(--p-radius-sm); background: #fbfcfe; text-align: left; }
