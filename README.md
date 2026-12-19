@@ -343,3 +343,19 @@ USE_MOCK_PROVIDERS=true npm run dev        # http://localhost:3000/comprar/?pid=
 BASE_URL=http://localhost:3000 npx playwright test tests/e2e/compra.spec.ts
 ```
 
+### Integración del panel (todas las áreas)
+
+Las seis áreas están en `feat/panel` (NOTAS.md, punto 53). Enlaces entre ellas:
+
+- **Tickets:** `ticketLink({ serviceId, domainId, subject, department })` en todas las áreas.
+- **DNS:** `dnsFor(domain)` decide el proveedor por los servidores DNS; la zona en Plesk la sirve un solo cliente (`hosting/plesk-dns.ts`).
+- **Compra:** Dominios › Registrar/Transferir y los botones de la web llevan a `/comprar/`; `/comprar/?dominio=X&tipo=…` abre la búsqueda con el dominio puesto.
+- **Resumen:** números y accesos de cada universo; la cabecera de la web muestra el menú de la cuenta con sesión.
+
+```bash
+USE_MOCK_PROVIDERS=true RATE_LIMITS_RELAXED=true sh tools/serve.sh       # servidor simulado RECIÉN arrancado
+BASE_URL=http://localhost:3000 npx playwright test                       # todas las áreas + integración
+BASE_URL=http://localhost:3000 npx playwright test tests/e2e/integracion.spec.ts   # recorrido a 1440 y 390 px
+```
+
+**Variables de entorno en Vercel** (nombres; valores solo en `.env.local` y en Vercel): `WHMCS_API_URL`, `WHMCS_IDENTIFIER`, `WHMCS_SECRET`, `WHMCS_PROXY_URL`, `WHMCS_PROXY_TOKEN`, `WHMCS_WRITE_ENABLED`, `WHMCS_CLIENT_AREA_URL` (opcional), `DATABASE_URL`, `AUTH_SECRET`, `APP_URL`; cuando existan: `PLESK_SERVERS`, `PLESK_WRITE_ENABLED`, `DONDOMINIO_API_USER`, `DONDOMINIO_API_PASSWORD`, `DINAHOSTING_USER`, `DINAHOSTING_PASSWORD`, `REGISTRAR_API_LIVE`, `REGISTRAR_WRITE_ENABLED`, `REGISTRAR_PROXY_URL`, `REGISTRAR_PROXY_TOKEN`, `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `CLOUDIN_BANK_TRANSFER_HOLDER`, `CLOUDIN_BANK_TRANSFER_IBAN` (y `…_BANK`, `…_BIC`), `SUPPORT_DEPARTMENT_IDS`, `INFRA_PROVIDER`, `INFRA_WRITE_ENABLED`. `DIRECT_URL` y `SUPABASE_PROJECT_REF` solo hacen falta para migrar. Nunca en producción: `USE_MOCK_PROVIDERS`, `MOCK_*`, `RATE_LIMITS_RELAXED`, `WHMCS_DIRECT`.

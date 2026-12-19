@@ -20,7 +20,8 @@ import { DNS_RECORD_TYPES } from './types';
  */
 export const PLESK_DNS_CAPABILITIES: readonly DnsCapability[] = ['records', 'reset'];
 
-const recordSchema = z.object({
+/** Forma de un registro de `GET /api/v2/dns/records` (el cliente la valida con zod). */
+export const pleskRecordSchema = z.object({
   id: z.union([z.number(), z.string()]).transform(v => String(v)),
   type: z.string(),
   host: z.string(),
@@ -29,13 +30,12 @@ const recordSchema = z.object({
   ttl: z.union([z.string(), z.number()]).optional().nullable(),
 });
 
-
 function isRecordType(t: string): t is DnsRecordType {
   return (DNS_RECORD_TYPES as readonly string[]).includes(t);
 }
 
 /** Registro de Plesk → panel. SRV en Plesk: host `_svc._proto`, valor el destino y `opt` "prioridad peso puerto". */
-export function pleskToRecord(r: z.infer<typeof recordSchema>, zone: string): DnsRecord | null {
+export function pleskToRecord(r: z.infer<typeof pleskRecordSchema>, zone: string): DnsRecord | null {
   const type = r.type.toUpperCase();
   if (!isRecordType(type)) return null;
   const host = toRelativeHost(r.host, zone);
