@@ -47,7 +47,7 @@ export function Pager({ view, estado, anio }: { view: InvoiceListView; estado: I
   if (view.pages <= 1) return null;
   return (
     <nav className={s.pager} aria-label="Páginas">
-      <span>Página {view.page} de {view.pages} · {view.total} facturas</span>
+      <span>Página {view.page} de {view.pages} · {view.total} {view.total === 1 ? 'factura' : 'facturas'}</span>
       <span className={s.pagerLinks}>
         {view.page > 1 && <a className={buttonClass('secondary', true)} href={invoicesHref({ estado, anio, p: view.page - 1 })}>Anterior</a>}
         {view.page < view.pages && <a className={buttonClass('secondary', true)} href={invoicesHref({ estado, anio, p: view.page + 1 })}>Siguiente</a>}

@@ -73,7 +73,7 @@ export default async function DomainsPage({ searchParams }: { searchParams: Prom
                 <span className="sr-only">Buscar dominio</span>
                 <input className={f.input} type="search" name="q" defaultValue={q} placeholder="Buscar dominio…" />
               </label>
-              <span className={ui.muted} aria-live="polite">{rows.length === all.length ? `${all.length} dominios` : `${rows.length} de ${all.length}`}</span>
+              <span className={ui.muted} aria-live="polite">{rows.length === all.length ? `${all.length} ${all.length === 1 ? 'dominio' : 'dominios'}` : `${rows.length} de ${all.length}`}</span>
             </form>
             {rows.length === 0 ? (
               <EmptyState title="Ningún dominio coincide" text={<>No hay dominios con «{q}». <Link href="/panel/dominios/">Ver todos</Link></>} />

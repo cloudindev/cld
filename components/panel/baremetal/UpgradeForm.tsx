@@ -89,7 +89,7 @@ export function UpgradeForm({ serviceId, route, cycleLabel, plans, gateways, def
             <span className={f.label}>Cambio a {quote.planName}</span>
             <span className={s.quoteTotal}>{formatMoney(quote.priceCents, quote.currency)}</span>
             <span className={f.help}>
-              A pagar ahora por el resto del periodo{quote.daysUntilRenewal !== null ? ` (${quote.daysUntilRenewal} días)` : ''}, impuestos aparte.
+              A pagar ahora por el resto del periodo{quote.daysUntilRenewal !== null ? ` (${quote.daysUntilRenewal} ${quote.daysUntilRenewal === 1 ? 'día' : 'días'})` : ''}, impuestos aparte.
               {quote.newRecurringCents !== null && <> Después pagarás {formatMoney(quote.newRecurringCents, quote.currency)} por periodo.</>}
             </span>
           </div>
