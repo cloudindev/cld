@@ -12,6 +12,7 @@ import { orderInvoice } from '@/server/compra/order-core';
 import { payments } from '@/server/providers';
 import type { InvoiceDetail } from '@/server/providers/billing/types';
 import { ticketLink } from '@/components/panel/soporte/ticket-link';
+import { ordersOf } from '@/server/cuenta/orders';
 
 export const metadata: Metadata = { title: { absolute: '¡Pedido recibido! | Cloudin' }, robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
@@ -51,6 +52,10 @@ export default async function Page() {
     );
   }
   const invoice = owned.kind === 'ok' ? owned.invoice : null;
+  // El panel (Pedidos) enseña el número de pedido de WHMCS (ordernum), no el id interno que devuelve AddOrder:
+  // se busca entre los pedidos de ESTE cliente; si GetOrders falla, queda el id.
+  const order = await ordersOf(ctx.clientId).then(list => list.find(o => o.orderId === cart.whmcsOrderId) ?? null).catch(() => null);
+  const orderRef = order?.orderNumber ?? String(cart.whmcsOrderId);
   const method = isPaymentMethod(cart.paymentMethod) ? cart.paymentMethod : null;
   const paid = invoice ? invoice.status === 'Paid' || invoice.balanceCents <= 0 : cart.status === 'paid';
   const value = (cart.quote?.subtotalCents ?? invoice?.subtotalCents ?? 0) / 100;
@@ -66,12 +71,12 @@ export default async function Page() {
       <section className={s.hero} data-testid="order-confirmed">
         <span className={s.heroMark} aria-hidden="true">✓</span>
         <h1 className={s.title}>¡Pedido recibido!</h1>
-        <p className={s.lead}>Gracias. Tu pedido n.º {cart.whmcsOrderId} ya está en marcha. Te avisaremos por correo cuando el servicio esté activo.</p>
+        <p className={s.lead}>Gracias. Tu pedido n.º {orderRef} ya está en marcha. Te avisaremos por correo cuando el servicio esté activo.</p>
       </section>
       <section className={s.card} aria-labelledby="resumen-pedido">
         <h2 id="resumen-pedido" className={s.h2}>Resumen</h2>
         <dl className={s.dl}>
-          <dt>Pedido</dt><dd>n.º {cart.whmcsOrderId}</dd>
+          <dt>Pedido</dt><dd>n.º {orderRef}</dd>
           {invoice && <><dt>Factura</dt><dd>{invoice.invoiceNumber ?? `#${invoice.invoiceId}`}</dd></>}
           {invoice && <><dt>Total</dt><dd>{formatMoney(invoice.totalCents, invoice.currencyCode ?? 'EUR')} (IVA incluido)</dd></>}
           {method && <><dt>Forma de pago</dt><dd>{PAYMENT_METHODS[method]}</dd></>}
@@ -84,7 +89,7 @@ export default async function Page() {
         <h2 id="siguientes" className={s.h2}>¿Y ahora?</h2>
         <div className={s.actions}>
           <a className={s.btn} href="/panel/">Ir a mi panel</a>
-          <a className={s.btnGhost} href="/panel/pedidos/">Mis pedidos</a>
+          <a className={s.btnGhost} href={order ? `/panel/pedidos/${order.orderId}/` : '/panel/pedidos/'}>{order ? 'Ver el pedido' : 'Mis pedidos'}</a>
           {invoice && <a className={s.btnGhost} href={`/panel/facturas/${invoice.invoiceId}/`}>Ver la factura</a>}
         </div>
       </section>
