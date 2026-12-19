@@ -17,6 +17,7 @@ import { loadCartView } from '@/server/compra/view';
 import type { CartItem } from '@/server/db/schema';
 import type { CatalogProduct } from '@/server/providers/billing/types';
 import { changeCycleAction, continueAction, removeLineAction, setExtraAction } from '../actions';
+import { CheckoutForm } from '@/components/compra/hard-redirect';
 
 export const metadata: Metadata = { title: { absolute: 'Configura tu pedido | Cloudin' }, robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
@@ -48,9 +49,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       step={1}
       aside={
         <CartSummary quote={quote}>
-          <form action={continueAction}>
+          <CheckoutForm action={continueAction}>
             <SubmitButton block disabled={!ready} pendingText="Un momento…">Continuar</SubmitButton>
-          </form>
+          </CheckoutForm>
           {!ready && <p className={s.summaryNote}>Completa lo que falta para seguir.</p>}
         </CartSummary>
       }
@@ -75,11 +76,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
 function RemoveButton({ line, label }: { line: QuoteLine; label: string }) {
   return (
-    <form action={removeLineAction}>
+    <CheckoutForm action={removeLineAction}>
       <input type="hidden" name="index" value={line.index} />
       <input type="hidden" name="key" value={line.key} />
       <SubmitButton variant="link" ariaLabel={`Quitar ${label}`}>Quitar</SubmitButton>
-    </form>
+    </CheckoutForm>
   );
 }
 
@@ -101,7 +102,7 @@ function LineCard({ line, item, items, catalog, issues }: { line: QuoteLine; ite
       </div>
       {issues.map(m => <p key={m} className={s.warn} role="status">{m}</p>)}
       {item.kind === 'product' && product && kind !== 'extra' && (
-        <form action={changeCycleAction}>
+        <CheckoutForm action={changeCycleAction}>
           <input type="hidden" name="index" value={line.index} />
           <input type="hidden" name="key" value={line.key} />
           <AutoSubmitSelect
@@ -110,7 +111,7 @@ function LineCard({ line, item, items, catalog, issues }: { line: QuoteLine; ite
             defaultValue={item.billingCycle}
             options={availableCycles(product).map(c => ({ value: c.cycle, label: `${CYCLE_LABEL[c.cycle]} · ${formatMoney(c.priceCents + c.setupCents)}` }))}
           />
-        </form>
+        </CheckoutForm>
       )}
       {item.kind === 'product' && kind === 'hosting' && (
         <>
@@ -135,7 +136,7 @@ function Extras({ hostingIndex, lineKey, domain, items, catalog }: { hostingInde
         const on = items.some(it => it.kind === 'product' && it.pid === extra.pid && it.domain === domain);
         const monthly = availableCycles(extra).find(c => c.cycle === 'monthly');
         return (
-          <form key={extra.pid} action={setExtraAction} className={s.lineHead}>
+          <CheckoutForm key={extra.pid} action={setExtraAction} className={s.lineHead}>
             <input type="hidden" name="index" value={hostingIndex} />
             <input type="hidden" name="key" value={lineKey} />
             <input type="hidden" name="pid" value={extra.pid} />
@@ -145,7 +146,7 @@ function Extras({ hostingIndex, lineKey, domain, items, catalog }: { hostingInde
               {monthly && <span className={s.optionHint}> · desde {formatMoney(monthly.priceCents)} / mes</span>}
             </span>
             <SubmitButton variant={on ? 'ghost' : 'small'} ariaLabel={`${on ? 'Quitar' : 'Añadir'} ${extra.name}`}>{on ? 'Quitar' : 'Añadir'}</SubmitButton>
-          </form>
+          </CheckoutForm>
         );
       })}
     </div>

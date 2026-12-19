@@ -5,6 +5,7 @@ import { useActionState, useState } from 'react';
 import { placeOrderAction } from '@/app/(site)/comprar/actions';
 import { useHardRedirect } from '@/components/login/hooks';
 import { initialCheckoutState } from './form-state';
+import { withHardRedirect } from './hard-redirect';
 import { SubmitButton } from './SubmitButton';
 import s from './Checkout.module.css';
 
@@ -15,7 +16,7 @@ export interface PaymentOption {
 }
 
 export function ReviewForm({ methods, transfers, totalLabel }: { methods: PaymentOption[]; transfers: string[]; totalLabel: string }) {
-  const [state, action] = useActionState(placeOrderAction, initialCheckoutState);
+  const [state, action] = useActionState(withHardRedirect(placeOrderAction, prev => prev), initialCheckoutState);
   useHardRedirect(state);
   const [method, setMethod] = useState<string>(state.values?.paymentMethod ?? methods[0]?.value ?? '');
   const e = state.fieldErrors ?? {};

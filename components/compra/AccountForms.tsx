@@ -6,6 +6,7 @@ import { useActionState, useState } from 'react';
 import { checkoutLoginAction, checkoutRegisterAction } from '@/app/(site)/comprar/actions';
 import { useHardRedirect } from '@/components/login/hooks';
 import { initialCheckoutState } from './form-state';
+import { withHardRedirect } from './hard-redirect';
 import { SubmitButton } from './SubmitButton';
 import s from './Checkout.module.css';
 
@@ -34,7 +35,7 @@ function FormError({ message, link }: { message?: string; link?: { label: string
 }
 
 export function CheckoutLoginForm() {
-  const [state, action] = useActionState(checkoutLoginAction, initialCheckoutState);
+  const [state, action] = useActionState(withHardRedirect(checkoutLoginAction, prev => prev), initialCheckoutState);
   const [show, setShow] = useState(false);
   useHardRedirect(state);
   return (
@@ -60,7 +61,7 @@ export function CheckoutLoginForm() {
 }
 
 export function CheckoutRegisterForm() {
-  const [state, action] = useActionState(checkoutRegisterAction, initialCheckoutState);
+  const [state, action] = useActionState(withHardRedirect(checkoutRegisterAction, prev => prev), initialCheckoutState);
   useHardRedirect(state);
   const e = state.fieldErrors ?? {};
   const v = state.values ?? {};

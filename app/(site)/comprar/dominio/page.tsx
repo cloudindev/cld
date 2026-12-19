@@ -19,6 +19,7 @@ import { RateLimitedError } from '@/server/security/rate-limit';
 import { requestMeta } from '@/server/security/request';
 import type { TldPrice } from '@/server/providers/billing/types';
 import { removeLineAction, searchDomainAction } from '../actions';
+import { CheckoutForm } from '@/components/compra/hard-redirect';
 
 export const metadata: Metadata = { title: { absolute: 'Buscar dominio | Cloudin' }, robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
@@ -68,12 +69,12 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
         <Link href="/comprar/dominio/?tipo=transferir" aria-current={transfer ? 'page' : undefined}>Transferir</Link>
       </nav>
       <section className={s.card}>
-        <form className={s.inline} action={searchDomainAction} role="search">
+        <CheckoutForm className={s.inline} action={searchDomainAction} role="search">
           {transfer && <input type="hidden" name="tipo" value="transferir" />}
           <label className={s.srOnly} htmlFor="q">Dominio</label>
           <input id="q" className={s.input} name="query" type="text" defaultValue={query} placeholder={transfer ? 'mi-dominio.es' : 'mi-empresa.es'} autoCapitalize="none" spellCheck={false} required />
           <SubmitButton variant="small" pendingText="Buscando…">{transfer ? 'Comprobar' : 'Buscar dominio'}</SubmitButton>
-        </form>
+        </CheckoutForm>
       </section>
 
       {query && candidates.length === 0 && <p className={s.warn} role="status">Escribe un nombre válido, sin espacios ni símbolos (por ejemplo, mi-empresa o mi-empresa.es).</p>}
@@ -98,12 +99,12 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
                   <span className={s.resultPrice}>{price !== null && price !== undefined && canAdd ? formatMoney(price) : ''}</span>
                   <span>
                     {cartLine ? (
-                      <form action={removeLineAction}>
+                      <CheckoutForm action={removeLineAction}>
                         <input type="hidden" name="index" value={cartLine.index} />
                         <input type="hidden" name="key" value={cartLine.key} />
                         <input type="hidden" name="back" value="/comprar/dominio/" />
                         <SubmitButton variant="ghost" ariaLabel={`Quitar ${r.domain} del carrito`}>En el carrito · Quitar</SubmitButton>
-                      </form>
+                      </CheckoutForm>
                     ) : canAdd ? (
                       <AddDomainForm domain={r.domain} action={transfer ? 'transfer' : 'register'} label={transfer ? 'Transferir' : 'Añadir'} />
                     ) : !transfer && r.availability === 'unavailable' ? (

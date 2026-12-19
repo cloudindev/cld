@@ -4,6 +4,7 @@
 import { useActionState, useState } from 'react';
 import { setDomainAction } from '@/app/(site)/comprar/actions';
 import { initialCheckoutState } from './form-state';
+import { withHardRedirect } from './hard-redirect';
 import { SubmitButton } from './SubmitButton';
 import s from './Checkout.module.css';
 
@@ -16,7 +17,7 @@ const MODES: { value: Mode; title: string; hint: string }[] = [
 ];
 
 export function DomainChoiceForm({ index, lineKey, mode, domain, idPrefix }: { index: number; lineKey: string; mode: Mode | null; domain: string | null; idPrefix: string }) {
-  const [state, action] = useActionState(setDomainAction, initialCheckoutState);
+  const [state, action] = useActionState(withHardRedirect(setDomainAction, prev => prev), initialCheckoutState);
   const [current, setCurrent] = useState<Mode>((state.values?.mode as Mode | undefined) ?? mode ?? 'register');
   const error = state.fieldErrors?.domain;
   const inputId = `${idPrefix}-domain`;

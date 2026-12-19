@@ -15,6 +15,7 @@ import { checkoutEnabled } from '@/server/compra/data';
 import { loadCartView } from '@/server/compra/view';
 import type { CatalogProduct } from '@/server/providers/billing/types';
 import { addProductAction } from './actions';
+import { CheckoutForm } from '@/components/compra/hard-redirect';
 
 export const metadata: Metadata = { title: { absolute: 'Contratar | Cloudin' }, robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
@@ -136,7 +137,7 @@ function ProductChooser({ product, wantedCycle }: { product: CatalogProduct; wan
         {cycles.length === 0 || !selected ? (
           <p className={s.warn}>Este plan no tiene ningún periodo de pago disponible ahora mismo. <a href="/contacto/">Escríbenos</a>.</p>
         ) : (
-          <form className={s.form} action={addProductAction}>
+          <CheckoutForm className={s.form} action={addProductAction}>
             <input type="hidden" name="pid" value={product.pid} />
             <fieldset className={s.fieldset}>
               <legend className={s.legend}>Periodo de pago</legend>
@@ -162,7 +163,7 @@ function ProductChooser({ product, wantedCycle }: { product: CatalogProduct; wan
               <Link className={s.muted} href="/comprar/">Ver otros planes</Link>
             </div>
             <p className={s.muted}>Precios sin IVA.{kind === 'hosting' ? ' En el paso siguiente eliges el dominio.' : ''}</p>
-          </form>
+          </CheckoutForm>
         )}
       </section>
     </>
