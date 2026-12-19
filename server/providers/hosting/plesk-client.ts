@@ -176,7 +176,9 @@ export class PleskHosting implements HostingProvider {
     const vrt = at(result, 'data/hosting/vrt_hst');
     const hostingProps = properties(vrt);
     const ftpLogin = hostingProps.get('ftp_login') ?? null;
-    if (ref.systemUser && ftpLogin && ftpLogin.toLowerCase() !== ref.systemUser.toLowerCase()) {
+    // El usuario del sistema de la suscripción TIENE que ser el del servicio de WHMCS (si falta alguno de los
+    // dos, no se puede asegurar que la suscripción con ese dominio sea la de este cliente).
+    if (!ref.systemUser || !ftpLogin || ftpLogin.toLowerCase() !== ref.systemUser.toLowerCase()) {
       this.logger?.warn({ server: t.server.id, event: 'plesk.subscription_mismatch', action });
       throw new ProviderError('la suscripción no corresponde al servicio', { provider: 'plesk', action, kind: 'not_found' });
     }

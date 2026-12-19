@@ -48,7 +48,12 @@ export async function requireOwnedDomain(ctx: PanelContext, rawId: unknown): Pro
 
 /** Por nombre de dominio (p. ej. rutas /panel/dominios/<dominio>/). */
 export async function requireOwnedDomainByName(ctx: PanelContext, rawName: unknown): Promise<Domain> {
-  const name = typeof rawName === 'string' ? decodeURIComponent(rawName).trim().toLowerCase() : '';
+  let name = '';
+  try {
+    name = typeof rawName === 'string' ? decodeURIComponent(rawName).trim().toLowerCase() : '';
+  } catch {
+    // «%» suelto en la URL: no es un nombre válido (antes era un HTTP 500).
+  }
   if (!/^[a-z0-9.-]{3,253}$/.test(name)) return denied(ctx, 'domain', 'nombre-no-valido');
   const d = (await domainsOf(ctx.clientId)).find(x => x.domain === name && x.clientId === ctx.clientId);
   return d ?? denied(ctx, 'domain', 'por-nombre');
@@ -89,7 +94,9 @@ export async function requireOwnedPayMethod(ctx: PanelContext, rawId: unknown): 
 export async function requireOwnedSubscription(ctx: PanelContext, rawServiceId: unknown): Promise<{ service: Service; ref: SubscriptionRef }> {
   const service = await requireOwnedService(ctx, rawServiceId);
   const c = (await classifiedServices(ctx.clientId)).find(s => s.serviceId === service.serviceId)?.classification;
-  const managed = c?.universe === 'web-cloud' && c.managedBy === 'plesk' && service.serverId !== null && !!service.domain;
+  // Sin usuario del sistema no se puede comprobar en Plesk que la suscripción con ese dominio es la de este
+  // servicio (podría ser la de otro cliente con el mismo dominio): no se gestiona. Revisión 2026-12-19.
+  const managed = c?.universe === 'web-cloud' && c.managedBy === 'plesk' && service.serverId !== null && !!service.domain && !!service.username?.trim();
   if (!managed || !['Active', 'Suspended'].includes(service.status)) return denied(ctx, 'subscription', service.serviceId);
   return { service, ref: { serverId: service.serverId!, domain: service.domain!.toLowerCase(), systemUser: service.username } };
 }

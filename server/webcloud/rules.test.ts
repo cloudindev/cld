@@ -49,13 +49,15 @@ describe('validación de Web Cloud', () => {
 describe('reglas de Web Cloud', () => {
   const hostingCls = classifyProduct({ productName: 'Hosting Premium', groupName: 'Hosting', type: 'hostingaccount', module: 'plesk' });
   const manualCls = classifyProduct({ productName: 'Hosting manual', groupName: 'Hosting', type: 'hostingaccount', module: '' });
-  it('gestionable con Plesk: activo o suspendido, con servidor y dominio', () => {
-    const s = { status: 'Active', serverId: 3, domain: 'a.es', classification: hostingCls };
+  it('gestionable con Plesk: activo o suspendido, con servidor, dominio y usuario del sistema', () => {
+    const s = { status: 'Active', serverId: 3, domain: 'a.es', username: 'usuarioa', classification: hostingCls };
     expect(isManageable(s)).toBe(true);
     expect(isManageable({ ...s, status: 'Suspended' })).toBe(true);
     expect(isManageable({ ...s, status: 'Cancelled' })).toBe(false);
     expect(isManageable({ ...s, serverId: null })).toBe(false);
     expect(isManageable({ ...s, domain: null })).toBe(false);
+    expect(isManageable({ ...s, username: null })).toBe(false);
+    expect(isManageable({ ...s, username: ' ' })).toBe(false);
     expect(isManageable({ ...s, classification: manualCls })).toBe(false);
     expect(isWritable({ status: 'Suspended' })).toBe(false);
     expect(isWritable({ status: 'Active' })).toBe(true);

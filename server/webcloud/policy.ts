@@ -15,9 +15,10 @@ export function sectionHref(section: WebCloudSection): string {
  * módulo Plesk, con servidor y dominio, activo o suspendido). Se comprueba ANTES de llamar al guarda para
  * no auditar como «acceso denegado» la ficha de un alojamiento propio que simplemente está cancelado.
  */
-export function isManageable(s: Pick<Service, 'status' | 'serverId' | 'domain'> & { classification: Classification }): boolean {
+export function isManageable(s: Pick<Service, 'status' | 'serverId' | 'domain'> & { username?: string | null; classification: Classification }): boolean {
   const c = s.classification;
-  return c.universe === 'web-cloud' && c.managedBy === 'plesk' && s.serverId !== null && !!s.domain && ['Active', 'Suspended'].includes(s.status);
+  // Sin usuario del sistema no se puede casar con su suscripción de Plesk (ver requireOwnedSubscription).
+  return c.universe === 'web-cloud' && c.managedBy === 'plesk' && s.serverId !== null && !!s.domain && !!s.username?.trim() && ['Active', 'Suspended'].includes(s.status);
 }
 
 /** Solo un alojamiento activo admite cambios. Suspendido = solo lectura (se explica en la ficha). */

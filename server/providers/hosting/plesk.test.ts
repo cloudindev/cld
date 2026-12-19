@@ -184,6 +184,12 @@ describe('cliente real de Plesk (Plesk falso)', () => {
     await expect(plesk.listMailboxes({ ...REF, systemUser: 'otro_usuario' })).rejects.toMatchObject({ kind: 'not_found' });
   });
 
+  it('sin usuario del sistema en WHMCS tampoco: no se puede asegurar que la suscripción sea la del servicio', async () => {
+    const { plesk } = client();
+    await expect(plesk.listMailboxes({ ...REF, systemUser: null })).rejects.toMatchObject({ kind: 'not_found' });
+    await expect(plesk.listMailboxes({ ...REF, systemUser: '' })).rejects.toMatchObject({ kind: 'not_found' });
+  });
+
   it('suscripción inexistente en el servidor: not_found (error 1013 de la API XML)', async () => {
     const { plesk } = client();
     await expect(plesk.overview({ ...REF, domain: 'no-existe.es', systemUser: null })).rejects.toMatchObject({ kind: 'not_found' });
