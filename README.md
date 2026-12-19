@@ -148,7 +148,7 @@ Para añadir una guía, escribe otro objeto en el fichero de su tema: la página
 
 ## Vídeo hero (home)
 
-Debajo del buscador va el vídeo de Cloudin (`components/home/VideoHero.tsx`). Es un solo vídeo en bucle y sin audio, dividido en 4 capítulos que son tramos de tiempo; los títulos y el segundo en que empieza cada uno están en `videoHero` (`content/home.ts`). El original está en `assets/hero-cloudin.mp4`. Para la web se recodifica (720p, unos 7 MB) y se le saca el póster con `sh tools/hero-video.sh`. Pruebas: `node tools/hero-video.mjs`. Detalles en NOTAS.md, punto 35.
+El hero de la home (`components/home/VideoHero.tsx`) junta el buscador de dominios y un vídeo en bucle, sin audio y sin botón de pausa (`public/video/hero-dominio.mp4`, con su póster `.webp`). Detalles en NOTAS.md, punto 35.
 
 ## Personaje asomado
 

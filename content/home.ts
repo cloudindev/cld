@@ -236,24 +236,6 @@ export const planPicker = {
   errorLink: { label: 'Ver planes en el área de cliente', href: 'https://panel.cloudin.pro/cart.php' },
 } as const;
 
-/* ---------- Vídeo hero bajo el buscador (un vídeo en bucle, sin audio, contado en 4 capítulos) ---------- */
-// Cada capítulo empieza en el segundo `start` del vídeo; los títulos son provisionales (ver NOTAS.md, punto 35).
-export const videoHero = {
-  label: 'Vídeo: de una idea a un proyecto online con Cloudin',
-  src: '/video/hero-cloudin.mp4',
-  poster: '/video/hero-cloudin.webp',
-  duration: 44.2,                                               // s (hasta que el vídeo diga la suya)
-  chapters: [
-    { start: 0, title: 'Tienes una idea' },                     // ella imagina su tienda de plantas
-    { start: 6, title: 'La llevamos a la nube' },               // por la ventana, el avión entra en las nubes
-    { start: 24, title: 'Tus clientes te encuentran' },         // al salir de la nube, un cliente encuentra plantas.com
-    { start: 34.1, title: 'Tu negocio crece' },                 // la oficina llena de pedidos
-  ],
-  play: 'Reproducir vídeo',
-  pause: 'Pausar vídeo',
-  chapter: 'Capítulo',
-} as const;
-
 /* ---------- «Hosting para IA» bajo las misiones (añadido a petición del cliente; ver NOTAS.md, punto 42) ---------- */
 // TEXTOS PROVISIONALES, para que el cliente los revise: todavía no hay página ni planes de Hosting para IA (el menú
 // tiene «Hosting GPU» sin página). No dan cifras, modelos de GPU ni precios. El botón lleva a /contacto/.
