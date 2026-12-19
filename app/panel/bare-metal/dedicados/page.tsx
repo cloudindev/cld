@@ -1,17 +1,9 @@
 import type { Metadata } from 'next';
-import { UnderConstruction } from '@/components/panel/ui';
+import { ServiceListPage } from '@/components/panel/baremetal/ListPage';
 
-export const metadata: Metadata = { title: "Servidores dedicados" };
+export const metadata: Metadata = { title: 'Servidores dedicados' };
 
-// /panel/bare-metal/dedicados/ · marcador del área «baremetal» (docs/panel/areas.md). La sesión la exige el layout del panel.
+// /panel/bare-metal/dedicados/ · lista del área «baremetal» (docs/panel/areas.md). Sesión y cliente en ServiceListPage.
 export default function Page() {
-  return (
-    <UnderConstruction
-      area="baremetal"
-      title="Servidores dedicados"
-      intro="Tus servidores dedicados."
-      planned={["Lista y ficha","IP adicionales y complementos","Gestión por ticket hasta que haya API"]}
-      crumbs={[{"href":"/panel/bare-metal/vps/","label":"Bare Metal"},{"label":"Servidores dedicados"}]}
-    />
-  );
+  return <ServiceListPage route="dedicados" />;
 }

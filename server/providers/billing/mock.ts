@@ -1,5 +1,5 @@
 import { ProviderError, writesDisabled } from '../errors';
-import { DEMO_PASSWORD, DEMO_USERS, MOCK_CLIENTS, MOCK_DEPARTMENTS, MOCK_DOMAINS, MOCK_PRODUCTS, MOCK_SERVICES } from './mock-data';
+import { DEMO_PASSWORD, DEMO_USERS, MOCK_CLIENTS, MOCK_DEPARTMENTS, MOCK_DOMAINS, MOCK_PRODUCTS, MOCK_SERVICES, MOCK_SERVICE_CONFIG_OPTIONS, MOCK_SERVICE_CUSTOM_FIELDS } from './mock-data';
 import { countTickets } from './http';
 import type {
   Billing,
@@ -816,8 +816,9 @@ export class MockBilling implements Billing {
         bandwidthLimitMb: s.usage?.bwLimit ?? null,
         updatedAt: s.usage ? this.day(-1) : null,
       },
-      configOptions: [],
-      customFields: [],
+      // Área «baremetal»: opciones y campos de los productos sin módulo (mock-data.ts).
+      configOptions: (MOCK_SERVICE_CONFIG_OPTIONS[s.serviceId] ?? []).map(o => ({ ...o })),
+      customFields: (MOCK_SERVICE_CUSTOM_FIELDS[s.serviceId] ?? []).map(f => ({ ...f })),
     };
   }
 

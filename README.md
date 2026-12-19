@@ -310,3 +310,19 @@ Lista con filtros (`?estado=abiertos|respondidos|cerrados`), conversación, abri
 - **Proveedores reales:** `server/providers/registrar/dondominio.ts` y `dinahosting.ts` (con su transporte `*-api.ts`), `server/providers/dns/{plesk,dondominio,dinahosting,public}-dns.ts`. Se activan con credenciales y `REGISTRAR_API_LIVE=true`; las escrituras siguen detrás de `REGISTRAR_WRITE_ENABLED` / `PLESK_WRITE_ENABLED`. Desde Vercel necesitan un reenviador de IP fija propio (`REGISTRAR_PROXY_URL`, `REGISTRAR_PROXY_TOKEN`). El DNS público (zonas externas y servidores DNS reales) funciona sin credenciales.
 - **Pruebas:** `npx vitest run server/dominios server/providers` y `BASE_URL=… npx playwright test tests/e2e/dominios.spec.ts`.
 
+
+### Bare Metal y Otros (área «baremetal»)
+
+VPS, servidores dedicados, licencias e IP (`/panel/bare-metal/…`) y servicios de agencia y productos sin módulo (`/panel/otros/`). Detalles en NOTAS.md (punto 51).
+
+- **Listas** con estado, IP, vencimiento e importe; lo cancelado o terminado va plegado aparte.
+- **Ficha** (`…/<id>/`) con pestañas: Resumen (datos, características, complementos y facturas del servicio), Gestión (solo VPS y dedicados), Cambiar de plan y Cancelar.
+- **Gestión de la máquina** con `InfraProvider` (`server/providers/infra/`), elegido con `INFRA_PROVIDER`:
+  - `none` (por defecto en producción): no hay API del proveedor de los VPS y dedicados, así que cada gestión es un «Abrir ticket» con el servidor ya elegido;
+  - `mock` (con `USE_MOCK_PROVIDERS=true`): encender, apagar, reiniciar, consola, reinstalar y snapshots en memoria (máquinas 5202 y 5203 de la demo).
+- **Cambio de plan** con `UpgradeProduct` (`calconly` para el precio y pedido con confirmación) y **cancelación** con `AddCancelRequest` (confirmar identidad, motivo y casilla). Las dos detrás de `WHMCS_WRITE_ENABLED`.
+
+```bash
+BASE_URL=http://localhost:3000 npx playwright test tests/e2e/baremetal.spec.ts   # con el servidor simulado
+npx tsx tools/panel/baremetal-check.ts                                           # lectura real de WHMCS: recuentos, sin datos personales
+```

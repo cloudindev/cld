@@ -1,0 +1,52 @@
+/* Área «baremetal» (VPS, dedicados, licencias, IP y Otros). Usa las variables de styles/panel.css. */
+
+.sub { display: block; margin-top: 2px; font: 400 12px/1.4 var(--font-poppins); color: var(--p-muted); overflow-wrap: anywhere; }
+.nowrap { white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+
+.frameHead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+.frameMeta { color: var(--p-muted); font-size: 14px; }
+
+/* Especificaciones en fichas pastel (Oswald para las cifras, como el Resumen). */
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.spec { min-width: 0; padding: 14px 16px; border-radius: var(--p-radius-sm); background: var(--p-pastel-turq); }
+.spec:nth-child(3n + 2) { background: var(--p-pastel-lilac); }
+.spec:nth-child(3n + 3) { background: var(--p-pastel-sand); }
+.specLabel { display: block; font: 500 12px/1.4 var(--font-poppins); color: var(--p-muted); }
+.specValue { display: block; margin-top: 4px; font: 600 18px/1.25 var(--font-oswald); letter-spacing: 0.2px; color: var(--p-navy); overflow-wrap: anywhere; }
+
+/* Gestiones por ticket */
+.tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.task { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px; border: 1px solid var(--p-border); border-radius: var(--p-radius-sm); background: #fff; }
+.taskTitle { margin: 0; font: 600 14px/1.35 var(--font-poppins); color: var(--p-navy); }
+.taskText { margin: 0; flex: 1; font-size: 13px; color: var(--p-muted); }
+
+/* Planes del cambio de plan */
+.plans { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+.plan { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 14px 16px; border: 1px solid var(--p-border-strong); border-radius: var(--p-radius-sm); background: #fff; cursor: pointer; }
+.plan:has(input:checked) { border-color: var(--p-turq); background: var(--p-pastel-turq); box-shadow: inset 3px 0 0 var(--p-turq); }
+.plan input { flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--p-navy); }
+.planName { flex: 1; min-width: 0; font-weight: 600; color: var(--p-navy); overflow-wrap: anywhere; }
+.planPrice { font: 600 16px/1.2 var(--font-oswald); color: var(--p-navy); white-space: nowrap; }
+
+.quote { display: grid; gap: 12px; padding: 16px; border-radius: var(--p-radius-sm); background: var(--p-pastel-lilac); }
+.quoteTotal { font: 700 28px/1.1 var(--font-oswald); color: var(--p-navy); }
+
+/* Controles de la máquina */
+.powerRow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.opDetails { position: relative; }
+.opDetails > summary { list-style: none; }
+.opDetails > summary::-webkit-details-marker { display: none; }
+.opPanel { display: grid; gap: 10px; margin-top: 10px; padding: 14px; max-width: 420px; border: 1px solid var(--p-border); border-radius: var(--p-radius-sm); background: #fbfcfe; }
+.inline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.inline > * { min-width: 0; }
+.grow { flex: 1 1 200px; }
+.consoleLink { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; overflow-wrap: anywhere; }
+
+.feedback { margin-top: 10px; }
+.danger { color: var(--p-danger); }
+
+/* Servicios anteriores (plegados) */
+.pastSummary { padding: 14px 20px; cursor: pointer; font-weight: 600; color: var(--p-link); }
+.pastSummary:hover { color: var(--p-navy); }
+.pastDetails[open] > .pastSummary { border-bottom: 1px solid var(--p-border); }
