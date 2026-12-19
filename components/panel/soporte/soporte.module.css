@@ -1,0 +1,72 @@
+/* Área «soporte» del panel: lista de tickets, conversación y formularios. Variables en styles/panel.css. */
+
+/* ── filtros de la lista ─────────────────────────────────────────────────── */
+.filterBar { padding: 14px 20px; border-bottom: 1px solid var(--p-border); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.filter {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
+  border: 1px solid var(--p-border-strong); border-radius: 999px; background: #fff;
+  font: 500 13px/1 var(--font-poppins); text-decoration: none;
+}
+[data-panel] .filter { color: var(--p-text); }
+[data-panel] .filter:hover { border-color: var(--p-turq); color: var(--p-navy); }
+[data-panel] .filter[aria-current='page'] { border-color: var(--p-navy); background: var(--p-navy); color: #fff; }
+.filterCount { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: var(--p-neutral-bg); color: var(--p-neutral); font: 600 12px/1.3 var(--font-poppins); text-align: center; }
+.filter[aria-current='page'] .filterCount { background: rgba(255, 255, 255, 0.18); color: #fff; }
+
+.ticketSubject { font-weight: 600; overflow-wrap: anywhere; }
+.ticketMeta { margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--p-muted); overflow-wrap: anywhere; }
+.newReply { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--p-cyan); color: var(--p-navy); font: 600 11px/1.6 var(--font-poppins); vertical-align: middle; }
+
+/* ── ficha del ticket ───────────────────────────────────────────────────── */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.aside { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } .aside { order: -1; } }
+
+.thread { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.message { border: 1px solid var(--p-border); border-radius: var(--p-radius); background: var(--p-surface); box-shadow: var(--p-shadow); overflow: hidden; }
+.messageStaff { border-color: #bfe6e7; background: #f7fcfc; }
+.messageHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 12px 18px; border-bottom: 1px solid var(--p-border); }
+.messageStaff .messageHead { background: var(--p-pastel-turq); border-bottom-color: #bfe6e7; }
+.author { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-weight: 600; color: var(--p-navy); overflow-wrap: anywhere; }
+.avatar { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--p-pastel-lilac); color: var(--p-navy); font: 600 12px/1 var(--font-poppins); }
+.messageStaff .avatar { background: var(--p-navy); color: var(--p-cyan); }
+.role { font-weight: 400; color: var(--p-muted); font-size: 12px; }
+.when { font-size: 12px; color: var(--p-muted); }
+
+.messageBody { padding: 16px 18px; overflow-wrap: anywhere; word-break: break-word; }
+.messageBody p { margin: 0 0 12px; }
+.messageBody p:last-child { margin-bottom: 0; }
+.messageEmpty { padding: 16px 18px; margin: 0; color: var(--p-muted); font-style: italic; }
+
+.attachments { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 18px 16px; list-style: none; }
+.attachment {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 6px 12px;
+  border: 1px solid var(--p-border-strong); border-radius: 8px; background: #fff;
+  font-size: 13px; text-decoration: none; overflow-wrap: anywhere;
+}
+.attachment svg { flex-shrink: 0; }
+
+.closeForm { display: flex; flex-direction: column; gap: 10px; }
+.confirmRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.confirmText { font-size: 13px; font-weight: 600; color: var(--p-navy); }
+
+.details { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.details div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.details dt { font-size: 12px; color: var(--p-muted); }
+.details dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ── formularios ────────────────────────────────────────────────────────── */
+.optional { font-weight: 400; color: var(--p-muted); }
+.messageInput { min-height: 180px; }
+.fileBox { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dashed var(--p-border-strong); border-radius: 8px; background: #fbfcfe; color: var(--p-muted); }
+.fileInput { min-width: 0; max-width: 100%; font: 400 13px/1.4 var(--font-poppins); color: var(--p-text); }
+.fileList { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.fileName { overflow-wrap: anywhere; }
+.fileSize { color: var(--p-muted); }
+
+/* ── contador del menú (lo pinta el layout del panel en el ítem «Soporte») ─ */
+.navBadge {
+  display: inline-grid; place-items: center; min-width: 22px; height: 20px; margin-left: auto; padding: 0 6px;
+  border-radius: 999px; background: var(--p-cyan); color: var(--p-navy); font: 700 11px/1 var(--font-poppins);
+}

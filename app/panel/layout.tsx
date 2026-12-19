@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { PanelShell } from '@/components/panel/shell/PanelShell';
+import { SupportNavBadge } from '@/components/panel/soporte/SupportNavBadge';
 import { requirePanelContext } from '@/server/panel/context';
 import { billing } from '@/server/providers';
 import '@/styles/panel.css';
@@ -25,7 +27,12 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   }
   return (
     <div data-panel="">
-      <PanelShell user={{ name, company, clientId: ctx.clientId, demo: ctx.source === 'mock' }}>{children}</PanelShell>
+      <PanelShell
+        user={{ name, company, clientId: ctx.clientId, demo: ctx.source === 'mock' }}
+        itemBadges={{ '/panel/soporte/': <Suspense fallback={null}><SupportNavBadge ctx={ctx} /></Suspense> }}
+      >
+        {children}
+      </PanelShell>
     </div>
   );
 }

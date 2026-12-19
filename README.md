@@ -283,3 +283,13 @@ BASE_URL=http://localhost:3000 npx playwright test tests/e2e/cuenta.spec.ts   # 
 npx tsx tools/panel/cuenta-check.ts                 # lectura real de WHMCS para el área (sin datos personales)
 ```
 
+
+### Soporte (tickets) · `/panel/soporte/`
+
+Lista con filtros (`?estado=abiertos|respondidos|cerrados`), conversación, abrir, responder con adjuntos y cerrar, sobre WHMCS (`GetTickets`, `GetTicket`, `GetSupportDepartments`, `OpenTicket`, `AddTicketReply`, `UpdateTicket`, `GetTicketAttachment`). Detalles en NOTAS.md, punto 48.
+
+- **Enlace para las demás áreas:** `ticketLink({ serviceId, domainId, subject, department })` de `components/panel/soporte/ticket-link.ts` (o `openTicketHref` del kit, que es lo mismo) → `/panel/soporte/nuevo/?servicio=…&dominio=…&asunto=…&departamento=tecnico|facturacion|comercial`. El servicio y el dominio pasan por el guarda antes de preseleccionarse.
+- **Adjuntos:** hasta 3 archivos JPG, PNG, GIF, PDF, TXT, LOG o ZIP, de 2 MB cada uno y 3 MB en total. Deben estar también en «Allowed File Attachment Types» de WHMCS.
+- **`SUPPORT_DEPARTMENT_IDS`** (opcional): departamentos que se ofrecen al abrir un ticket.
+- **Hoy, con el WHMCS real:** la credencial no tiene permisos de tickets, así que la lista y la ficha dicen que aún no se pueden ver desde aquí y enlazan al área de clientes de WHMCS y al teléfono. Con `WHMCS_WRITE_ENABLED=false`, abrir, responder y cerrar tampoco se ofrecen.
+- **Pruebas:** `npx vitest run server/soporte` y `BASE_URL=… npx playwright test tests/e2e/soporte.spec.ts`. La prueba de escrituras apagadas necesita un servidor con `MOCK_WRITES_DISABLED=true` y `E2E_WRITES_DISABLED=true` al lanzar Playwright.
