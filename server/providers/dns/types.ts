@@ -67,3 +67,12 @@ export interface DnsProvider {
   addMailForward(zone: string, forward: Omit<MailForward, 'id'>): Promise<{ id: string }>;
   deleteMailForward(zone: string, id: string): Promise<void>;
 }
+
+// ─── Ampliaciones del área «dominios» (2026-12-19) ──────────────────────────
+
+// Se añaden a `DnsProvider` por fusión de interfaces (solo se amplía, no se cambia lo de arriba).
+export interface DnsProvider {
+  /** Página de aparcamiento del registrador (DonDominio `service/parking*`, dinahosting `Domain_Parking_*`). */
+  getParking?(zone: string): Promise<{ enabled: boolean }>;
+  setParking?(zone: string, enabled: boolean): Promise<void>;
+}

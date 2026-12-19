@@ -302,3 +302,11 @@ Lista con filtros (`?estado=abiertos|respondidos|cerrados`), conversación, abri
 - **Código:** cliente real de Plesk en `server/providers/hosting/plesk-*.ts` (REST `/api/v2`, XML `agent.php`, CLI por REST con lista blanca); DNS de Plesk para el área de Dominios en `plesk-dns.ts`; acciones y reglas en `server/webcloud/`; formularios en `components/panel/webcloud/`.
 - **Configuración:** `PLESK_SERVERS='[{"id":<serverid de WHMCS>,"host":"sN.cloudinhosting.com","apiKey":"…","port":8443,"hostnames":["otro nombre en WHMCS"]}]'` y `PLESK_WRITE_ENABLED=true` para escribir. Sin `PLESK_SERVERS` cada sección dice «todavía no disponible» con un ticket. La contraseña del alojamiento usa `ModuleChangePw` de WHMCS (`WHMCS_WRITE_ENABLED`).
 - **Probar:** `npx vitest run server/providers/hosting server/webcloud` y, con el servidor simulado arrancado, `BASE_URL=… npx playwright test tests/e2e/webcloud.spec.ts`.
+
+### Dominios (`/panel/dominios/`)
+
+- **Lista, ficha y pestañas:** resumen y renovación, servidores DNS y glue, zona DNS (con plantillas de Google Workspace y Microsoft 365 y restaurar), DNSSEC, redirecciones y parking, contactos y seguridad (bloqueo, código de transferencia, privacidad). Registrar y transferir llevan a `/comprar/?dominio=…&tipo=registro|transferencia`.
+- **Código:** rutas en `app/panel/dominios/`, una sola Server Action (`app/panel/dominios/actions.ts` → `server/dominios/mutations.ts`), cargas en `server/dominios/load.ts`, disponibilidad y precios en `server/dominios/availability.ts` (la usa también la compra), componentes en `components/panel/dominios/`.
+- **Proveedores reales:** `server/providers/registrar/dondominio.ts` y `dinahosting.ts` (con su transporte `*-api.ts`), `server/providers/dns/{plesk,dondominio,dinahosting,public}-dns.ts`. Se activan con credenciales y `REGISTRAR_API_LIVE=true`; las escrituras siguen detrás de `REGISTRAR_WRITE_ENABLED` / `PLESK_WRITE_ENABLED`. Desde Vercel necesitan un reenviador de IP fija propio (`REGISTRAR_PROXY_URL`, `REGISTRAR_PROXY_TOKEN`). El DNS público (zonas externas y servidores DNS reales) funciona sin credenciales.
+- **Pruebas:** `npx vitest run server/dominios server/providers` y `BASE_URL=… npx playwright test tests/e2e/dominios.spec.ts`.
+

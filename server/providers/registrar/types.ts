@@ -124,3 +124,25 @@ export interface RegistrarProvider {
   removeDsRecord(domain: string, record: DsRecord): Promise<void>;
   listGlueRecords(domain: string): Promise<GlueRecord[]>;
 }
+
+// ─── Ampliaciones del área «dominios» (2026-12-19) ──────────────────────────
+// Métodos opcionales: los registradores que no los tienen simplemente no los implementan y la ficha
+// muestra la explicación o el ticket.
+
+export interface TransferCheckResult {
+  domain: string;
+  /** ¿Se puede pedir la transferencia ahora? (no bloqueado, más de 60 días desde el registro…). */
+  transferable: boolean;
+  /** Motivo en texto del registrador cuando no se puede (no se enseña tal cual al cliente). */
+  reason: string | null;
+  costCents: number | null;
+}
+
+// Se añaden a `RegistrarProvider` por fusión de interfaces (solo se amplía, no se cambia lo de arriba).
+export interface RegistrarProvider {
+  /** Comprobación previa a una transferencia entrante (DonDominio `domain/checkfortransfer`). */
+  checkTransfer?(domain: string): Promise<TransferCheckResult>;
+  /** Glue records (servidores DNS propios dentro del dominio). Escritura. */
+  addGlueRecord?(domain: string, record: GlueRecord): Promise<void>;
+  removeGlueRecord?(domain: string, host: string): Promise<void>;
+}
