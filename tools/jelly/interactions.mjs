@@ -6,7 +6,7 @@ for (const [name, launch] of [['chrome', () => chromium.launch({ channel: 'chrom
   const b = await launch();
   const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => /jelly/i.test(m.text()) && errs.push(m.text()));
-  await p.goto('http://localhost:3000/', { waitUntil: 'load' });
+  await p.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' });
   await p.evaluate(() => { const r = document.querySelector('[aria-label="Tipo de hosting"]').getBoundingClientRect(); scrollBy(0, r.top - 120); });
   await p.waitForTimeout(2500);
   const clip = await p.locator('[aria-label="Tipo de hosting"]').boundingBox();
@@ -41,12 +41,12 @@ for (const [name, launch] of [['chrome', () => chromium.launch({ channel: 'chrom
     out.push(`ver planes ok scrollY=${await p.evaluate(() => Math.round(scrollY))}`);
     console.log(out.join(' · '));
     const mp = await b.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
-    await mp.goto('http://localhost:3000/', { waitUntil: 'load' });
+    await mp.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' });
     await mp.evaluate(() => { const r = document.querySelector('[aria-label="Tipo de hosting"]').getBoundingClientRect(); scrollBy(0, r.top - 80); });
     await mp.waitForTimeout(2500);
     await mp.screenshot({ path: `${S}/int-mobile.png`, clip: await mp.locator('[aria-label="Tipo de hosting"]').boundingBox() });
     const lp = await b.newPage({ viewport: { width: 1440, height: 900 } });
-    await lp.goto('http://localhost:3000/iniciar-sesion/', { waitUntil: 'load' }); await lp.waitForTimeout(2200);
+    await lp.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/iniciar-sesion/`, { waitUntil: 'load' }); await lp.waitForTimeout(2200);
     await lp.screenshot({ path: `${S}/int-login.png`, clip: { x: 0, y: 60, width: 1440, height: 700 } });
   }
   console.log(name, errs.length ? errs.slice(0, 5) : 'sin errores');

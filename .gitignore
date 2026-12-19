@@ -20,3 +20,6 @@ _inventory/servicios
 _inventory/academy
 _inventory/hero
 _inventory/ia
+test-results
+playwright-report
+.dbcheck.mjs

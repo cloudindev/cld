@@ -5,7 +5,7 @@
 import { chromium, firefox } from 'playwright';
 import fs from 'node:fs';
 
-const BASE = 'http://localhost:3000/';
+const BASE = `${process.env.BASE_URL ?? 'http://localhost:3000'}/`;
 const useFx = process.argv[2] === 'firefox';
 const browser = useFx ? await firefox.launch() : await chromium.launch({ channel: 'chrome' });
 const results = [];

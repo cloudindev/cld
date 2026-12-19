@@ -31,7 +31,7 @@ const detect = () => [...document.querySelectorAll('#pp-tab-web .jelly, #pp-tab-
 let bad = 0;
 for (const dpr of [1, 2]) for (const vw of [1280, 1366, 1440, 1512, 1680, 1920]) {
   const p = await b.newPage({ viewport: { width: vw, height: 900 }, deviceScaleFactor: dpr });
-  await p.goto('http://localhost:3000/', { waitUntil: 'load' });
+  await p.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' });
   await p.evaluate(() => { const r = document.querySelector('[aria-label="Tipo de hosting"]').getBoundingClientRect(); scrollBy(0, r.top - 120); });
   await p.waitForTimeout(2200);
   const rest = await p.evaluate(detect);

@@ -5,7 +5,7 @@ import { chromium, firefox } from 'playwright';
 const useFx = process.argv[2] === 'firefox';
 const b = useFx ? await firefox.launch() : await chromium.launch({ channel: 'chrome' });
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-await p.goto('http://localhost:3000/', { waitUntil: 'load' });
+await p.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' });
 await p.waitForTimeout(500);
 const state = () => p.evaluate(() => {
   // ABIERTO = visible y recoge el ratón · cerrándose = desvaneciéndose sin recoger el ratón · fantasma = medio
@@ -76,13 +76,13 @@ await check('Clic en «Hosting Web» del panel y ratón fuera', async () => {
 }, { hosting: 'cerrado' });
 // 8) clic en «Hosting» (ítem principal) y ratón fuera
 await check('Clic en «Hosting» y ratón fuera', async () => {
-  await p.goto('http://localhost:3000/', { waitUntil: 'load' }); await p.waitForTimeout(400);
+  await p.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' }); await p.waitForTimeout(400);
   await p.mouse.move(H.x, H.y, { steps: 3 }); await p.mouse.down(); await p.mouse.up(); await p.waitForTimeout(1500);
   await p.mouse.move(1300, 700, { steps: 4 }); await p.waitForTimeout(1200);
 }, { hosting: 'cerrado' });
 // 9) teclado: tabular hasta «Hosting» debe abrir el panel (accesibilidad)
 await check('Teclado: Tab hasta «Hosting» abre el panel', async () => {
-  await p.goto('http://localhost:3000/', { waitUntil: 'load' }); await p.waitForTimeout(400);
+  await p.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' }); await p.waitForTimeout(400);
   await p.mouse.move(1300, 700);
   await p.evaluate(() => document.body.focus());
   for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab'); const t = await p.evaluate(() => document.activeElement?.textContent?.trim()); if (t === 'Hosting') break; }

@@ -5,18 +5,44 @@
   "scripts": {
     "dev": "next dev",
     "build": "rm -rf .next/cache/fetch-cache && next build",
-    "start": "npx serve@14 out -l 3000",
-    "typecheck": "tsc --noEmit"
+    "start": "next start -p 3000",
+    "serve": "sh tools/serve.sh",
+    "serve:mock": "USE_MOCK_PROVIDERS=true sh tools/serve.sh",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "verify": "npm run typecheck && npm run lint && npm run test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "whmcs:check": "tsx tools/panel/whmcs-check.ts"
   },
   "dependencies": {
+    "drizzle-orm": "^0.38.4",
+    "lucide-react": "^1.94.0",
     "next": "15.5.29",
+    "otplib": "^12.0.1",
+    "postgres": "^3.4.11",
+    "qrcode": "^1.5.4",
     "react": "19.1.10",
-    "react-dom": "19.1.10"
+    "react-dom": "19.1.10",
+    "server-only": "^0.0.1",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@playwright/test": "^1.57.0",
     "@types/node": "22.10.2",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
-    "typescript": "5.7.3"
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.30.6",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "tsx": "^4.23.16",
+    "typescript": "5.7.3",
+    "vitest": "^2.1.9"
   }
 }

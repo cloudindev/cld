@@ -1,4 +1,4 @@
-// Genera una ruta App Router por página extraída (app/<ruta>/page.tsx) que carga su contenido
+// Genera una ruta App Router por página extraída (app/(site)/<ruta>/page.tsx) que carga su contenido
 // (content/pages/<slug>.json), su CSS (styles/pages/<slug>.css) y sus metadatos SEO literales.
 // Uso: node tools/gen-routes.mjs <slug> [...] | --all
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ const SKIP = new Set(['home', 'no-existe-xyz']);
 for (const slug of slugs) {
   if (SKIP.has(slug)) continue;
   const route = '/' + slug.replace(/__/g, '/') + '/';
-  const dir = path.join(ROOT, 'app', ...slug.split('__'));
+  const dir = path.join(ROOT, 'app', '(site)', ...slug.split('__'));
   fs.mkdirSync(dir, { recursive: true });
   const ident = slug.replace(/[^a-z0-9]+/gi, '_');
   fs.writeFileSync(path.join(dir, 'page.tsx'), `// Generado por tools/gen-routes.mjs · ${route}

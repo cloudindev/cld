@@ -4,7 +4,7 @@
 import { chromium, firefox } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const BASE = 'http://localhost:3000/';
+const BASE = `${process.env.BASE_URL ?? 'http://localhost:3000'}/`;
 const useFx = process.argv[2] === 'firefox';
 const ENG = useFx ? 'firefox' : 'chrome';
 const OUT = new URL('../_inventory/hero/', import.meta.url).pathname;

@@ -3,7 +3,7 @@
 // tabla en móvil. Uso: node tools/academy/interactions.mjs [firefox]   (con la web servida en :3000)
 import { chromium, firefox } from 'playwright';
 
-const BASE = 'http://localhost:3000';
+const BASE = `${process.env.BASE_URL ?? 'http://localhost:3000'}`;
 const useFx = process.argv[2] === 'firefox';
 const browser = useFx ? await firefox.launch() : await chromium.launch({ channel: 'chrome' });
 const results = [];

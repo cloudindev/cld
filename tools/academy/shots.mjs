@@ -3,7 +3,7 @@
 import { chromium, firefox } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const BASE = process.argv[2] ?? 'http://localhost:3000';
+const BASE = process.argv[2] ?? `${process.env.BASE_URL ?? 'http://localhost:3000'}`;
 const ENGINE = process.argv[3] ?? 'chrome';
 const OUT = new URL('../../_inventory/academy/', import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });

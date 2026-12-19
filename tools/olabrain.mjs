@@ -1,8 +1,8 @@
-// Comprueba el asistente de Olabrain (app/layout.tsx, NOTAS.md, punto 41): el script con su agente está en
+// Comprueba el asistente de Olabrain (components/layout/SiteScripts.tsx, NOTAS.md, punto 41): el script con su agente está en
 // todas las páginas y su botón flotante aparece. Uso: node tools/olabrain.mjs [firefox]   (web servida en :3000)
 import { chromium, firefox } from 'playwright';
 
-const BASE = 'http://localhost:3000';
+const BASE = `${process.env.BASE_URL ?? 'http://localhost:3000'}`;
 const AGENT = '3c1d7f49-2af6-4648-b673-9a4aa6cfd09f';
 const useFx = process.argv[2] === 'firefox';
 const browser = useFx ? await firefox.launch() : await chromium.launch({ channel: 'chrome' });

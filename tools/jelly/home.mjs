@@ -8,7 +8,7 @@ for (const mode of ['foto', '3d']) {
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => /jelly/i.test(m.text()) && errs.push(m.text()));
   if (mode === 'foto') await p.route('**/jelly/jelly3d.js', r => r.abort());
-  await p.goto('http://localhost:3000/', { waitUntil: 'load' });
+  await p.goto(`${process.env.BASE_URL ?? 'http://localhost:3000'}/`, { waitUntil: 'load' });
   await p.evaluate(() => { const r = document.querySelector('[aria-label="Tipo de hosting"]').getBoundingClientRect(); scrollBy(0, r.top - 120); });
   await p.waitForTimeout(2500);
   const clip = await p.locator('[aria-label="Tipo de hosting"]').boundingBox();
