@@ -40,6 +40,7 @@ import type {
   UserClientLink,
   ValidatedLogin,
 } from './types';
+import type { RecordInvoicePaymentInput } from './types';
 
 /**
  * WHMCS simulado en memoria (modo demo, pruebas y desarrollo). Copia el diseño del de OLA
@@ -639,6 +640,28 @@ export class MockBilling implements Billing {
   async setDomainIdProtection(domainId: number, enabled: boolean): Promise<void> {
     this.assertWrite('DomainToggleIdProtect');
     this.domain(domainId, 'DomainToggleIdProtect').idProtection = enabled;
+  }
+
+  // ── compra (área «compra», 2026-12-19) ────────────────────────────────────
+
+  async setDomainRegistrar(domainId: number, registrar: string): Promise<void> {
+    this.assertWrite('UpdateClientDomain');
+    this.domain(domainId, 'UpdateClientDomain').registrar = registrar;
+  }
+
+  async recordInvoicePayment(input: RecordInvoicePaymentInput): Promise<void> {
+    this.assertWrite('AddInvoicePayment');
+    const inv = this.invoices.find(i => i.invoiceId === input.invoiceId);
+    if (!inv) throw notFound('AddInvoicePayment');
+    if (inv.transactions.some(t => t.transactionId === input.transactionId)) {
+      throw new ProviderError('Transaction ID already exists', { provider: 'whmcs', action: 'AddInvoicePayment', kind: 'api_error' });
+    }
+    inv.transactions.push({ transactionId: input.transactionId, date: this.day(0), gateway: input.gateway, amountCents: input.amountCents });
+    inv.balanceCents = Math.max(0, inv.balanceCents - input.amountCents);
+    if (inv.balanceCents === 0) {
+      inv.status = 'Paid';
+      inv.datePaid = this.day(0);
+    }
   }
 
   // ── semilla ───────────────────────────────────────────────────────────────

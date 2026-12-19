@@ -46,6 +46,7 @@ import type {
   UserClientLink,
   ValidatedLogin,
 } from './types';
+import type { RecordInvoicePaymentInput } from './types';
 
 /**
  * Adaptador HTTP de WHMCS 8.x (`includes/api.php`). Basado en el de OLA (packages/whmcs/src/http-client.ts).
@@ -820,6 +821,23 @@ export class HttpBilling implements Billing {
   async setDomainIdProtection(domainId: number, enabled: boolean): Promise<void> {
     this.assertWrite('DomainToggleIdProtect');
     await this.request('DomainToggleIdProtect', { domainid: domainId, idprotect: enabled }, S.ackSchema, { retry: false });
+  }
+
+  // ── compra (área «compra», 2026-12-19) ────────────────────────────────────
+
+  async setDomainRegistrar(domainId: number, registrar: string): Promise<void> {
+    this.assertWrite('UpdateClientDomain');
+    await this.request('UpdateClientDomain', { domainid: domainId, registrar }, S.ackSchema, { retry: false });
+  }
+
+  async recordInvoicePayment(input: RecordInvoicePaymentInput): Promise<void> {
+    this.assertWrite('AddInvoicePayment');
+    await this.request(
+      'AddInvoicePayment',
+      { invoiceid: input.invoiceId, transid: input.transactionId, gateway: input.gateway, amount: centsToDecimal(input.amountCents), noemail: false },
+      S.ackSchema,
+      { retry: false },
+    );
   }
 
   // ── fontanería ────────────────────────────────────────────────────────────

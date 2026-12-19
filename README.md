@@ -326,3 +326,20 @@ VPS, servidores dedicados, licencias e IP (`/panel/bare-metal/…`) y servicios 
 BASE_URL=http://localhost:3000 npx playwright test tests/e2e/baremetal.spec.ts   # con el servidor simulado
 npx tsx tools/panel/baremetal-check.ts                                           # lectura real de WHMCS: recuentos, sin datos personales
 ```
+
+## Compra (/comprar/)
+
+Proceso de compra de la web, enlazado con el panel: producto → configuración → cuenta → revisión y pago → confirmación. Sustituye al carrito de WHMCS cuando las escrituras en WHMCS están activas; mientras tanto los botones de la web siguen yendo al carrito de WHMCS. Detalles en NOTAS.md, punto «Compra en la web» (47), y decisiones en `docs/panel/decisions.md`.
+
+| Dónde | Qué |
+|---|---|
+| `app/(site)/comprar/` | Pantallas (dinámicas), `actions.ts` (Server Actions) y `buscar/route.ts` (buscadores de dominio) |
+| `server/compra/` | Reglas del carrito, IVA, dominios, pedido y pago (`*-core.ts`, probadas con Vitest) y su cableado (carrito en Postgres, cookie `cld_cart`) |
+| `components/compra/` | Marco con los pasos, resumen del pedido, formularios y pago con tarjeta |
+| `lib/orderLinks.ts` | A dónde van «Contratar» y los buscadores de dominio de la web (compra nueva o carrito de WHMCS) |
+
+```bash
+USE_MOCK_PROVIDERS=true npm run dev        # http://localhost:3000/comprar/?pid=2  (demo: demo@cloudin.test)
+BASE_URL=http://localhost:3000 npx playwright test tests/e2e/compra.spec.ts
+```
+

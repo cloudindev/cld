@@ -666,4 +666,26 @@ export interface Billing {
   updateDomainWhois(domainId: number, info: DomainWhoisInfo): Promise<void>;
   /** `DomainToggleIdProtect`. Escritura. */
   setDomainIdProtection(domainId: number, enabled: boolean): Promise<void>;
+
+  // compra (área «compra», 2026-12-19)
+  /**
+   * `UpdateClientDomain&registrar=…`: fija el módulo de registrador de un dominio recién pedido (los
+   * registros y transferencias nuevos van por DonDominio). Escritura.
+   */
+  setDomainRegistrar(domainId: number, registrar: string): Promise<void>;
+  /**
+   * `AddInvoicePayment`: apunta en WHMCS un pago ya cobrado por la pasarela (p. ej. un PaymentIntent de
+   * Stripe confirmado). El importe sale de la pasarela, nunca del navegador. Escritura; nunca se reintenta.
+   */
+  recordInvoicePayment(input: RecordInvoicePaymentInput): Promise<void>;
+}
+
+/** Pago cobrado fuera de WHMCS que se apunta en una factura (`AddInvoicePayment`). */
+export interface RecordInvoicePaymentInput {
+  invoiceId: number;
+  /** Id de la operación en la pasarela (`pi_…`). WHMCS no admite dos pagos con el mismo id. */
+  transactionId: string;
+  amountCents: number;
+  /** Módulo de la pasarela en WHMCS (`stripe`). */
+  gateway: string;
 }
