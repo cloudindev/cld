@@ -39,7 +39,6 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
   return (
     <div className={s.stack}>
       <PageHeader
-        eyebrow="Inicio"
         title="Soporte"
         description="Tus tickets con el equipo de Cloudin. Te respondemos de lunes a viernes, de 9 a 18 h."
         crumbs={[{ href: '/panel/', label: 'Inicio' }, { label: 'Soporte' }]}
@@ -114,8 +113,8 @@ function TicketList({ tickets, filter, canWrite }: { tickets: TicketSummary[]; f
               ),
             },
             { key: 'status', label: 'Estado', render: t => <StatusBadge status={t.status} /> },
-            { key: 'last', label: 'Última actividad', render: t => <time dateTime={t.lastReply ?? t.date ?? undefined}>{formatDateTime(t.lastReply ?? t.date)}</time> },
-            { key: 'opened', label: 'Abierto', render: t => formatDate(t.date) },
+            { key: 'last', label: 'Última actividad', nowrap: true, render: t => <time dateTime={t.lastReply ?? t.date ?? undefined}>{formatDateTime(t.lastReply ?? t.date)}</time> },
+            { key: 'opened', label: 'Abierto', nowrap: true, render: t => formatDate(t.date) },
           ]}
         />
       )}

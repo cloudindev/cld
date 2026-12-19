@@ -103,7 +103,7 @@ export default async function DomainsPage({ searchParams }: { searchParams: Prom
                       return <span className={`${s.expiry} ${e.tone === 'danger' ? s.toneDanger : e.tone === 'warning' ? s.toneWarning : ''}`}>{formatDate(r.domain.expiryDate)}<span className={s.sub}>{e.label}</span></span>;
                     },
                   },
-                  { key: 'auto', label: 'Renovación', render: r => (r.domain.autoRenew ? 'Automática' : 'Manual') },
+                  { key: 'auto', label: 'Renovación', nowrap: true, render: r => (r.domain.autoRenew ? 'Automática' : 'Manual') },
                   { key: 'dns', label: 'DNS', render: r => DNS_KIND_LABEL[r.dnsKind] },
                   { key: 'go', label: 'Acciones', align: 'right', render: r => <ButtonLink href={`/panel/dominios/${encodeURIComponent(r.domain.domain)}/`} variant="secondary" small>Gestionar</ButtonLink> },
                 ]}

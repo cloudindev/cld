@@ -39,7 +39,7 @@ export default async function MailListPage() {
             columns={[
               { key: 'domain', label: 'Dominio', primary: true, render: p => <><Link href={`/panel/web-cloud/correo/${p.serviceId}/`}>{p.domain ?? `Servicio n.º ${p.serviceId}`}</Link><div className={s.muted} style={{ fontSize: 12, fontWeight: 400 }}>{p.productName}</div></> },
               { key: 'status', label: 'Estado', render: p => <StatusBadge status={p.status} /> },
-              { key: 'due', label: 'Renovación', render: p => formatDate(p.nextDueDate) },
+              { key: 'due', label: 'Renovación', nowrap: true, render: p => formatDate(p.nextDueDate) },
               { key: 'go', label: 'Buzones', align: 'right', render: p => <Link href={`/panel/web-cloud/correo/${p.serviceId}/`} className={buttonClass('secondary', true)} aria-label={`Buzones de ${p.domain ?? p.serviceId}`}>Ver buzones</Link> },
             ]}
           />

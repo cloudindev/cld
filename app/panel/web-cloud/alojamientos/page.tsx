@@ -45,7 +45,7 @@ export default async function HostingListPage() {
               { key: 'status', label: 'Estado', render: r => <StatusBadge status={r.status} /> },
               { key: 'disk', label: 'Disco', render: r => <div style={{ minWidth: 150 }}><UsageBar label="Disco" usedMb={r.usage.diskMb} limitMb={r.usage.diskLimitMb} /></div> },
               { key: 'server', label: 'Servidor', render: r => <span className={w.mono}>{r.serverHostname ?? '—'}</span> },
-              { key: 'due', label: 'Renovación', render: r => formatDate(r.nextDueDate) },
+              { key: 'due', label: 'Renovación', nowrap: true, render: r => formatDate(r.nextDueDate) },
               { key: 'go', label: 'Gestionar', align: 'right', render: r => <Link href={`/panel/web-cloud/alojamientos/${r.serviceId}/`} className={buttonClass('secondary', true)} aria-label={`Gestionar ${r.domain ?? r.serviceId}`}>Gestionar</Link> },
             ]}
           />

@@ -97,7 +97,7 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
                 rows={invoice.transactions}
                 rowKey={t => t.transactionId}
                 columns={[
-                  { key: 'd', label: 'Fecha', primary: true, render: t => formatDate(t.date) },
+                  { key: 'd', label: 'Fecha', nowrap: true, primary: true, render: t => formatDate(t.date) },
                   { key: 'g', label: 'Forma de pago', render: t => GATEWAY[t.gateway ?? ''] ?? t.gateway ?? '—' },
                   { key: 'a', label: 'Importe', align: 'right', render: t => formatMoney(t.amountCents, cur) },
                 ]}

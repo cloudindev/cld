@@ -53,9 +53,9 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
             rows={view.rows}
             rowKey={i => i.invoiceId}
             columns={[
-              { key: 'n', label: 'Factura', primary: true, render: i => <Link href={`/panel/facturas/${i.invoiceId}/`}>{i.invoiceNumber ?? `#${i.invoiceId}`}</Link> },
-              { key: 'date', label: 'Fecha', render: i => formatDate(i.date) },
-              { key: 'due', label: 'Vence', render: i => (isOpenInvoice(i) ? formatDate(i.dueDate) : '—') },
+              { key: 'n', label: 'Factura', nowrap: true, primary: true, render: i => <Link href={`/panel/facturas/${i.invoiceId}/`}>{i.invoiceNumber ?? `#${i.invoiceId}`}</Link> },
+              { key: 'date', label: 'Fecha', nowrap: true, render: i => formatDate(i.date) },
+              { key: 'due', label: 'Vence', nowrap: true, render: i => (isOpenInvoice(i) ? formatDate(i.dueDate) : '—') },
               { key: 'st', label: 'Estado', render: i => <StatusBadge status={invoiceDisplayStatus(i.status, i.dueDate, today)} /> },
               { key: 'total', label: 'Total', align: 'right', render: i => <span className={c.amount}>{formatMoney(i.totalCents, i.currencyCode ?? 'EUR')}</span> },
               { key: 'pdf', label: 'PDF', align: 'right', render: i => <a href={`/panel/facturas/${i.invoiceId}/pdf/`} target="_blank" rel="noopener" aria-label={`PDF de la factura ${i.invoiceNumber ?? i.invoiceId}`}><FileDown size={16} aria-hidden="true" /> PDF</a> },

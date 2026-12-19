@@ -65,7 +65,7 @@ export default async function CreditPage() {
             rows={credits.data}
             rowKey={x => x.creditId}
             columns={[
-              { key: 'd', label: 'Fecha', primary: true, render: x => formatDate(x.date) },
+              { key: 'd', label: 'Fecha', nowrap: true, primary: true, render: x => formatDate(x.date) },
               { key: 'c', label: 'Concepto', render: x => <>{x.description}{x.relInvoiceId && <> · <Link href={`/panel/facturas/${x.relInvoiceId}/`}>factura</Link></>}</> },
               { key: 'a', label: 'Importe', align: 'right', render: x => <span className={c.amount} style={{ color: x.amountCents < 0 ? 'var(--p-danger)' : 'var(--p-success)' }}>{formatMoney(x.amountCents, cur)}</span> },
             ]}
@@ -83,7 +83,7 @@ export default async function CreditPage() {
             rows={[...transactions.data].sort((a, b2) => (b2.date ?? '').localeCompare(a.date ?? ''))}
             rowKey={t => t.id}
             columns={[
-              { key: 'd', label: 'Fecha', primary: true, render: t => formatDate(t.date) },
+              { key: 'd', label: 'Fecha', nowrap: true, primary: true, render: t => formatDate(t.date) },
               { key: 'c', label: 'Concepto', render: t => (t.invoiceId ? <Link href={`/panel/facturas/${t.invoiceId}/`}>{t.description}</Link> : t.description) },
               { key: 'g', label: 'Forma', render: t => GATEWAY[t.gateway ?? ''] ?? t.gateway ?? '—' },
               { key: 'a', label: 'Importe', align: 'right', render: t => <span className={c.amount}>{t.amountOutCents > 0 ? `−${formatMoney(t.amountOutCents, cur)}` : formatMoney(t.amountInCents, cur)}</span> },

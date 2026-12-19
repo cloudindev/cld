@@ -47,8 +47,8 @@ export default async function OrdersPage() {
             rows={orders}
             rowKey={o => o.orderId}
             columns={[
-              { key: 'n', label: 'Pedido', primary: true, render: o => <Link href={`/panel/pedidos/${o.orderId}/`}>{o.orderNumber ? `N.º ${o.orderNumber}` : `#${o.orderId}`}</Link> },
-              { key: 'date', label: 'Fecha', render: o => formatDate(o.date) },
+              { key: 'n', label: 'Pedido', nowrap: true, primary: true, render: o => <Link href={`/panel/pedidos/${o.orderId}/`}>{o.orderNumber ? `N.º ${o.orderNumber}` : `#${o.orderId}`}</Link> },
+              { key: 'date', label: 'Fecha', nowrap: true, render: o => formatDate(o.date) },
               { key: 'what', label: 'Contenido', render: o => <span className={c.subtle}>{o.lines.slice(0, 2).map(l => l.product).join(' · ') || '—'}{o.lines.length > 2 ? ` y ${o.lines.length - 2} más` : ''}</span> },
               { key: 'st', label: 'Estado', render: o => <StatusBadge status={o.status} /> },
               { key: 'pay', label: 'Pago', render: o => <StatusBadge status={o.paymentStatus ?? '—'} /> },

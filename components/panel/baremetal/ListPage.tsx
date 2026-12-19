@@ -65,7 +65,7 @@ function ipOf(svc: ClassifiedService): string {
 function columnsFor(route: ServiceRoute): Column<ClassifiedService>[] {
   const name: Column<ClassifiedService> = { key: 'name', label: route === 'ip' ? 'IP' : 'Servicio', primary: true, render: svc => (route === 'ip' ? <><Link href={detailHref(route, svc.serviceId)} className={s.mono}>{ipOf(svc)}</Link><span className={s.sub}>{svc.productName}</span></> : nameCell(route, svc)) };
   const status: Column<ClassifiedService> = { key: 'status', label: 'Estado', render: svc => <StatusBadge status={svc.status} /> };
-  const due: Column<ClassifiedService> = { key: 'due', label: 'Vence', render: dueCell };
+  const due: Column<ClassifiedService> = { key: 'due', label: 'Vence', nowrap: true, render: dueCell };
   const price: Column<ClassifiedService> = { key: 'price', label: 'Importe', align: 'right', render: priceCell };
   switch (route) {
     case 'vps':
@@ -158,7 +158,7 @@ export async function ServiceListPage({ route }: { route: ServiceRoute }) {
       {pastCard}
       {addons && addons.ok && addons.data.length > 0 && (
         <Card title="Complementos de Bare Metal" flush>
-          <DataTable caption="Complementos de Bare Metal" rows={addons.data} rowKey={x => x.serviceId} columns={[{ key: 'name', label: 'Complemento', primary: true, render: x => nameCell('vps', x) }, { key: 'status', label: 'Estado', render: x => <StatusBadge status={x.status} /> }, { key: 'due', label: 'Vence', render: dueCell }, { key: 'price', label: 'Importe', align: 'right', render: priceCell }]} />
+          <DataTable caption="Complementos de Bare Metal" rows={addons.data} rowKey={x => x.serviceId} columns={[{ key: 'name', label: 'Complemento', primary: true, render: x => nameCell('vps', x) }, { key: 'status', label: 'Estado', render: x => <StatusBadge status={x.status} /> }, { key: 'due', label: 'Vence', nowrap: true, render: dueCell }, { key: 'price', label: 'Importe', align: 'right', render: priceCell }]} />
         </Card>
       )}
       {route === 'vps' && list.data.some(x => x.classification.managedBy === 'plesk') && (

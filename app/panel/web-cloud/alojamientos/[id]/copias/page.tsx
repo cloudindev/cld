@@ -37,7 +37,7 @@ export default async function HostingBackupsPage({ params }: { params: Promise<{
             rows={backups.data}
             rowKey={b => b.id}
             columns={[
-              { key: 'date', label: 'Fecha', primary: true, render: b => formatDateTime(b.createdAt) },
+              { key: 'date', label: 'Fecha', nowrap: true, primary: true, render: b => formatDateTime(b.createdAt) },
               { key: 'kind', label: 'Tipo', render: b => KIND[b.kind] },
               { key: 'size', label: 'Tamaño', render: b => formatMb(b.sizeMb) },
               { key: 'status', label: 'Estado', render: b => STATUS[b.status] },

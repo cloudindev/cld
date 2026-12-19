@@ -83,6 +83,8 @@ export interface Column<T> {
   align?: 'right';
   /** La columna principal: en móvil hace de título de la ficha. */
   primary?: boolean;
+  /** Sin partir en escritorio (fechas, números). Las columnas alineadas a la derecha ya van sin partir. */
+  nowrap?: boolean;
 }
 
 export function DataTable<T>({ columns, rows, rowKey, caption }: { columns: Column<T>[]; rows: T[]; rowKey: (row: T) => string | number; caption?: string }) {
@@ -96,7 +98,7 @@ export function DataTable<T>({ columns, rows, rowKey, caption }: { columns: Colu
         {rows.map(row => (
           <tr key={rowKey(row)}>
             {columns.map(c => (
-              <td key={c.key} data-label={c.label} data-primary={c.primary ? '' : undefined} className={c.align === 'right' ? s.right : undefined}>{c.render(row)}</td>
+              <td key={c.key} data-label={c.label} data-primary={c.primary ? '' : undefined} className={cx(c.align === 'right' && s.right, (c.nowrap || c.align === 'right') && s.nowrap) || undefined}>{c.render(row)}</td>
             ))}
           </tr>
         ))}
