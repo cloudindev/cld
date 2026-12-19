@@ -218,14 +218,14 @@ test('mi cuenta: contactos (crear, editar, borrar) y uno ajeno', async ({ browse
   await page.getByRole('link', { name: 'Nuevo contacto' }).click();
   await page.getByLabel('Nombre', { exact: true }).fill('Prueba');
   await page.getByLabel('Apellidos').fill('Contacto E2E');
-  await page.getByLabel('Email', { exact: true }).fill('no-es-un-email');
+  await page.getByLabel('Correo electrónico', { exact: true }).fill('no-es-un-email');
   await page.getByLabel('Dirección', { exact: true }).fill('Calle 1');
   await page.getByLabel('Código postal').fill('33001');
   await page.getByLabel('Población').fill('Oviedo');
   await page.getByLabel('Provincia').fill('Asturias');
   await page.getByRole('button', { name: 'Crear contacto' }).click();
   await expect(page.getByText('Escribe un email válido.')).toBeVisible();
-  await page.getByLabel('Email', { exact: true }).fill('e2e@cloudin.test');
+  await page.getByLabel('Correo electrónico', { exact: true }).fill('e2e@cloudin.test');
   await page.getByRole('button', { name: 'Crear contacto' }).click();
   await expect(page).toHaveURL(/\/panel\/cuenta\/contactos\/$/);
   await expect(page.getByTestId('flash')).toContainText('Contacto creado.');

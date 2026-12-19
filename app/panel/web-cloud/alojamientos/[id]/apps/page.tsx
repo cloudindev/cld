@@ -70,7 +70,7 @@ export default async function HostingAppsPage({ params }: { params: Promise<{ id
               <Field name="path" label="Carpeta" placeholder="(vacío = la raíz de la web)" help={`Vacío para ${ref.domain}; «blog» para ${ref.domain}/blog`} autoComplete="off" spellCheck={false} maxLength={40} />
               <Field name="title" label="Título de la web" required maxLength={100} />
               <Field name="adminUser" label="Usuario administrador" required autoComplete="off" spellCheck={false} maxLength={40} />
-              <Field name="adminEmail" label="Email del administrador" type="email" required defaultValue={ctx.email} autoComplete="email" />
+              <Field name="adminEmail" label="Correo del administrador" type="email" required defaultValue={ctx.email} autoComplete="email" />
               <PasswordField name="adminPassword" label="Contraseña del administrador" />
               <SelectField name="language" label="Idioma" options={WP_LANGUAGES.map(l => ({ value: l.value, label: l.label }))} defaultValue="es_ES" />
             </div>

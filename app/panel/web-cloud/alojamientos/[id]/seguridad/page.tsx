@@ -55,7 +55,7 @@ export default async function HostingSecurityPage({ params }: { params: Promise<
                 {names.map((n, i) => <CheckField key={n} name="domains" value={n} label={n} defaultChecked={i === 0} />)}
               </fieldset>
               <CheckField name="includeWww" label="Incluir también la versión con www" defaultChecked />
-              <Field name="email" label="Email para avisos de caducidad" type="email" defaultValue={ctx.email} autoComplete="email" />
+              <Field name="email" label="Correo para avisos de caducidad" type="email" defaultValue={ctx.email} autoComplete="email" />
               <p className={s.muted} style={{ margin: 0 }}>Gratis y se renueva solo cada 90 días.</p>
             </ActionForm>
           ) : (

@@ -33,7 +33,7 @@ export function ContactFields({ contact }: { contact: RegistrarContact | null })
         <Field label="NIF, NIE o CIF" name="identNumber" value={c?.identNumber ?? ''} required={false} />
       </div>
       <div className={f.row}>
-        <Field label="Email" name="email" value={c?.email ?? ''} type="email" autoComplete="email" />
+        <Field label="Correo electrónico" name="email" value={c?.email ?? ''} type="email" autoComplete="email" />
         <Field label="Teléfono" name="phone" value={c?.phone ?? ''} type="tel" autoComplete="tel" />
       </div>
       <Field label="Dirección" name="address" value={c?.address ?? ''} autoComplete="street-address" />

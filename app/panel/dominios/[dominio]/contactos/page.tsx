@@ -19,7 +19,7 @@ function summary(c: RegistrarContact) {
     { label: 'Nombre', value: `${c.firstName} ${c.lastName}`.trim() || '—' },
     ...(c.organization ? [{ label: 'Empresa', value: c.organization }] : []),
     { label: 'NIF', value: c.identNumber ?? '—' },
-    { label: 'Email', value: c.email || '—' },
+    { label: 'Correo', value: c.email || '—' },
     { label: 'Teléfono', value: c.phone || '—' },
     { label: 'Dirección', value: [c.address, c.postcode, c.city, c.state, c.country].filter(Boolean).join(', ') || '—' },
   ];

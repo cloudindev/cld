@@ -37,7 +37,7 @@ export function BillingDetailsForm({ initial, email, countries }: { initial: Bil
   return (
     <form action={save} className={f.form} noValidate onSubmit={e => setValues({ ...values, ...(Object.fromEntries(new FormData(e.currentTarget)) as Partial<BillingValues>) })}>
       <div className={f.field}>
-        <span className={f.label}>Email de acceso</span>
+        <span className={f.label}>Correo de acceso</span>
         <span className={s.readonly}>{email}</span>
         <span className={f.help}>Es con el que entras y donde recibes las facturas. Para cambiarlo, abre un ticket a Facturación.</span>
       </div>

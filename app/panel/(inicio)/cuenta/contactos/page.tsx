@@ -41,7 +41,7 @@ export default async function ContactsPage() {
             rowKey={c => c.contactId}
             columns={[
               { key: 'name', label: 'Contacto', primary: true, render: c => <><Link href={`/panel/cuenta/contactos/${c.contactId}/`}>{`${c.firstName} ${c.lastName}`.trim()}</Link>{c.companyName && <div className={s.muted} style={{ fontSize: 12, fontWeight: 400 }}>{c.companyName}</div>}</> },
-              { key: 'email', label: 'Email', render: c => c.email },
+              { key: 'email', label: 'Correo', render: c => c.email },
               { key: 'prefs', label: 'Recibe', render: c => PREF_LABEL.filter(([k]) => c.emails[k]).map(([, l]) => l).join(', ') || 'Nada' },
               { key: 'edit', label: '', align: 'right', render: c => <Link href={`/panel/cuenta/contactos/${c.contactId}/`} aria-label={`Editar a ${c.firstName}`}>Editar</Link> },
             ]}

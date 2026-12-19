@@ -54,7 +54,7 @@ export function ContactForm({ contactId, initial, countries }: { contactId?: num
         <Field name="lastName" label="Apellidos" defaultValue={v.lastName} error={err.lastName} required maxLength={80} />
       </div>
       <div className={f.row}>
-        <Field name="email" label="Email" type="email" defaultValue={v.email} error={err.email} required maxLength={150} autoComplete="off" />
+        <Field name="email" label="Correo electrónico" type="email" defaultValue={v.email} error={err.email} required maxLength={150} autoComplete="off" />
         <Field name="phone" label="Teléfono" type="tel" defaultValue={v.phone} error={err.phone} inputMode="tel" maxLength={30} />
       </div>
       <div className={f.row}>
@@ -74,7 +74,7 @@ export function ContactForm({ contactId, initial, countries }: { contactId?: num
         <CountrySelect defaultValue={v.country} error={err.country} options={countries} />
       </div>
       <fieldset className={s.fieldset}>
-        <legend className={s.legend}>Emails que recibe este contacto</legend>
+        <legend className={s.legend}>Avisos por correo que recibe este contacto</legend>
         <div className={s.checks}>
           {PREFS.map(p => (
             <label key={p.key} className={f.check}>
