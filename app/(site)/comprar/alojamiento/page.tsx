@@ -85,7 +85,7 @@ function PlanCard({ product, domain }: { product: CatalogProduct; domain: string
       {price && (
         <p className={s.planFrom}>
           <strong>{formatMoney(monthlyEquivalentCents(price))} / mes</strong>
-          {price.cycle !== 'monthly' && <span className={s.optionHint}> · {CYCLE_LABEL[price.cycle].toLowerCase()}, {formatMoney(price.priceCents)}</span>}
+          {price.cycle !== 'monthly' && <>Pago {CYCLE_LABEL[price.cycle].toLowerCase()}: {formatMoney(price.priceCents)}</>}
         </p>
       )}
       {features.length > 0 && <ul className={s.features}>{features.map(f => <li key={f}>{f}</li>)}</ul>}
