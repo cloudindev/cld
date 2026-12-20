@@ -54,8 +54,32 @@ export const DONDOMINIO_CAPABILITIES: readonly RegistrarCapability[] = [
   'info', 'availability', 'register', 'transfer', 'renew', 'nameservers', 'lock', 'authcode', 'contacts', 'privacy', 'dnssec', 'glue',
 ];
 
-/** Consultas `domain/check` simultáneas. */
-const CHECK_CONCURRENCY = 4;
+/** Consultas `domain/check` simultáneas: DonDominio admite 3 conexiones por IP; dejamos una libre. */
+const CHECK_CONCURRENCY = 2;
+/** Cuánto se guarda una respuesta de disponibilidad. */
+const CHECK_CACHE_MS = 10 * 60_000;
+const CHECK_CACHE_MAX = 2_000;
+const CHECK_RETRY_DELAY_MS = 1_500;
+const checkCache = new Map<string, { at: number; result: DomainAvailabilityResult }>();
+
+function rememberCheck(domain: string, result: DomainAvailabilityResult): void {
+  if (checkCache.size >= CHECK_CACHE_MAX) {
+    const oldest = checkCache.keys().next().value;
+    if (oldest !== undefined) checkCache.delete(oldest);
+  }
+  checkCache.set(domain, { at: Date.now(), result });
+}
+
+/** Solo para pruebas. */
+export function clearDonDominioCheckCache(): void {
+  checkCache.clear();
+}
+
+/** Frenado (429), red, tiempo agotado o error del servidor: vale la pena un reintento. */
+function isTransient(error: unknown): boolean {
+  if (!isProviderError(error)) return false;
+  return error.httpStatus === 429 || error.kind === 'network' || error.kind === 'timeout' || error.kind === 'server_error';
+}
 /** Como mucho se consultan estos dominios por llamada a `checkAvailability` (política de uso de DonDominio). */
 export const MAX_CHECKS_PER_CALL = 12;
 
@@ -122,19 +146,47 @@ export class DonDominioRegistrar implements RegistrarProvider {
   }
 
   async checkAvailability(domains: readonly string[]): Promise<DomainAvailabilityResult[]> {
-    // `domain/check` es de un dominio por llamada y tarda 1-2 s: de CHECK_CONCURRENCY en CHECK_CONCURRENCY
-    // (una búsqueda de 8 pasa de ~12 s a ~3 s), conservando el orden pedido.
-    const list = domains.slice(0, MAX_CHECKS_PER_CALL).map(d => d.toLowerCase());
-    const out: DomainAvailabilityResult[] = new Array(list.length);
+    // Política de uso de DonDominio: máximo 3 conexiones simultáneas por IP (todas salen por la IP del
+    // reenviador) y nada de consultas masivas. Así que: como mucho CHECK_CONCURRENCY a la vez, respuestas
+    // guardadas CHECK_CACHE_MS (la página de dominios se vuelve a pintar con cada «Añadir») y un solo
+    // reintento si nos frenan. Un dominio que sigue fallando se omite (la compra lo muestra «sin dato»);
+    // si fallan todos se lanza el error para que la búsqueda use el respaldo.
+    const list = [...new Set(domains.slice(0, MAX_CHECKS_PER_CALL).map(d => d.toLowerCase()))];
+    const out: (DomainAvailabilityResult | null)[] = new Array(list.length).fill(null);
+    let lastError: unknown = null;
     let next = 0;
     const worker = async () => {
       while (next < list.length) {
         const i = next++;
-        out[i] = await this.checkOne(list[i]!);
+        const domain = list[i]!;
+        const cached = checkCache.get(domain);
+        if (cached && Date.now() - cached.at < CHECK_CACHE_MS) {
+          out[i] = cached.result;
+          continue;
+        }
+        try {
+          const result = await this.checkOneWithRetry(domain);
+          out[i] = result;
+          rememberCheck(domain, result);
+        } catch (error) {
+          lastError = error;
+        }
       }
     };
     await Promise.all(Array.from({ length: Math.min(CHECK_CONCURRENCY, list.length) }, worker));
-    return out;
+    const done = out.filter((r): r is DomainAvailabilityResult => r !== null);
+    if (done.length === 0 && lastError) throw lastError;
+    return done;
+  }
+
+  private async checkOneWithRetry(domain: string): Promise<DomainAvailabilityResult> {
+    try {
+      return await this.checkOne(domain);
+    } catch (error) {
+      if (!isTransient(error)) throw error;
+      await new Promise(resolve => setTimeout(resolve, CHECK_RETRY_DELAY_MS));
+      return this.checkOne(domain);
+    }
   }
 
   private async checkOne(domain: string): Promise<DomainAvailabilityResult> {

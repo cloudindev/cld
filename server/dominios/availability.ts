@@ -86,7 +86,12 @@ export async function searchDomains(query: string): Promise<{ offers: DomainOffe
   let source: 'registrar' | 'whmcs' = 'registrar';
   let results: { domain: string; available: boolean | null; premium: boolean }[];
   try {
-    results = (await newDomainRegistrar().checkAvailability(names)).map(r => ({ domain: r.domain, available: r.available, premium: r.premium }));
+    const found = await newDomainRegistrar().checkAvailability(names);
+    // Un dominio que DonDominio no pudo comprobar no viene en la respuesta: sale «sin dato», no desaparece.
+    results = names.map(d => {
+      const r = found.find(x => x.domain.toLowerCase() === d.toLowerCase());
+      return r ? { domain: d, available: r.available, premium: r.premium } : { domain: d, available: null, premium: false };
+    });
   } catch (error) {
     // Cualquier fallo de DonDominio (sin configurar, IP no autorizada, reenviador caído, tiempo agotado…)
     // cae a WHMCS: el cliente siempre ve un resultado y no una búsqueda rota.

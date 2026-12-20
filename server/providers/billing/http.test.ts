@@ -155,3 +155,16 @@ describe('bankCodeFromIban', () => {
     expect(bankCodeFromIban('x')).toBe('');
   });
 });
+
+describe('HttpBilling · DomainWhois', () => {
+  it('un .es «libre» según el whois de WHMCS queda sin dato (no es fiable: dio google.es como libre)', async () => {
+    const b = new HttpBilling({ ...base, fetchImpl: fakeFetch(() => ({ result: 'success', status: 'available', whois: '' })) });
+    expect((await b.checkDomainAvailability('google.es')).status).toBe('unknown');
+    expect((await b.checkDomainAvailability('mi-tienda.com.es')).status).toBe('unknown');
+    expect((await b.checkDomainAvailability('libre-de-verdad.com')).status).toBe('available');
+  });
+  it('un .es ocupado sí se cree', async () => {
+    const b = new HttpBilling({ ...base, fetchImpl: fakeFetch(() => ({ result: 'success', status: 'unavailable', whois: '' })) });
+    expect((await b.checkDomainAvailability('google.es')).status).toBe('unavailable');
+  });
+});

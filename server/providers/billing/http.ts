@@ -777,6 +777,9 @@ export class HttpBilling implements Billing {
   async checkDomainAvailability(domain: string): Promise<DomainAvailability> {
     const r = await this.request('DomainWhois', { domain }, S.domainWhoisSchema, { retry: true });
     const status = r.status.toLowerCase();
+    // El whois de WHMCS para .es no es fiable (Red.es solo responde a IPs acreditadas): da «available» para
+    // dominios registrados (p. ej. google.es, comprobado 2026-12-21). Un .es libre según WHMCS queda «sin dato».
+    if (status === 'available' && /\.es$/i.test(domain)) return { domain, status: 'unknown' };
     return { domain, status: status === 'available' ? 'available' : status === 'unavailable' ? 'unavailable' : 'unknown' };
   }
 

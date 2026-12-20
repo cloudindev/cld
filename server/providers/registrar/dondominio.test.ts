@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { kindOf } from '../../dominios/test-errors';
 import { isProviderError } from '../errors';
 import { classifyDonDominioError } from './dondominio-api';
-import { contactFields, createDonDominioRegistrar, DonDominioRegistrar, normaliseDonDominioStatus } from './dondominio';
+import { clearDonDominioCheckCache, contactFields, createDonDominioRegistrar, DonDominioRegistrar, normaliseDonDominioStatus } from './dondominio';
 import { registrarApiLive, registrarProxyFromEnv } from './form-transport';
 import type { RegistrarContact } from './types';
 
@@ -26,6 +26,8 @@ function fakeApi(handler: (action: string, body: URLSearchParams) => unknown) {
 
 const ok = (action: string, responseData: unknown) => ({ success: true, errorCode: 0, errorCodeMsg: '', action, version: '1.0.27', responseData });
 const fail = (action: string, errorCode: number) => ({ success: false, errorCode, errorCodeMsg: 'error', action, version: '1.0.27', responseData: [] });
+
+beforeEach(() => clearDonDominioCheckCache());
 
 const CONFIG = { apiUrl: 'https://simple-api.dondominio.net', user: 'u-test', password: 'p-test' };
 
@@ -175,5 +177,77 @@ describe('DonDominio: configuración', () => {
     expect(registrarProxyFromEnv({})).toBeUndefined();
     expect(registrarProxyFromEnv({ REGISTRAR_PROXY_URL: 'https://p.example.test/f', REGISTRAR_PROXY_TOKEN: 'corto' })).toBeUndefined();
     expect(registrarProxyFromEnv({ REGISTRAR_PROXY_URL: 'https://p.example.test/f', REGISTRAR_PROXY_TOKEN: 'x'.repeat(16) })).toEqual({ url: 'https://p.example.test/f', token: 'x'.repeat(16) });
+  });
+});
+
+describe('DonDominio: disponibilidad dentro de su política de uso', () => {
+  const checkOk = (domain: string, available = true) =>
+    ok('domain/check', { domains: [{ name: domain, punycode: domain, tld: domain.split('.').pop(), available, premium: false, price: 9.95, currency: 'EUR' }] });
+
+  it('nunca más de 2 consultas a la vez (DonDominio admite 3 por IP) y en el orden pedido', async () => {
+    let active = 0;
+    let peak = 0;
+    const fetchImpl: typeof fetch = async (_input, init) => {
+      active++;
+      peak = Math.max(peak, active);
+      await new Promise(r => setTimeout(r, 5));
+      active--;
+      const domain = new URLSearchParams(String(init?.body ?? '')).get('domain')!;
+      return new Response(JSON.stringify(checkOk(domain, !domain.startsWith('ocupado'))), { status: 200 });
+    };
+    const dd = new DonDominioRegistrar({ ...CONFIG, fetchImpl }, { writeEnabled: false });
+    const names = ['a.es', 'b.com', 'ocupado.net', 'c.org', 'd.eu', 'e.pro'];
+    const r = await dd.checkAvailability(names);
+    expect(peak).toBe(2);
+    expect(r.map(x => x.domain)).toEqual(names);
+    expect(r.find(x => x.domain === 'ocupado.net')!.available).toBe(false);
+  });
+
+  it('guarda las respuestas: repetir la búsqueda no vuelve a llamar', async () => {
+    let calls = 0;
+    const fetchImpl: typeof fetch = async (_input, init) => {
+      calls++;
+      const domain = new URLSearchParams(String(init?.body ?? '')).get('domain')!;
+      return new Response(JSON.stringify(checkOk(domain)), { status: 200 });
+    };
+    const dd = new DonDominioRegistrar({ ...CONFIG, fetchImpl }, { writeEnabled: false });
+    await dd.checkAvailability(['uno.es', 'dos.com']);
+    await dd.checkAvailability(['uno.es', 'dos.com', 'tres.net']);
+    expect(calls).toBe(3);
+  });
+
+  it('si nos frenan (429) reintenta una vez; si sigue, ese dominio se omite y el resto se devuelve', async () => {
+    vi.useFakeTimers();
+    try {
+      const attempts: Record<string, number> = {};
+      const fetchImpl: typeof fetch = async (_input, init) => {
+        const domain = new URLSearchParams(String(init?.body ?? '')).get('domain')!;
+        attempts[domain] = (attempts[domain] ?? 0) + 1;
+        if (domain === 'siempre-429.com' || (domain === 'una-vez-429.es' && attempts[domain] === 1)) return new Response('Too Many Requests', { status: 429 });
+        return new Response(JSON.stringify(checkOk(domain)), { status: 200 });
+      };
+      const dd = new DonDominioRegistrar({ ...CONFIG, fetchImpl }, { writeEnabled: false });
+      const pending = dd.checkAvailability(['una-vez-429.es', 'siempre-429.com', 'bien.net']);
+      await vi.runAllTimersAsync();
+      const r = await pending;
+      expect(r.map(x => x.domain)).toEqual(['una-vez-429.es', 'bien.net']);
+      expect(attempts).toEqual({ 'una-vez-429.es': 2, 'siempre-429.com': 2, 'bien.net': 1 });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('si fallan todas, lanza el error (la búsqueda usa el respaldo)', async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchImpl: typeof fetch = async () => new Response('Too Many Requests', { status: 429 });
+      const dd = new DonDominioRegistrar({ ...CONFIG, fetchImpl }, { writeEnabled: false });
+      const pending = dd.checkAvailability(['x.es', 'y.com']).then(() => null, (e: unknown) => e);
+      await vi.runAllTimersAsync();
+      const error = await pending;
+      expect(isProviderError(error) && error.httpStatus).toBe(429);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
