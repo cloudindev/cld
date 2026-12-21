@@ -81,7 +81,7 @@ export function VideoHero({ searchAction, searchTarget }: { searchAction: string
         <div className={s.copy}>
           <p className={s.offer}>Tu dominio desde <strong>1&nbsp;€</strong></p>
           <h1 id="hero-title" className={s.title}>Ponle nombre a tu idea.</h1>
-          <p className={s.lead}>Tu dirección en internet, como tupanaderia.com. Pero sin césped que cortar.</p>
+          <p className={s.lead}>Busca el dominio para lanzar tu negocio online</p>
           <form className={s.form} action={searchAction} method="post" target={searchTarget} rel={searchTarget ? 'noopener' : undefined} aria-label="Buscar dominio">
             <Globe />
             <span className={s.field}>
