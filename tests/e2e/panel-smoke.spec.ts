@@ -29,6 +29,9 @@ test('resumen con datos de la demo', async ({ page }) => {
   await expect(page.getByRole('link', { name: /^Pendiente de pago/ })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Facturas pendientes' }).getByRole('row')).not.toHaveCount(0);
   await expect(page.getByRole('navigation', { name: 'Secciones del panel' }).getByRole('link')).toHaveText(['Inicio', 'Bare Metal', 'Web Cloud', 'Dominios', 'Otros']);
+  // Pedidos pendientes en lugar del saldo.
+  await expect(page.getByRole('link', { name: /^Pedidos pendientes/ })).toContainText('1');
+  await expect(page.getByText('Saldo a favor')).toHaveCount(0);
   // «Ayuda» abre la Academy en otra pestaña.
   const help = page.getByRole('link', { name: /^Ayuda/ });
   await expect(help).toHaveAttribute('href', '/academy/');

@@ -49,7 +49,13 @@ export default async function PanelHome() {
         ) : (
           <Stat label="Pendiente de pago" value="—" hint="No disponible" href="/panel/facturas/" />
         )}
-        <Stat label="Saldo a favor" value={sum.client.ok ? formatMoney(sum.client.data.creditCents, sum.client.data.currencyCode) : '—'} hint="Se aplica a tus próximas facturas" href="/panel/saldo/" />
+        <Stat
+          label="Pedidos pendientes"
+          value={sum.orders.ok ? sum.orders.data.pending : '—'}
+          hint={!sum.orders.ok ? 'No disponible' : sum.orders.data.pending === 0 ? 'Nada pendiente de activar' : `${formatMoney(sum.orders.data.totalCents)} en total`}
+          href="/panel/pedidos/"
+          tone={sum.orders.ok && sum.orders.data.pending > 0 ? 'warning' : undefined}
+        />
         <Stat
           label="Servicios activos"
           value={sum.services.ok ? sum.services.data.active : '—'}

@@ -5,7 +5,7 @@ import { ShoppingCart } from 'lucide-react';
 import { buttonClass, Card, DataTable, EmptyState, ErrorState, OpenTicketButton, PageHeader, StatusBadge, uiStyles as s } from '@/components/panel/ui';
 import c from '@/components/panel/cuenta/cuenta.module.css';
 import { formatDate, formatMoney } from '@/lib/panel/format';
-import { ordersOf } from '@/server/cuenta/orders';
+import { isPendingOrder, ordersOf } from '@/server/cuenta/orders';
 import { requirePanelContext } from '@/server/panel/context';
 import { customerMessageOf, isProviderError } from '@/server/providers/errors';
 import type { Order } from '@/server/providers/billing/types';
@@ -15,10 +15,11 @@ export const metadata: Metadata = { title: 'Pedidos' };
 // /panel/pedidos/ · pedidos del cliente (WHMCS GetOrders). Área «cuenta».
 export default async function OrdersPage() {
   const ctx = await requirePanelContext('/panel/pedidos/');
-  const header = <PageHeader title="Pedidos" description="Lo que has contratado, con su estado y su factura." crumbs={[{ href: '/panel/', label: 'Inicio' }, { label: 'Pedidos' }]} actions={<a href="/hosting/" className={buttonClass('secondary')}>Contratar algo nuevo</a>} />;
+  const header = <PageHeader title="Pedidos" description="Lo que has pedido y aún no está activo, con su factura. Lo ya activo lo tienes en tus servicios." crumbs={[{ href: '/panel/', label: 'Inicio' }, { label: 'Pedidos' }]} actions={<a href="/hosting/" className={buttonClass('secondary')}>Contratar algo nuevo</a>} />;
   let orders: Order[];
   try {
-    orders = await ordersOf(ctx.clientId);
+    // Solo los pendientes: los activos ya son servicios (decisión del cliente, 2026-12-21).
+    orders = (await ordersOf(ctx.clientId)).filter(isPendingOrder);
   } catch (error) {
     const unavailable = isProviderError(error) && (error.kind === 'permission_denied' || error.kind === 'not_configured');
     return (
@@ -40,10 +41,10 @@ export default async function OrdersPage() {
       <FlashNotice />
       <Card flush>
         {orders.length === 0 ? (
-          <EmptyState icon={<ShoppingCart size={26} />} title="Todavía no tienes pedidos" text="Cuando contrates un servicio aparecerá aquí." action={<a href="/hosting/">Ver planes de hosting</a>} />
+          <EmptyState icon={<ShoppingCart size={26} />} title="No tienes pedidos pendientes" text="Cuando hagas un pedido lo verás aquí hasta que esté activo. Lo que ya está activo lo tienes en tus servicios." action={<a href="/comprar/">Contratar algo nuevo</a>} />
         ) : (
           <DataTable
-            caption="Pedidos"
+            caption="Pedidos pendientes"
             rows={orders}
             rowKey={o => o.orderId}
             columns={[

@@ -761,6 +761,19 @@ export class MockBilling implements Billing {
       invoiceId: null,
       lines: [{ type: 'Hosting', relId: 5101, product: 'Hosting Web - Premium', domain: 'panaderia-espiga-demo.es', billingCycle: 'Annually', amountCents: 8950, status: 'Active' }],
     });
+    // Un pedido pendiente de activar: el único que enseñan el Resumen y la lista de Pedidos.
+    this.orders.push({
+      orderId: 1202,
+      orderNumber: '4815162399',
+      clientId: 9001,
+      date: this.day(-2),
+      amountCents: 1485,
+      paymentMethod: 'banktransfer',
+      paymentStatus: 'Unpaid',
+      status: 'Pending',
+      invoiceId: null,
+      lines: [{ type: 'Domain', relId: null, product: 'Registro de dominio', domain: 'espiga-obrador-demo.es', billingCycle: '1 año', amountCents: 1485, status: 'Pending' }],
+    });
 
     const ticket = (t: Omit<MockTicket, 'attachmentsData' | 'departmentName'>) =>
       this.tickets.push({ ...t, departmentName: MOCK_DEPARTMENTS.find(d => d.departmentId === t.departmentId)?.name ?? null, attachmentsData: {} });

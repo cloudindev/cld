@@ -116,8 +116,12 @@ test('pagar: saldo a favor y tarjeta (simulada); la tarjeta guardada se ofrece',
 test('pedidos y saldo', async ({ page }) => {
   await login(page, '/panel/pedidos/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pedidos');
-  await page.getByRole('link', { name: 'N.º 4815162342' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pedido n.º 4815162342');
+  // Solo los pendientes: el pedido ya activo no sale en la lista (su ficha sigue abriéndose).
+  await expect(page.getByRole('link', { name: 'N.º 4815162342' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'N.º 4815162399' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pedido n.º 4815162399');
+  await expect(page.getByRole('table', { name: 'Líneas del pedido' })).toContainText('espiga-obrador-demo.es');
+  await page.goto('/panel/pedidos/1201/');
   await expect(page.getByRole('table', { name: 'Líneas del pedido' })).toContainText('Hosting Web - Premium');
   await page.goto('/panel/pedidos/999999/');
   await expect(page.getByText('No encontramos esta página')).toBeVisible();

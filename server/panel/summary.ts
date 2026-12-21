@@ -2,6 +2,7 @@ import 'server-only';
 import { billing } from '../providers';
 import { customerMessageOf } from '../providers/errors';
 import type { ClientDetails, Domain, InvoiceSummary, TicketCounts } from '../providers/billing/types';
+import { isPendingOrder, ordersOf } from '../cuenta/orders';
 import { classifiedServices, type ClassifiedService } from './services';
 import type { Section, Universe } from './classify';
 
@@ -55,6 +56,8 @@ export interface Summary {
   domains: Block<{ total: number; active: number; expiringSoon: number }>;
   renewals: Block<Renewal[]>;
   tickets: Block<TicketCounts>;
+  /** Pedidos pendientes de activar (los activos ya son servicios). */
+  orders: Block<{ pending: number; totalCents: number }>;
 }
 
 export const DAYS_AHEAD = 60;
@@ -83,7 +86,7 @@ export async function loadSummary(clientId: number, now = new Date()): Promise<S
   const servicesP = block(() => classifiedServices(clientId));
   const domainsP = block(() => b.listDomains(clientId));
 
-  const [client, invoices, services, domains, tickets] = await Promise.all([
+  const [client, invoices, services, domains, tickets, orders] = await Promise.all([
     block(() => b.getClientDetails(clientId)),
     block(async () => {
       const { invoices: unpaid } = await b.listInvoices(clientId, { status: 'Unpaid', limit: 50 });
@@ -92,6 +95,10 @@ export async function loadSummary(clientId: number, now = new Date()): Promise<S
     servicesP,
     domainsP,
     block(() => b.ticketCounts(clientId)),
+    block(async () => {
+      const pending = (await ordersOf(clientId)).filter(isPendingOrder);
+      return { pending: pending.length, totalCents: pending.reduce((sum, o) => sum + o.amountCents, 0) };
+    }),
   ]);
 
   const servicesBlock: Summary['services'] = services.ok
@@ -131,7 +138,7 @@ export async function loadSummary(clientId: number, now = new Date()): Promise<S
       ? { ok: true, data: upcomingRenewals(services.ok ? services.data : [], domains.ok ? domains.data : [], today, until) }
       : { ok: false, message: services.message };
 
-  return { client, invoices, services: servicesBlock, domains: domainsBlock, renewals, tickets };
+  return { client, invoices, services: servicesBlock, domains: domainsBlock, renewals, tickets, orders };
 }
 
 export { UNIVERSE_HREF };

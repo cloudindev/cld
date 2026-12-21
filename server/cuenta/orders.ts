@@ -13,6 +13,14 @@ export const ordersOf = cache(async (clientId: number): Promise<Order[]> => {
 });
 
 /**
+ * Pedido pendiente: aún sin activar (WHMCS «Pending»). Los activos ya son servicios y los cancelados o con
+ * fraude no interesan: el panel solo enseña los pendientes (decisión del cliente, 2026-12-21).
+ */
+export function isPendingOrder(order: Pick<Order, 'status'>): boolean {
+  return order.status.toLowerCase() === 'pending';
+}
+
+/**
  * Guarda de propiedad de un pedido (no está en server/guards porque es de esta área): mismo contrato que
  * los guardas comunes — id validado, buscado entre los del cliente de la sesión, intento ajeno auditado y
  * `NotOwnedError` (la página lo convierte en 404 con `orNotFound`).
