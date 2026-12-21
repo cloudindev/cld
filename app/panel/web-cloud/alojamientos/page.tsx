@@ -5,7 +5,7 @@ import { buttonClass, Card, DataTable, EmptyState, ErrorState, PageHeader, Statu
 import { UsageBar, webcloudStyles as w } from '@/components/panel/webcloud/parts';
 import { formatDate } from '@/lib/panel/format';
 import { requirePanelContext } from '@/server/panel/context';
-import { servicesIn } from '@/server/panel/services';
+import { isCurrentService, servicesIn } from '@/server/panel/services';
 import { customerMessageOf } from '@/server/providers/errors';
 
 export const metadata: Metadata = { title: 'Alojamientos' };
@@ -15,7 +15,7 @@ export default async function HostingListPage() {
   const ctx = await requirePanelContext('/panel/web-cloud/alojamientos/');
   let rows;
   try {
-    rows = (await servicesIn(ctx.clientId, 'web-cloud', 'hosting')).sort((a, b) => Number(b.status === 'Active') - Number(a.status === 'Active') || (a.domain ?? '').localeCompare(b.domain ?? ''));
+    rows = (await servicesIn(ctx.clientId, 'web-cloud', 'hosting')).filter(isCurrentService).sort((a, b) => Number(b.status === 'Active') - Number(a.status === 'Active') || (a.domain ?? '').localeCompare(b.domain ?? ''));
   } catch (error) {
     return (
       <>

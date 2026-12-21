@@ -46,7 +46,3 @@
 .feedback { margin-top: 10px; }
 .danger { color: var(--p-danger); }
 
-/* Servicios anteriores (plegados) */
-.pastSummary { padding: 14px 20px; cursor: pointer; font-weight: 600; color: var(--p-link); }
-.pastSummary:hover { color: var(--p-navy); }
-.pastDetails[open] > .pastSummary { border-bottom: 1px solid var(--p-border); }

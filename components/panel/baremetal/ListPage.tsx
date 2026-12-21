@@ -6,7 +6,7 @@ import { billingCycleLabel, daysUntil, formatDate, formatMoney, relativeDays } f
 import { bareMetalAddonServices, block, servicesForRoute } from '@/server/baremetal/data';
 import { detailHref, OTHER_SECTION_LABEL, OTHER_SECTION_ORDER, ROUTES, type ServiceRoute } from '@/server/baremetal/sections';
 import { requirePanelContext } from '@/server/panel/context';
-import type { ClassifiedService } from '@/server/panel/services';
+import { isCurrentService, type ClassifiedService } from '@/server/panel/services';
 import s from './baremetal.module.css';
 import { ticketLink } from '@/components/panel/soporte/ticket-link';
 
@@ -54,9 +54,6 @@ function priceCell(svc: ClassifiedService) {
     </span>
   );
 }
-
-/** Estados que se listan arriba; el resto (cancelado, terminado, completado…) va en «anteriores». */
-const CURRENT = new Set(['Active', 'Suspended', 'Pending']);
 
 function ipOf(svc: ClassifiedService): string {
   return svc.dedicatedIp ?? svc.assignedIps[0] ?? svc.serverIp ?? '—';
@@ -114,17 +111,8 @@ export async function ServiceListPage({ route }: { route: ServiceRoute }) {
     );
   }
 
-  // Lo dado de baja, cancelado o terminado va aparte y plegado: en el WHMCS real hay clientes con decenas.
-  const current = list.data.filter(x => CURRENT.has(x.status));
-  const past = list.data.filter(x => !CURRENT.has(x.status));
-  const pastCard = past.length > 0 && (
-    <Card title={`Dados de baja o finalizados (${past.length})`} flush>
-      <details className={s.pastDetails}>
-        <summary className={s.pastSummary}>Ver los servicios anteriores</summary>
-        <DataTable caption="Servicios dados de baja o finalizados" rows={past} rowKey={x => x.serviceId} columns={columnsFor(route)} />
-      </details>
-    </Card>
-  );
+  // Lo dado de baja, cancelado o terminado no se enseña (isCurrentService).
+  const current = list.data.filter(isCurrentService);
 
   if (route === 'otros') {
     const groups = OTHER_SECTION_ORDER.map(section => ({ section, rows: current.filter(x => x.classification.section === section) })).filter(g => g.rows.length > 0);
@@ -132,7 +120,7 @@ export async function ServiceListPage({ route }: { route: ServiceRoute }) {
       <div className={ui.stack}>
         {header}
         {groups.length === 0 ? (
-          <Card><EmptyState icon={empty.icon} title={past.length > 0 ? 'No tienes servicios activos aquí' : empty.title} text={empty.text} /></Card>
+          <Card><EmptyState icon={empty.icon} title={empty.title} text={empty.text} /></Card>
         ) : (
           groups.map(g => (
             <Card key={g.section} title={OTHER_SECTION_LABEL[g.section] ?? 'Servicios'} flush>
@@ -140,7 +128,6 @@ export async function ServiceListPage({ route }: { route: ServiceRoute }) {
             </Card>
           ))
         )}
-        {pastCard}
       </div>
     );
   }
@@ -150,18 +137,17 @@ export async function ServiceListPage({ route }: { route: ServiceRoute }) {
       {header}
       <Card title={`${info.title} (${current.length})`} flush>
         {current.length === 0 ? (
-          <EmptyState icon={empty.icon} title={past.length > 0 ? 'No tienes ninguno activo' : empty.title} text={empty.text} action={empty.shop ? <a href={empty.shop.href}>{empty.shop.label}</a> : undefined} />
+          <EmptyState icon={empty.icon} title={empty.title} text={empty.text} action={empty.shop ? <a href={empty.shop.href}>{empty.shop.label}</a> : undefined} />
         ) : (
           <DataTable caption={info.title} rows={current} rowKey={x => x.serviceId} columns={columnsFor(route)} />
         )}
       </Card>
-      {pastCard}
-      {addons && addons.ok && addons.data.length > 0 && (
+      {addons && addons.ok && addons.data.some(isCurrentService) && (
         <Card title="Complementos de Bare Metal" flush>
-          <DataTable caption="Complementos de Bare Metal" rows={addons.data} rowKey={x => x.serviceId} columns={[{ key: 'name', label: 'Complemento', primary: true, render: x => nameCell('vps', x) }, { key: 'status', label: 'Estado', render: x => <StatusBadge status={x.status} /> }, { key: 'due', label: 'Vence', nowrap: true, render: dueCell }, { key: 'price', label: 'Importe', align: 'right', render: priceCell }]} />
+          <DataTable caption="Complementos de Bare Metal" rows={addons.data.filter(isCurrentService)} rowKey={x => x.serviceId} columns={[{ key: 'name', label: 'Complemento', primary: true, render: x => nameCell('vps', x) }, { key: 'status', label: 'Estado', render: x => <StatusBadge status={x.status} /> }, { key: 'due', label: 'Vence', nowrap: true, render: dueCell }, { key: 'price', label: 'Importe', align: 'right', render: priceCell }]} />
         </Card>
       )}
-      {route === 'vps' && list.data.some(x => x.classification.managedBy === 'plesk') && (
+      {route === 'vps' && current.some(x => x.classification.managedBy === 'plesk') && (
         <Notice tone="info" title="VPS con Plesk">
           Los VPS con Plesk los administra Cloudin. Cualquier cambio en el servidor (extensiones, versiones de PHP, cortafuegos…) pídelo desde la ficha del VPS y lo hacemos por ti.
         </Notice>

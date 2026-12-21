@@ -4,7 +4,7 @@ import { Mail } from 'lucide-react';
 import { buttonClass, Card, DataTable, EmptyState, ErrorState, OpenTicketButton, PageHeader, StatusBadge, uiStyles as s } from '@/components/panel/ui';
 import { formatDate } from '@/lib/panel/format';
 import { requirePanelContext } from '@/server/panel/context';
-import { servicesIn } from '@/server/panel/services';
+import { isCurrentService, servicesIn } from '@/server/panel/services';
 import { customerMessageOf } from '@/server/providers/errors';
 
 export const metadata: Metadata = { title: 'Correo' };
@@ -16,6 +16,7 @@ export default async function MailListPage() {
   let plans, hostings;
   try {
     [plans, hostings] = await Promise.all([servicesIn(ctx.clientId, 'web-cloud', 'email'), servicesIn(ctx.clientId, 'web-cloud', 'hosting')]);
+    plans = plans.filter(isCurrentService);
   } catch (error) {
     return (
       <>

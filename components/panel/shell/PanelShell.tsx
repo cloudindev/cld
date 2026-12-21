@@ -94,7 +94,7 @@ export function PanelShell({ user, children, itemBadges }: { user: ShellUser; ch
           ))}
         </nav>
         <div className={s.actions}>
-          <a href="/academy/" className={s.iconLink}><BookOpen size={16} aria-hidden="true" /><span className={s.iconLabel}>Ayuda</span></a>
+          <a href="/academy/" target="_blank" rel="noopener" className={s.iconLink} aria-label="Ayuda: Cloudin Academy (se abre en otra pestaña)"><BookOpen size={16} aria-hidden="true" /><span className={s.iconLabel}>Ayuda</span></a>
           <AccountMenu user={user} />
         </div>
       </header>

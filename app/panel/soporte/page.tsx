@@ -60,7 +60,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
         </Card>
         <Card title="Guías y tutoriales">
           <p className={s.muted} style={{ marginBottom: 14 }}>Respuestas rápidas sobre correo, WordPress, dominios y más.</p>
-          <a href="/academy/" className={buttonClass('secondary')}><LifeBuoy size={16} aria-hidden="true" /> Cloudin Academy</a>
+          <a href="/academy/" target="_blank" rel="noopener" className={buttonClass('secondary')}><LifeBuoy size={16} aria-hidden="true" /> Cloudin Academy</a>
         </Card>
         <Card title="Facturas y pagos">
           <p className={s.muted} style={{ marginBottom: 14 }}>Para dudas de una factura, elige el departamento de facturación.</p>

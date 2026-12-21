@@ -36,11 +36,10 @@ test('listas: VPS, dedicados, licencias, IP y Otros con los datos de la demo', a
 
   await page.goto('/panel/otros/');
   await expect(page.getByRole('region', { name: 'Servicios de agencia' }).getByRole('link', { name: 'Plan SEO 10 palabras Basic' })).toBeVisible();
-  // Lo cancelado va aparte, plegado.
-  const past = page.getByRole('region', { name: /^Dados de baja o finalizados/ });
-  await past.getByText('Ver los servicios anteriores').click();
-  await expect(past.getByRole('link', { name: /Elementor Pro/ })).toBeVisible();
-  await expect(past).toContainText('Cancelado');
+  // Lo cancelado o terminado no se enseña en las listas de productos.
+  await expect(page.getByText(/Dados de baja o finalizados/)).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Elementor Pro/ })).toHaveCount(0);
+  await expect(page.getByRole('main')).not.toContainText('Cancelado');
   await expect(page.getByRole('region', { name: 'Servicios de agencia' }).getByRole('link', { name: 'Ticket' }).first()).toHaveAttribute('href', /\/panel\/soporte\/nuevo\/\?servicio=530\d/);
 });
 

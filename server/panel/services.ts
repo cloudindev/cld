@@ -31,6 +31,17 @@ export const classifiedServices = cache(async (clientId: number): Promise<Classi
   });
 });
 
+/**
+ * Servicios que se enseñan en las listas del panel: en vigor, suspendidos o pendientes de alta. Los
+ * cancelados, terminados, completados o con fraude no aparecen en ninguna vista de productos (decisión del
+ * cliente, 2026-12-21); su ficha sigue abriéndose si alguien tiene el enlace, y sus facturas siguen en Facturas.
+ */
+const CURRENT_SERVICE_STATUSES: ReadonlySet<string> = new Set(['Active', 'Suspended', 'Pending']);
+
+export function isCurrentService(service: { status: string }): boolean {
+  return CURRENT_SERVICE_STATUSES.has(service.status);
+}
+
 export async function servicesIn(clientId: number, universe: Classification['universe'], section?: Classification['section']): Promise<ClassifiedService[]> {
   return (await classifiedServices(clientId)).filter(s => s.classification.universe === universe && (!section || s.classification.section === section));
 }
