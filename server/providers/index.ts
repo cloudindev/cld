@@ -61,7 +61,7 @@ function registry(): Registry {
   const e = env();
   const key = JSON.stringify([
     isMocked('whmcs', e), isMocked('plesk', e), isMocked('dondominio', e), isMocked('dinahosting', e), isMocked('stripe', e),
-    e.WHMCS_WRITE_ENABLED, e.PLESK_WRITE_ENABLED, e.REGISTRAR_WRITE_ENABLED, mockWrites(),
+    e.WHMCS_WRITE_ENABLED, e.WHMCS_TICKETS_WRITE_ENABLED, e.PLESK_WRITE_ENABLED, e.REGISTRAR_WRITE_ENABLED, mockWrites(),
   ]);
   if (!g.__cloudinProviders || g.__cloudinProviders.key !== key) g.__cloudinProviders = { key, registrars: {}, dns: {} };
   return g.__cloudinProviders;
@@ -78,7 +78,7 @@ export function billing(): Billing {
 function buildBilling(e: ServerEnv): Billing {
   if (isMocked('whmcs', e)) return new MockBilling({ writeEnabled: mockWrites() });
   if (!e.WHMCS_API_URL || !e.WHMCS_IDENTIFIER || !e.WHMCS_SECRET) {
-    return notConfiguredProvider<Billing>('whmcs', { source: 'whmcs', writeEnabled: false }, 'faltan WHMCS_API_URL / WHMCS_IDENTIFIER / WHMCS_SECRET');
+    return notConfiguredProvider<Billing>('whmcs', { source: 'whmcs', writeEnabled: false, ticketWritesEnabled: false }, 'faltan WHMCS_API_URL / WHMCS_IDENTIFIER / WHMCS_SECRET');
   }
   // En Vercel (sin IP fija) todo va por el reenviador. En local se puede llamar directo (IP en lista blanca)
   // dejando WHMCS_PROXY_URL vacío o con WHMCS_DIRECT=true.
@@ -90,6 +90,7 @@ function buildBilling(e: ServerEnv): Billing {
     proxyUrl: useProxy ? e.WHMCS_PROXY_URL : undefined,
     proxyToken: useProxy ? e.WHMCS_PROXY_TOKEN : undefined,
     writeEnabled: e.WHMCS_WRITE_ENABLED,
+    ticketWritesEnabled: e.WHMCS_TICKETS_WRITE_ENABLED,
     clientAreaUrl: e.WHMCS_CLIENT_AREA_URL,
     logger: {
       info: f => log.info('whmcs.call', { ...f }),

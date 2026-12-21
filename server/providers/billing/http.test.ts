@@ -168,3 +168,28 @@ describe('HttpBilling · DomainWhois', () => {
     expect((await b.checkDomainAvailability('google.es')).status).toBe('unavailable');
   });
 });
+
+describe('HttpBilling · interruptor solo de tickets (WHMCS_TICKETS_WRITE_ENABLED)', () => {
+  it('abre, responde y cierra tickets, pero ninguna otra escritura llega a WHMCS', async () => {
+    const calls: Call[] = [];
+    const b = new HttpBilling({
+      ...base,
+      writeEnabled: false,
+      ticketWritesEnabled: true,
+      fetchImpl: fakeFetch(action => (action === 'OpenTicket' ? { result: 'success', id: 77, tid: 'ABC-123', c: 'x' } : { result: 'success' }), calls),
+    });
+    expect(b.writeEnabled).toBe(false);
+    expect(b.ticketWritesEnabled).toBe(true);
+    expect(await b.openTicket({ clientId: 1, departmentId: 1, subject: 'Hola', message: 'Prueba', priority: 'Medium' })).toEqual({ ticketId: 77, tid: 'ABC-123' });
+    await b.replyTicket({ ticketId: 77, clientId: 1, message: 'Más datos' });
+    await b.closeTicket(77);
+    await expect(b.updateClient(1, { firstName: 'X' } as never)).rejects.toMatchObject({ kind: 'writes_disabled' });
+    expect(calls.map(c => c.body.get('action'))).toEqual(['OpenTicket', 'AddTicketReply', 'UpdateTicket']);
+  });
+
+  it('sin el interruptor, los tickets tampoco se escriben', async () => {
+    const b = new HttpBilling({ ...base, writeEnabled: false, fetchImpl: fakeFetch(() => ({ result: 'success' })) });
+    expect(b.ticketWritesEnabled).toBe(false);
+    await expect(b.openTicket({ clientId: 1, departmentId: 1, subject: 'Hola', message: 'Prueba', priority: 'Medium' })).rejects.toMatchObject({ kind: 'writes_disabled' });
+  });
+});

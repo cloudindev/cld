@@ -542,6 +542,8 @@ export interface Billing {
   readonly source: 'whmcs' | 'mock';
   /** ¿Están permitidas las escrituras? (WHMCS_WRITE_ENABLED, o siempre en el simulado). */
   readonly writeEnabled: boolean;
+  /** ¿Se pueden abrir, responder y cerrar tickets? Con todas las escrituras, o solo con WHMCS_TICKETS_WRITE_ENABLED. */
+  readonly ticketWritesEnabled: boolean;
 
   // acceso
   /** `ValidateLogin`. Devuelve null si el email o la contraseña no son correctos. */

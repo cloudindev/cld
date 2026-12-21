@@ -27,7 +27,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
   const ctx = await requirePanelContext('/panel/soporte/');
   const filter = parseFilter((await searchParams).estado);
   const loaded = await loadTickets(ctx);
-  const canWrite = billing().writeEnabled;
+  const canWrite = billing().ticketWritesEnabled;
   const links = whmcsSupportLinks();
 
   const actions = canWrite ? (

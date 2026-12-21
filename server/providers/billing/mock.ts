@@ -73,6 +73,7 @@ const DAY = 86_400_000;
 export class MockBilling implements Billing {
   readonly source = 'mock' as const;
   readonly writeEnabled: boolean;
+  readonly ticketWritesEnabled: boolean;
   private readonly now: () => Date;
 
   private users: MockUser[] = [];
@@ -92,6 +93,7 @@ export class MockBilling implements Billing {
 
   constructor(options: MockBillingOptions = {}) {
     this.writeEnabled = options.writeEnabled ?? true;
+    this.ticketWritesEnabled = this.writeEnabled;
     this.now = options.now ?? (() => new Date());
     this.seed();
   }

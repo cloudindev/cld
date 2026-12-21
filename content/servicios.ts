@@ -142,7 +142,7 @@ export const seguridad: ServicePage = {
   cta: {
     title: '¿Tienes dudas sobre la seguridad de tu web?',
     text: 'Nuestro equipo de soporte te ayuda.',
-    button: { label: 'Abre un ticket', href: 'https://panel.cloudin.pro/submitticket.php' },
+    button: { label: 'Abre un ticket', href: '/panel/soporte/nuevo/' },
     secondary: { label: 'o contacta con nosotros', href: '/contacto/' },
   },
 };

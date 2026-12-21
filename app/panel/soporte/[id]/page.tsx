@@ -70,7 +70,7 @@ export default async function TicketPage({ params, searchParams }: { params: Pro
   }
 
   const closed = isClosed(ticket.status);
-  const canWrite = billing().writeEnabled;
+  const canWrite = billing().ticketWritesEnabled;
   const related = await relatedInfo(ctx, ticket.related);
   const sent = typeof sp.enviado === 'string' ? SENT[sp.enviado] : undefined;
   const errorCode = typeof sp.error === 'string' ? sp.error : null;

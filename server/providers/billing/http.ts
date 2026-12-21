@@ -95,6 +95,8 @@ export interface HttpBillingOptions {
   proxyUrl?: string;
   proxyToken?: string;
   writeEnabled: boolean;
+  /** Permite solo las escrituras de tickets (TICKET_WRITE_ACTIONS) aunque `writeEnabled` sea false. */
+  ticketWritesEnabled?: boolean;
   /** URL del área de cliente de WHMCS, para normalizar las URLs de SSO. */
   clientAreaUrl?: string;
   fetchImpl?: typeof fetch;
@@ -113,9 +115,13 @@ interface RequestOptions {
   keepSecrets?: readonly string[];
 }
 
+/** Las únicas escrituras que permite WHMCS_TICKETS_WRITE_ENABLED (cerrar = UpdateTicket con status Closed). */
+const TICKET_WRITE_ACTIONS: ReadonlySet<string> = new Set(['OpenTicket', 'AddTicketReply', 'UpdateTicket']);
+
 export class HttpBilling implements Billing {
   readonly source = 'whmcs' as const;
   readonly writeEnabled: boolean;
+  readonly ticketWritesEnabled: boolean;
   private readonly o: Required<Pick<HttpBillingOptions, 'apiUrl' | 'identifier' | 'secret' | 'timeoutMs' | 'maxRetries'>> &
     HttpBillingOptions;
   private readonly fetchImpl: typeof fetch;
@@ -123,6 +129,7 @@ export class HttpBilling implements Billing {
 
   constructor(options: HttpBillingOptions) {
     this.writeEnabled = options.writeEnabled;
+    this.ticketWritesEnabled = options.writeEnabled || options.ticketWritesEnabled === true;
     this.o = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, ...options };
     this.fetchImpl = options.fetchImpl ?? globalThis.fetch.bind(globalThis);
     this.sleep = options.sleepImpl ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
@@ -848,6 +855,7 @@ export class HttpBilling implements Billing {
 
   private assertWrite(action: string): void {
     if (this.writeEnabled) return;
+    if (this.ticketWritesEnabled && TICKET_WRITE_ACTIONS.has(action)) return;
     this.o.logger?.warn({ action, status: 'skipped', durationMs: 0, correlationId: 'n/a', kind: 'writes_disabled' });
     throw writesDisabled('whmcs', action);
   }

@@ -22,7 +22,7 @@ const ERRORS: Record<string, string> = {
 export default async function NewTicketPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const ctx = await requirePanelContext('/panel/soporte/nuevo/');
   const params = await searchParams;
-  const canWrite = billing().writeEnabled;
+  const canWrite = billing().ticketWritesEnabled;
   const crumbs = [{ href: '/panel/', label: 'Inicio' }, { href: '/panel/soporte/', label: 'Soporte' }, { label: 'Nuevo ticket' }];
   const header = <PageHeader title="Abrir un ticket" description="Cuéntanos qué necesitas. Te respondemos de lunes a viernes, de 9 a 18 h, y te avisamos por correo." crumbs={crumbs} />;
 

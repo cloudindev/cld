@@ -51,7 +51,7 @@ export const footer = {
     ],
   },
   topMenu: [
-    { label: 'Soporte', href: 'https://panel.cloudin.pro/submitticket.php', external: true, rel: 'nofollow' },
+    { label: 'Soporte', href: '/panel/soporte/nuevo/', external: false, rel: undefined },
     { label: 'Contacto', href: '/contacto', external: false, rel: undefined },
     { label: 'Academy', href: '/academy/', external: false, rel: undefined },
     { label: '|\u00a0\u00a0\u00a0\u00a0\u00a0Área de cliente', href: 'https://panel.cloudin.pro/index.php?rp=/login', external: true, rel: 'nofollow' },
@@ -119,7 +119,7 @@ export const login = {
   noAccount: '¿Aún no eres cliente?',
   register: { label: 'Crea tu cuenta', href: '/registro/' },
   panel: { label: 'Entrar desde el panel de clientes', href: 'https://panel.cloudin.pro/index.php?rp=/login' },
-  help: { text: '¿Necesitas ayuda?', label: 'Abre un ticket de soporte', href: 'https://panel.cloudin.pro/submitticket.php' },
+  help: { text: '¿Necesitas ayuda?', label: 'Abre un ticket de soporte', href: '/panel/soporte/nuevo/' },
   loggedIn: 'Ya has iniciado sesión.',
   goPanel: 'Ir a mi panel',
 };

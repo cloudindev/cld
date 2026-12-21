@@ -15,7 +15,7 @@ export const datos = {
   telefonoHref: 'tel:+34900433400',
   // Área de cliente (WHMCS)
   area: 'https://panel.cloudin.pro/',
-  ticket: 'https://panel.cloudin.pro/submitticket.php',
+  ticket: '/panel/soporte/nuevo/',
 } as const;
 
 export type Dato = keyof typeof datos;

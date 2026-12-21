@@ -46,6 +46,8 @@ const serverSchema = z.object({
 
   /** Interruptores de escritura: apagados salvo "true" explícito. */
   WHMCS_WRITE_ENABLED: envFlag,
+  /** Solo los tickets (OpenTicket, AddTicketReply, UpdateTicket para cerrar) aunque WHMCS_WRITE_ENABLED esté apagado. */
+  WHMCS_TICKETS_WRITE_ENABLED: envFlag,
   PLESK_WRITE_ENABLED: envFlag,
   REGISTRAR_WRITE_ENABLED: envFlag,
 
