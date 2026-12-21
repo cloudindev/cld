@@ -29,6 +29,10 @@ test('resumen con datos de la demo', async ({ page }) => {
   await expect(page.getByRole('link', { name: /^Pendiente de pago/ })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Facturas pendientes' }).getByRole('row')).not.toHaveCount(0);
   await expect(page.getByRole('navigation', { name: 'Secciones del panel' }).getByRole('link')).toHaveText(['Inicio', 'Bare Metal', 'Web Cloud', 'Dominios', 'Otros']);
+  // «Ayuda» abre la Academy en otra pestaña.
+  const help = page.getByRole('link', { name: /^Ayuda/ });
+  await expect(help).toHaveAttribute('href', '/academy/');
+  await expect(help).toHaveAttribute('target', '_blank');
 });
 
 test('todas las rutas del menú responden 200 y marcan su universo', async ({ page }) => {
