@@ -54,6 +54,20 @@ function PhoneAnimation({ domain }: { domain: string }) {
   );
 }
 
+// Extensiones que van rotando detrás de «Escribe tu dominio» mientras el campo está vacío.
+const EXTS = ['.es', '.com', '.ai', '.net', '.org', '.io', '.shop', '.app', '.eu'];
+
+function RotatingExt({ active }: { active: boolean }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (!active || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => setI(n => (n + 1) % EXTS.length), 1700);
+    return () => window.clearInterval(id);
+  }, [active]);
+  // `key` cambia con cada extensión para que la animación de entrada vuelva a empezar.
+  return <span key={i} className={s.ext}>{EXTS[i]}</span>;
+}
+
 // `searchAction`/`searchTarget` los calcula la página en el servidor con domainSearchForm (compra de la web o carrito de WHMCS).
 export function VideoHero({ searchAction, searchTarget }: { searchAction: string; searchTarget: string | undefined }) {
   const [query, setQuery] = useState('');
@@ -65,13 +79,18 @@ export function VideoHero({ searchAction, searchTarget }: { searchAction: string
     <section className={s.section} aria-labelledby="hero-title">
       <div className={s.card}>
         <div className={s.copy}>
-          <h1 id="hero-title" className={s.title}>Ponle nombre<br />a tu idea.</h1>
           <p className={s.offer}>Tu dominio desde <strong>1&nbsp;€</strong></p>
+          <h1 id="hero-title" className={s.title}>Ponle nombre a tu idea.</h1>
+          <p className={s.lead}>Tu dirección en internet, como tupanaderia.com. Pero sin césped que cortar.</p>
           <form className={s.form} action={searchAction} method="post" target={searchTarget} rel={searchTarget ? 'noopener' : undefined} aria-label="Buscar dominio">
             <Globe />
-            <input name="query" type="text" aria-label="Dominio" placeholder="Escribe tu dominio"
-              autoCapitalize="none" autoComplete="off" spellCheck={false} required maxLength={253}
-              value={query} onChange={event => setQuery(event.target.value)} />
+            <span className={s.field}>
+              <input name="query" type="text" aria-label="Escribe tu dominio"
+                autoCapitalize="none" autoComplete="off" spellCheck={false} required maxLength={253}
+                value={query} onChange={event => setQuery(event.target.value)} />
+              {/* «placeholder» propio: el atributo nativo no deja animar la extensión */}
+              {!query && <span className={s.hint} aria-hidden="true">Escribe tu dominio<RotatingExt active={!query} /></span>}
+            </span>
             <button type="submit" aria-label={domainSearch.submit}>
               Buscar<span> dominio</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>

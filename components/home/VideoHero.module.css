@@ -13,21 +13,36 @@
 .copy { width: 54%; padding: 4.5% 0 4.5% 5.2%; }
 .form, .form button, .badge, .more { display: flex; align-items: center; gap: 9px; }
 .title {
-  margin: 0 0 .36em -.045em; font-weight: 700; font-size: clamp(42px, 5.62vw, 74px);
-  line-height: 1.025; letter-spacing: -.052em; word-spacing: .035em;
+  margin: 0 0 .3em -.045em; font-weight: 700; font-size: clamp(30px, 3.75vw, 52px); white-space: nowrap;
+  line-height: 1.1; letter-spacing: -.052em; word-spacing: .035em;
 }
-.offer { font-size: clamp(16px, 1.48vw, 20px); letter-spacing: -.024em; line-height: 1.5; }
+/* precio, como etiqueta sobre el titular */
+.offer {
+  width: fit-content; margin-bottom: 16px; padding: 5px 13px; border-radius: 50px;
+  background: #ffffffb8; box-shadow: inset 0 0 0 1px #fff; font-size: 13px; letter-spacing: -.01em; line-height: 1.4;
+}
+.offer strong { color: #00776a; }
+.lead { color: #34494b; font-size: clamp(14px, 1.18vw, 16.5px); letter-spacing: -.02em; line-height: 1.5; white-space: nowrap; }
 .form {
   margin-top: 25px; padding: 8px 8px 8px 20px; gap: 13px; border-radius: 17px;
   color: #537470; background: white; box-shadow: 0 10px 24px -8px #146a6629, 0 1px 3px #442d1c0c;
 }
 .form:focus-within { outline: 2px solid #00776a; outline-offset: 3px; }
 .form > svg { width: 23px; height: 23px; }
+.field { position: relative; flex: 1; min-width: 0; display: flex; }
 .form input {
   flex: 1; min-width: 0; padding: 0; height: 44px; border: none; outline: none;
   color: #142424; font-size: 16px; letter-spacing: -.02em; background: transparent;
 }
-.form input::placeholder { opacity: 1; color: #607270; }
+.hint {
+  position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none;
+  overflow: hidden; white-space: nowrap; color: #607270; font-size: 16px; letter-spacing: -.02em;
+}
+.ext { margin-left: .3em; color: #00776a; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .ext { animation: ext-in .42s cubic-bezier(.2,.8,.2,1); }
+  @keyframes ext-in { from { opacity: 0; transform: translateY(.7em); filter: blur(2px); } }
+}
 .form button {
   justify-content: center; gap: 0; height: 54px; padding: 0 22px; background: #101b1d;
   color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; letter-spacing: -.02em;
@@ -35,7 +50,7 @@
 .form button span { white-space: pre; }
 .form button svg { margin-left: 10px; }
 .form button:hover { background: #005950; }
-.more { width: fit-content; margin-top: 21px; color: inherit; font-size: 14px; font-weight: 600; letter-spacing: -.02em; }
+.more { width: fit-content; margin-top: 34px; color: inherit; font-size: 14px; font-weight: 600; letter-spacing: -.02em; }
 .more:hover { color: #006c66; text-decoration: underline; text-underline-offset: 4px; }
 .scene { position: absolute; inset: 0 0 0 auto; width: 51%; z-index: -1; }
 .video {
@@ -63,7 +78,7 @@
   .copy { padding-left: 4%; }
   .form { padding-left: 14px; gap: 8px; }
   .form button { font-size: 14px; padding: 0 15px; height: 48px; }
-  .form input::placeholder { font-size: 14px; }
+  .hint { font-size: 14px; }
 }
 @media (max-width: 960px) {
   .form > svg, .form button svg { display: none; }
@@ -75,11 +90,13 @@
   .card { flex-direction: column; min-height: 0; background: linear-gradient(155deg,#fffce9,#c4f4eb 63%,#a1d9d4); }
   .copy { width: 100%; padding: 28px 5% 0; text-align: center; }
   .more { margin-inline: auto; }
-  .title { font-size: clamp(35px, 11vw, 63px); margin: 0 0 .4em; }
+  .title { font-size: clamp(21px, 7vw, 48px); margin: 0 0 .35em; }
+  .offer { margin-inline: auto; }
+  .lead { white-space: normal; text-wrap: balance; font-size: 14px; }
     .form { max-width: 480px; margin: 18px auto 0; padding: 6px 6px 6px 13px; border-radius: 13px; }
   .form button { height: 45px; border-radius: 9px; padding: 0 17px; }
   .form button span { display: none; }
-  .more { margin-top: 16px; font-size: 13px; }
+  .more { margin-top: 26px; font-size: 13px; }
   .scene { position: relative; width: 100%; height: min(81vw, 505px); margin-top: -6px; }
   .video { object-position: 50% 50%; mask-image: linear-gradient(transparent, black 17%); }
   .badge { bottom: 7%; font-size: 14px; }
