@@ -20,7 +20,10 @@ export function redirectTargetOf(error: unknown): string | null {
 export function withHardRedirect<A extends unknown[], R>(fn: (...args: A) => Promise<R>, fallback: (...args: A) => R): (...args: A) => Promise<R> {
   return async (...args: A) => {
     try {
-      return await fn(...args);
+      const result = await fn(...args);
+      // Con el rebote de /comprar/ir/ (lib/checkoutBounce.ts) Next resuelve la acción sin valor y carga él la
+      // página entera: se mantiene el estado anterior para no pintar el formulario sin estado mientras tanto.
+      return result === undefined ? fallback(...args) : result;
     } catch (error) {
       const to = redirectTargetOf(error);
       if (!to) throw error;

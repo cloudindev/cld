@@ -1,5 +1,6 @@
 'use server';
-import { redirect } from 'next/navigation';
+import { redirect as nextRedirect } from 'next/navigation';
+import { bouncePath } from '@/lib/checkoutBounce';
 import { z } from 'zod';
 import type { CheckoutFormState } from '@/components/compra/form-state';
 import { loginFlow, registerFlow, WHMCS_CLIENT_AREA, type FlowResult } from '@/server/auth/flows';
@@ -34,6 +35,12 @@ import { enforceRateLimit } from '@/server/security/limits';
 import { RateLimitedError } from '@/server/security/rate-limit';
 import { requestMeta } from '@/server/security/request';
 import { whmcsProductCart } from '@/lib/orderLinks';
+
+// Todas las redirecciones de las acciones pasan por /comprar/ir/: así Next no manda la página de destino en la
+// respuesta y carga la página entera sin el error de un instante en Firefox (lib/checkoutBounce.ts, punto 60).
+function redirect(to: string): never {
+  nextRedirect(bouncePath(to));
+}
 
 // Server Actions de la compra (/comprar/). Next comprueba que el Origin coincide con el Host (CSRF). Reglas:
 // zod en toda entrada, límites de uso, el cliente de WHMCS SIEMPRE de la sesión, precios SIEMPRE de WHMCS y
