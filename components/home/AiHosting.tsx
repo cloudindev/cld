@@ -17,7 +17,7 @@ const HOP_REST = 3000;   // ms fuera del escenario para que el chip vuelva a sal
 const BURST_MS = 1400;   // duración de la ráfaga de pulsos al tocar el chip
 
 type IconName = (typeof c.features)[number]['icon'];
-const ICONS: Record<IconName, React.ReactNode> = {
+export const ICONS: Record<IconName, React.ReactNode> = {
   gpu: <><rect x="6" y="6" width="12" height="12" rx="2.5" /><path d="M10 2.5V6M14 2.5V6M10 18v3.5M14 18v3.5M2.5 10H6M2.5 14H6M18 10h3.5M18 14h3.5" /><path d="M12 9.2c.3 1.5 1.3 2.5 2.8 2.8-1.5.3-2.5 1.3-2.8 2.8-.3-1.5-1.3-2.5-2.8-2.8 1.5-.3 2.5-1.3 2.8-2.8Z" /></>,
   lock: <><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2" /></>,
   api: <><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></>,

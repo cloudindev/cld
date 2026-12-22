@@ -224,13 +224,18 @@ export const family = {
   ],
 } as const;
 
-/* ---------- Selector Hosting Web / VPS + planes (añadido; no existe en el original) ---------- */
-// TODO: subtítulo de VPS provisional, pendiente de confirmar.
+/* ---------- Selector Hosting Web / VPS / IA + planes (añadido; no existe en el original) ---------- */
+// Pestañas tipo badge agrupadas (todas con el mismo tamaño de letra) y, debajo, la caja de planes con la pieza de
+// gominola integrada abajo a la izquierda. «IA» no tiene planes en WHMCS: muestra sus ventajas y el botón de contacto.
+// TODO: textos de VPS e IA provisionales, pendientes de confirmar.
 export const planPicker = {
+  heading: 'Elige tu hosting',
   options: [
-    { key: 'web', eyebrow: 'HOSTING', title: 'WEB', text: 'Alojamiento web rápido y fiable', button: 'ver planes', plansTitle: 'Planes de Hosting Web' },
-    { key: 'vps', eyebrow: 'HOSTING', title: 'VPS', text: 'Servidores virtuales con recursos dedicados', button: 'ver planes', plansTitle: 'Planes de Hosting VPS' },
+    { key: 'web', label: 'Hosting Web', title: 'Hosting Web', text: 'Alojamiento web rápido y fiable para tu web, tu tienda o tu blog.', plansTitle: 'Planes de Hosting Web' },
+    { key: 'vps', label: 'Hosting VPS', title: 'Hosting VPS', text: 'Servidores virtuales con recursos dedicados para proyectos que necesitan más.', plansTitle: 'Planes de Hosting VPS' },
+    { key: 'ia', label: 'Hosting IA', title: 'Hosting IA', text: 'Servidores con GPU para entrenar y poner a trabajar tus modelos de IA, con tus datos en tu servidor.', plansTitle: 'Hosting para IA' },
   ],
+  ia: { more: 'Más sobre el Hosting IA', moreHref: '#hosting-ia' },
   cloud: { alt: 'Nube de gominola azul translúcida' },
   web: { alt: 'Ventana de navegador de gominola naranja translúcida' },
   cycles: { monthly: 'Mensual', annually: 'Anual' },

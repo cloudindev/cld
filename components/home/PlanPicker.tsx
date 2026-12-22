@@ -1,91 +1,91 @@
 'use client';
-// Selector Hosting Web / Hosting VPS (tarjetas pastel) + planes de WHMCS debajo.
-// Por defecto está seleccionada la primera opción. Los planes llegan ya resueltos desde el build.
+// Selector de hosting (home): pestañas tipo badge agrupadas (Web, VPS, IA; todas con el mismo tamaño de letra) y,
+// debajo, la caja de la opción elegida: a la izquierda el título, el texto, el ciclo de pago y la pieza de gominola
+// integrada abajo; a la derecha los planes de WHMCS en carrusel. «IA» no tiene planes en WHMCS: muestra sus
+// ventajas y el botón de contacto (las mismas de la sección «Hosting para IA»).
+// Solo se monta la pieza de la pestaña activa: al cambiar, la nueva entra en su sitio y la anterior se destruye.
+import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { planPicker as c } from '@/content/home';
+import { hostingIA, planPicker as c } from '@/content/home';
 import type { Plan, PlansResult } from '@/lib/whmcs';
+import { ICONS } from './AiHosting';
 import { JellyCloud } from './JellyCloud';
 import s from './PlanPicker.module.css';
 
 type Key = (typeof c.options)[number]['key'];
+type PlanKey = Exclude<Key, 'ia'>;
 type Cycle = 'monthly' | 'annually';
 
-const HOP_REST = 3000;   // ms fuera del bloque de tarjetas para que la pieza vuelva a saludar al llegar
+const HOP_REST = 3000;   // ms fuera de la caja para que la pieza vuelva a saludar al llegar el ratón (NOTAS.md, punto 34)
 
 const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function PlanPicker({ plans }: { plans: Record<Key, PlansResult> }) {
+const JELLY: Record<Key, { image: 'web' | 'cloud' | 'chip'; alt: string }> = {
+  web: { image: 'web', alt: c.web.alt },
+  vps: { image: 'cloud', alt: c.cloud.alt },
+  ia: { image: 'chip', alt: hostingIA.chip.alt },
+};
+
+export function PlanPicker({ plans }: { plans: Record<PlanKey, PlansResult> }) {
   const [sel, setSel] = useState<Key>('web');
   const [cycle, setCycle] = useState<Cycle>('annually');
-  // Al elegir una tarjeta, las piezas jelly de las demás vuelven a su sitio
-  const [resets, setResets] = useState<Record<Key, number>>({ web: 0, vps: 0 });
-  // Rebote de la pieza al llegar el ratón a su tarjeta, como saludo (ver NOTAS.md, punto 34): solo al entrar en el
-  // bloque de tarjetas desde fuera y si llevaba HOP_REST ms fuera. Pasar de una tarjeta a otra, o salir y volver
-  // mientras se juega con las piezas, no lo repite (y el motor no rebota mientras se juega con la pieza).
-  const [hops, setHops] = useState<Record<Key, number>>({ web: 0, vps: 0 });
-  const cards = useRef<HTMLDivElement>(null);
-  const away = useRef(-Infinity);   // cuándo salió el ratón del bloque de tarjetas
-  const arrive = (k: Key, e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'touch') return;
-    if (e.relatedTarget instanceof Node && cards.current?.contains(e.relatedTarget)) return;   // viene de la otra tarjeta
-    if (performance.now() - away.current < HOP_REST) return;                                     // acaba de salir
-    setHops(h => ({ ...h, [k]: h[k] + 1 }));
-  };
-  const tabs = useRef<(HTMLDivElement | null)[]>([]);
-  const panel = useRef<HTMLDivElement>(null);
-  const res = plans[sel];
+  const [hop, setHop] = useState(0);
+  const away = useRef(-Infinity);   // cuándo salió el ratón de la caja
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const opt = c.options.find(o => o.key === sel)!;
+  const res = sel === 'ia' ? null : plans[sel];
 
   // Ahorro máximo del pago anual frente a 12 mensualidades (para la etiqueta «-X %»)
-  const saving = res.ok ? Math.max(0, ...res.plans.map(p => (p.monthly && p.annually ? 1 - p.annually / (p.monthly * 12) : 0))) : 0;
-  const hasAnnual = res.ok && res.plans.some(p => p.annually != null);
+  const saving = res?.ok ? Math.max(0, ...res.plans.map(p => (p.monthly && p.annually ? 1 - p.annually / (p.monthly * 12) : 0))) : 0;
+  const hasAnnual = !!res?.ok && res.plans.some(p => p.annually != null);
 
-  const choose = (k: Key, scroll = false) => {
-    setSel(k);
-    setResets(r => Object.fromEntries(Object.entries(r).map(([key, n]) => [key, key === k ? n : n + 1])) as Record<Key, number>);
-    if (scroll) requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  };
   const onKey = (e: KeyboardEvent, i: number) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      const n = (i + (e.key === 'ArrowRight' ? 1 : c.options.length - 1)) % c.options.length;
-      choose(c.options[n]!.key); tabs.current[n]?.focus(); e.preventDefault();
-    } else if (e.key === 'Enter' || e.key === ' ') { choose(c.options[i]!.key); e.preventDefault(); }
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = (i + (e.key === 'ArrowRight' ? 1 : c.options.length - 1)) % c.options.length;
+    setSel(c.options[n]!.key); tabs.current[n]?.focus(); e.preventDefault();
+  };
+  const arrive = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || performance.now() - away.current < HOP_REST) return;
+    setHop(h => h + 1);
   };
 
   return (
-    <section className={s.section} aria-label="Planes de hosting">
-      <div ref={cards} className={s.cards} role="tablist" aria-label="Tipo de hosting" onPointerLeave={e => { if (e.pointerType !== 'touch') away.current = performance.now(); }}>
-        {c.options.map((o, i) => (
-          <div
-            key={o.key}
-            ref={el => { tabs.current[i] = el; }}
-            role="tab"
-            id={`pp-tab-${o.key}`}
-            aria-selected={sel === o.key}
-            aria-controls="pp-panel"
-            tabIndex={sel === o.key ? 0 : -1}
-            className={`${s.card} ${s[o.key]} ${sel === o.key ? s.active : ''}`}
-            onClick={() => choose(o.key)}
-            onKeyDown={e => onKey(e, i)}
-            onPointerEnter={e => arrive(o.key, e)}
-          >
-            <div className={s.cardBody}>
-              <h2 className={s.title}><span className={s.eyebrow}>{o.eyebrow}</span> {o.title}</h2>
-              <p className={s.text}>{o.text}</p>
-              <span className={`btn-sm ${s.btn}`} onClick={e => { e.stopPropagation(); choose(o.key, true); }}>{o.button}</span>
-            </div>
-            {o.key === 'web' && <JellyCloud image="web" alt={c.web.alt} className={s.jelly} reset={resets.web} hop={hops.web} />}
-            {o.key === 'vps' && <JellyCloud alt={c.cloud.alt} className={s.jelly} reset={resets.vps} hop={hops.vps} />}
-          </div>
-        ))}
+    <section className={s.section} aria-labelledby="pp-heading">
+      <div className={s.head}>
+        <h2 id="pp-heading" className={s.heading}>{c.heading}</h2>
+        <div className={s.tabs} role="tablist" aria-label="Tipo de hosting">
+          {c.options.map((o, i) => (
+            <button
+              key={o.key}
+              ref={el => { tabs.current[i] = el; }}
+              type="button"
+              role="tab"
+              id={`pp-tab-${o.key}`}
+              aria-selected={sel === o.key}
+              aria-controls="pp-panel"
+              tabIndex={sel === o.key ? 0 : -1}
+              className={`${s.tab} ${s[o.key]}`}
+              onClick={() => setSel(o.key)}
+              onKeyDown={e => onKey(e, i)}
+            >
+              <span className={s.dot} aria-hidden="true" />
+              {o.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div ref={panel} id="pp-panel" role="tabpanel" aria-labelledby={`pp-tab-${sel}`} className={`${s.panel} ${s[sel]}`}>
-        <div className={s.panelHead}>
-          <div>
-            <h3 className={s.panelTitle}>{opt.plansTitle}</h3>
-            <p className={s.vat}>{c.vat}</p>
-          </div>
+      <div
+        id="pp-panel"
+        role="tabpanel"
+        aria-labelledby={`pp-tab-${sel}`}
+        className={`${s.panel} ${s[sel]}`}
+        onPointerEnter={arrive}
+        onPointerLeave={e => { if (e.pointerType !== 'touch') away.current = performance.now(); }}
+      >
+        <div className={s.aside}>
+          <h3 className={s.title}>{opt.title}</h3>
+          <p className={s.text}>{opt.text}</p>
           {hasAnnual && (
             <div className={s.toggle} role="radiogroup" aria-label="Ciclo de pago">
               {(['monthly', 'annually'] as const).map(cy => (
@@ -96,20 +96,51 @@ export function PlanPicker({ plans }: { plans: Record<Key, PlansResult> }) {
               ))}
             </div>
           )}
+          {res && <p className={s.vat}>{c.vat}</p>}
+          <JellyCloud key={sel} image={JELLY[sel].image} alt={JELLY[sel].alt} className={`${s.jelly} ${s['j-' + sel]}`} hop={hop} />
         </div>
-        {res.ok && res.plans.length > 0 ? (
-          <PlanSlider key={sel} plans={res.plans} cycle={cycle} />
-        ) : (
-          <p className={s.error}>
-            {c.error} <a href={c.errorLink.href} target="_blank" rel="noopener">{c.errorLink.label}</a>
-          </p>
-        )}
+
+        <div className={s.main}>
+          <h4 className="sr-only">{opt.plansTitle}</h4>
+          {sel === 'ia' ? (
+            <IaPanel />
+          ) : res?.ok && res.plans.length > 0 ? (
+            <PlanSlider key={sel} plans={res.plans} cycle={cycle} />
+          ) : (
+            <p className={s.error}>
+              {c.error} <a href={c.errorLink.href} target="_blank" rel="noopener">{c.errorLink.label}</a>
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );
 }
 
-// Carrusel: 4 planes visibles en escritorio; si hay más, se desplaza con flechas (scroll-snap nativo).
+// Hosting IA: sin planes en WHMCS todavía. Ventajas y contacto.
+function IaPanel() {
+  return (
+    <div className={s.ia}>
+      <ul className={s.iaGrid}>
+        {hostingIA.features.map(f => (
+          <li key={f.title} className={s.iaCard}>
+            <span className={s.iaIcon}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[f.icon]}</svg>
+            </span>
+            <h5 className={s.iaTitle}>{f.title}</h5>
+            <p className={s.iaText}>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div className={s.iaCta}>
+        <Link className={s.order} href={hostingIA.cta.href}>{hostingIA.cta.label}</Link>
+        <a className={s.more} href={c.ia.moreHref}>{c.ia.more}</a>
+      </div>
+    </div>
+  );
+}
+
+// Carrusel: 3 planes visibles en escritorio; si hay más, se desplaza con flechas (scroll-snap nativo).
 function PlanSlider({ plans, cycle }: { plans: Plan[]; cycle: Cycle }) {
   const track = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: true });
@@ -151,7 +182,7 @@ function PlanCard({ plan: p, cycle }: { plan: Plan; cycle: Cycle }) {
   const lines = [...p.specs.map(x => `${x.label}: ${x.value}`), ...p.features].slice(0, c.maxFeatures);
   return (
     <li className={s.plan}>
-      <h4 className={s.planName}>{p.name}</h4>
+      <h5 className={s.planName}>{p.name}</h5>
       {price != null ? (
         <p className={s.price}>
           <span className={`${s.amount} ${price >= 1000 ? s.long : ''}`}>{p.currency.prefix}{fmt(price)}{p.currency.suffix.trim() ? ` ${p.currency.suffix.trim()}` : ''}</span>

@@ -1,9 +1,8 @@
 // Planes desde la API de WHMCS (acción GetProducts).
-// Se ejecuta SOLO en el servidor durante `next build` (output: 'export'): las credenciales viven en
-// .env.local / variables de entorno del CI y nunca llegan al navegador. Los precios se actualizan
-// en cada build.
-// Requisito en WHMCS: la credencial API debe tener un rol con permiso «GetProducts» y la IP del
-// servidor de build debe estar en la lista blanca de API.
+// Se ejecuta SOLO en el servidor (build y revalidación cada hora): las credenciales viven en .env.local /
+// variables de entorno de Vercel y nunca llegan al navegador.
+// Requisito en WHMCS: la credencial API debe tener un rol con permiso «GetProducts». La llamada sale por el
+// proxy de IP fija (WHMCS_PROXY_URL) si está configurado; si no, la IP del servidor debe estar en la lista blanca.
 
 export type Plan = {
   pid: number;
@@ -32,12 +31,18 @@ export async function getPlans(pids: readonly number[]): Promise<PlansResult> {
   const url = process.env.WHMCS_API_URL, identifier = process.env.WHMCS_IDENTIFIER, secret = process.env.WHMCS_SECRET;
   if (!url || !identifier || !secret) return fail('Faltan WHMCS_API_URL / WHMCS_IDENTIFIER / WHMCS_SECRET');
   try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ action: 'GetProducts', pid: pids.join(','), responsetype: 'json', identifier, secret }),
-      cache: 'force-cache',
-    });
+    // WHMCS solo acepta IPs de su lista blanca y Vercel no tiene IP fija: si hay proxy (WHMCS_PROXY_URL), la llamada
+    // sale por él, como las del panel (server/providers/billing/http.ts). WHMCS_DIRECT=true fuerza la llamada directa.
+    const proxy = process.env.WHMCS_DIRECT !== 'true' ? process.env.WHMCS_PROXY_URL : undefined;
+    const token = process.env.WHMCS_PROXY_TOKEN ?? '';
+    const body = new URLSearchParams({ action: 'GetProducts', pid: pids.join(','), responsetype: 'json', identifier, secret });
+    const headers: Record<string, string> = { 'content-type': 'application/x-www-form-urlencoded' };
+    if (proxy) {
+      headers['x-target-url'] = url;
+      if (token) { headers['x-ola-token'] = token; body.set('ola_proxy_token', token); }
+    }
+    // Precios revisados cada hora (ISR) en lugar de congelarse en el build
+    const res = await fetch(proxy ?? url, { method: 'POST', headers, body, next: { revalidate: 3600 } });
     const data = (await res.json()) as { result?: string; message?: string; products?: { product?: WhmcsProduct[] } };
     if (data.result !== 'success') return fail(data.message ?? `HTTP ${res.status}`);
     const byId = new Map((data.products?.product ?? []).map(p => [Number(p.pid), p]));
