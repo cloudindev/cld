@@ -47,12 +47,13 @@
 }
 .form .submit { position: relative; overflow: hidden; isolation: isolate; }
 .form .submit span { white-space: pre; }
-/* Con texto en el buscador: un velo teal sutil cruza el botón de izquierda a derecha cada 4 s (pasa en ~1,2 s y
-   espera el resto) */
+/* Con texto en el buscador: un velo teal sutil cruza el texto y la flecha de izquierda a derecha cada 4 s (pasa en
+   ~1,2 s y espera el resto). Con «darken» el fondo oscuro del botón (y el de hover) se queda igual: solo se tiñe lo
+   blanco, así que el velo se ve únicamente sobre las letras y el icono */
 .filled .submit::after {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(100deg, transparent 20%, rgba(94, 234, 212, .38) 48%, rgba(45, 212, 191, .18) 56%, transparent 80%);
-  transform: translateX(-110%); mix-blend-mode: screen;
+  background: linear-gradient(100deg, transparent 22%, rgba(94, 234, 212, .9) 46%, rgba(45, 212, 191, .9) 54%, transparent 78%);
+  transform: translateX(-110%); mix-blend-mode: darken;
 }
 @media (prefers-reduced-motion: no-preference) {
   .filled .submit::after { animation: sheen 4s ease-in-out infinite; }
