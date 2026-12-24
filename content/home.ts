@@ -165,9 +165,10 @@ export const needs = {
 export const portfolio = {
   eyebrow: 'DOS DÉCADAS ROMPIENDO MOLDES',
   title: ['Y LOS MEJORES ', 'CLIENTES ', 'DEL MUNDO'],
-  // Cada diapositiva: 4 (o 3) imágenes en dos columnas.
+  // Cada diapositiva: 4 (o 3) imágenes en dos columnas. Una imagen puede ser { src, position } para elegir qué parte se
+  // ve (background-position). Bendito: foto de la clienta con sus tuppers en lugar de la caja (2026-12-24).
   slides: [
-    { id: 'slide-11', images: ['/wp-content/uploads/2024/05/bendito-tupper.jpg', '/wp-content/uploads/2024/05/subway.jpg', '/wp-content/uploads/2024/04/paddock-motors.jpg', '/wp-content/uploads/2024/05/bmw.jpg'] },
+    { id: 'slide-11', images: [{ src: '/img/clientes/bendito-tupper-foto.jpg', position: '50% 45%' }, '/wp-content/uploads/2024/05/subway.jpg', '/wp-content/uploads/2024/04/paddock-motors.jpg', '/wp-content/uploads/2024/05/bmw.jpg'] },
     { id: 'slide-10', images: ['/wp-content/uploads/2024/05/world-duty-free.jpg', '/wp-content/uploads/2024/05/omnisauto.jpg', '/wp-content/uploads/2024/05/sanchez-y-lago-4.jpg'] },
     { id: 'slide-12', images: ['/wp-content/uploads/2024/05/spacio-soluciones-1.jpg', '/wp-content/uploads/2024/05/funkybox.jpg', '/wp-content/uploads/2024/05/anytimefitness.jpg'] },
   ],

@@ -1,7 +1,7 @@
 'use client';
 // «Casos de éxito» (RevSlider slider-7 tipo carrusel en el original): 3 diapositivas, sin autoplay,
 // flechas laterales (ocultas por debajo de 778px), arrastre táctil y zoom «Ken Burns» al entrar.
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { portfolio } from '@/content/home';
 import { ChevronRight } from '@/components/layout/icons';
 import s from './Portfolio.module.css';
@@ -13,11 +13,6 @@ export function Portfolio() {
   const [kb, setKb] = useState(0);
   const wrap = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number } | null>(null);
-
-  // Altura «fullscreen» de RevSlider: alto del viewport al cargar.
-  useEffect(() => {
-    wrap.current?.style.setProperty('--rs-h', `${window.innerHeight}px`);
-  }, []);
 
   const go = (d: number) => { setIndex(i => (i + d + N) % N); setKb(k => k + 1); };
   const rel = (i: number) => { const r = (i - index + N) % N; return r === N - 1 ? -1 : r; };
@@ -32,11 +27,14 @@ export function Portfolio() {
         const r = rel(i);
         return (
           <div key={sl.id} className={`${s.slide} ${s[`n${sl.images.length}`]}`} data-rel={r} aria-hidden={r !== 0} role="group" aria-roledescription="diapositiva">
-            {sl.images.map(src => (
-              <div key={src} className={s.layer}>
-                <span key={r === 0 ? kb : 'static'} className={`${s.bg} ${r === 0 ? s.kenburns : ''}`} style={{ backgroundImage: `url(${src})` }} />
-              </div>
-            ))}
+            {sl.images.map(img => {
+              const { src, position } = typeof img === 'string' ? { src: img, position: undefined } : img;
+              return (
+                <div key={src} className={s.layer}>
+                  <span key={r === 0 ? kb : 'static'} className={`${s.bg} ${r === 0 ? s.kenburns : ''}`} style={{ backgroundImage: `url(${src})`, backgroundPosition: position }} />
+                </div>
+              );
+            })}
           </div>
         );
       })}
