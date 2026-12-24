@@ -11,8 +11,8 @@
   --ac-sand: #efedea;        /* «¿No lo encuentras?», valoración */
   --ac-mint: #b1d5cc;
   --ac-rule: #e8ebef;
-  --ac-sans: var(--ff-space-grotesk), sans-serif;
-  --ac-display: var(--ff-oswald), sans-serif;
+  --ac-sans: var(--font-poppins);
+  --ac-display: var(--font-oswald);
   --ac-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   /* raya de colores (la del personaje también los usa) */
   --l1: #6779eb; --l2: #68a4a1; --l3: #102036; --l4: #dda993; --l5: #c46e50; --l6: #b1d5cc;

@@ -1,5 +1,5 @@
 /* Generado por tools/compile-page.mjs a partir de estilos computados del original (/contacto-old/). No editar a mano. */
-.pg-contacto-old .n0{position:relative;z-index:2;min-height:1506.53px;background-color:rgb(255, 255, 255);font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
+.pg-contacto-old .n0{position:relative;z-index:2;min-height:1506.53px;background-color:rgb(255, 255, 255);font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
 .pg-contacto-old .n1{min-height:1506.53px}
 .pg-contacto-old .n1::before{content:" ";display:table}
 .pg-contacto-old .n1::after{content:" ";display:table}
@@ -90,9 +90,9 @@
 .pg-contacto-old .n72{display:block;position:relative;min-height:78px;margin-bottom:20px}
 .pg-contacto-old .n78{position:relative;min-height:65px;padding-bottom:15px;text-align:left}
 .pg-contacto-old .n79{display:inline-flex;position:relative;align-items:center;width:132.16px;height:50px;margin-left:274.31px;padding-right:42px;padding-left:42px;border-top:1px solid rgb(2, 1, 1);border-right:1px solid rgb(2, 1, 1);border-bottom:1px solid rgb(2, 1, 1);border-left:1px solid rgb(2, 1, 1);border-radius:750px;background-color:rgb(2, 1, 1);overflow-x:clip;overflow-y:clip;letter-spacing:normal;color:rgb(255, 255, 255);text-align:center;white-space:pre}
-.pg-contacto-old .n79::placeholder{color:rgb(255, 255, 255);font-family:var(--font-chivo);font-size:15px;font-weight:400;opacity:1}
+.pg-contacto-old .n79::placeholder{color:rgb(255, 255, 255);font-family:var(--font-poppins);font-size:15px;font-weight:400;opacity:1}
 .pg-contacto-old .n80{display:block;position:absolute;top:20.5px;left:30px;right:631.812px;bottom:20.5px;visibility:hidden;width:24px;height:24px;border-radius:100%;background-color:rgb(35, 40, 45);opacity:0.75}
-.pg-contacto-old .n80::before{content:"";display:block;position:absolute;top:4px;left:4px;right:14px;bottom:14px;width:6px;height:6px;background-color:rgb(251, 251, 252);border-radius:100%;transform:matrix(-0.939382, -0.342873, 0.342873, -0.939382, 0, 0);font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:left}
+.pg-contacto-old .n80::before{content:"";display:block;position:absolute;top:4px;left:4px;right:14px;bottom:14px;width:6px;height:6px;background-color:rgb(251, 251, 252);border-radius:100%;transform:matrix(-0.939382, -0.342873, 0.342873, -0.939382, 0, 0);font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:left}
 .pg-contacto-old .n81{display:none}
 .pg-contacto-old .n82{display:flex;position:relative;flex-direction:column;min-height:130px;padding-right:10px;padding-left:10px}
 .pg-contacto-old .n83{display:flex;flex-direction:column;flex-grow:1;width:89.4367%;min-height:130px;margin-right:75px;margin-left:75px;padding-top:10px;padding-bottom:10px}

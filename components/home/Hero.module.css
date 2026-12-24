@@ -41,7 +41,7 @@
   box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  font-family: var(--font-montserrat); font-weight: 600; color: #fff;
+  font-family: var(--font-poppins); font-weight: 600; color: #fff;
   text-align: center; white-space: nowrap;
   animation: heroPill 1s var(--ease-out-power4) var(--d) backwards;
 }
@@ -60,10 +60,10 @@
   -webkit-backdrop-filter: blur(10px);
 }
 .dot { border-radius: 5px; background: #f94a82; }
-.boxText { font-family: var(--font-montserrat); font-weight: 600; color: #fff; white-space: nowrap; }
+.boxText { font-family: var(--font-poppins); font-weight: 600; color: #fff; white-space: nowrap; }
 .boxButton {
   border: 0; border-radius: 5px; background: #020000;
-  font-family: var(--font-montserrat); font-weight: 600; color: #fff; white-space: nowrap;
+  font-family: var(--font-poppins); font-weight: 600; color: #fff; white-space: nowrap;
   transition: background 0.3s;
 }
 .boxButton:hover { background: #333; }

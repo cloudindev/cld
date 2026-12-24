@@ -4,7 +4,7 @@
   --vw: 1440px;
   position: relative; height: 900px; overflow: hidden;
   background: linear-gradient(rgb(103, 216, 217) 0%, rgb(255, 255, 255) 74%, rgb(255, 255, 255) 100%);
-  font-family: var(--ff-space-grotesk), sans-serif; color: #000;
+  font-family: var(--font-poppins); color: #000;
 }
 .module > * { position: absolute; }
 .eyebrow, .title, .text { white-space: nowrap; }

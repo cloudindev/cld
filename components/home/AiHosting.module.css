@@ -72,7 +72,7 @@
 .pad { fill: var(--pad); stroke: var(--trace); stroke-width: 1.2px; }
 .part { fill: #e3dcf7; stroke: var(--trace); stroke-width: 1px; }
 .via { fill: var(--pad); stroke: var(--trace); stroke-width: 2px; }
-.silk { fill: var(--silk); font-family: var(--ff-space-grotesk), sans-serif; font-weight: 600; letter-spacing: 0.02em; }
+.silk { fill: var(--silk); font-family: var(--font-poppins); font-weight: 600; letter-spacing: 0.02em; }
 
 /* Pulsos: un trazo corto que recorre la pista hacia el chip (pathLength = 1) */
 .glow, .pulse { fill: none; stroke-linecap: round; stroke-dasharray: 0.14 1.4; stroke-dashoffset: 0.14; opacity: 0; }

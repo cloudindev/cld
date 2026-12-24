@@ -1,5 +1,5 @@
 /* Generado por tools/compile-page.mjs a partir de estilos computados del original (/unete/). No editar a mano. */
-.pg-unete .n0{position:relative;z-index:2;min-height:1075.94px;background-color:rgb(255, 255, 255);background-image:url("/wp-content/uploads/2021/01/bg-pattern.svg");background-position:50% 50%;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
+.pg-unete .n0{position:relative;z-index:2;min-height:1075.94px;background-color:rgb(255, 255, 255);background-image:url("/wp-content/uploads/2021/01/bg-pattern.svg");background-position:50% 50%;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
 .pg-unete .n1{min-height:1075.94px}
 .pg-unete .n1::before{content:" ";display:table}
 .pg-unete .n1::after{content:" ";display:table}
@@ -76,9 +76,9 @@
 .pg-unete .n67::placeholder{color:rgb(183, 185, 196);font-family:var(--font-poppins);font-size:14px;font-weight:400;opacity:1}
 .pg-unete .n68{position:relative;min-height:65px;padding-bottom:15px;text-align:left}
 .pg-unete .n69{display:inline-flex;position:relative;align-items:center;width:132.16px;height:50px;padding-right:42px;padding-left:42px;border-top:1px solid rgb(2, 1, 1);border-right:1px solid rgb(2, 1, 1);border-bottom:1px solid rgb(2, 1, 1);border-left:1px solid rgb(2, 1, 1);border-radius:750px;background-color:rgb(2, 1, 1);overflow-x:clip;overflow-y:clip;letter-spacing:normal;color:rgb(255, 255, 255);text-align:center;white-space:pre}
-.pg-unete .n69::placeholder{color:rgb(255, 255, 255);font-family:var(--font-chivo);font-size:15px;font-weight:400;opacity:1}
+.pg-unete .n69::placeholder{color:rgb(255, 255, 255);font-family:var(--font-poppins);font-size:15px;font-weight:400;opacity:1}
 .pg-unete .n70{display:block;position:absolute;top:20.5px;left:30px;right:478.062px;bottom:20.5px;visibility:hidden;width:24px;height:24px;border-radius:100%;background-color:rgb(35, 40, 45);opacity:0.75}
-.pg-unete .n70::before{content:"";display:block;position:absolute;top:4px;left:4px;right:14px;bottom:14px;width:6px;height:6px;background-color:rgb(251, 251, 252);border-radius:100%;transform:matrix(-0.99864, -0.0521268, 0.0521268, -0.99864, 0, 0);font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:left}
+.pg-unete .n70::before{content:"";display:block;position:absolute;top:4px;left:4px;right:14px;bottom:14px;width:6px;height:6px;background-color:rgb(251, 251, 252);border-radius:100%;transform:matrix(-0.99864, -0.0521268, 0.0521268, -0.99864, 0, 0);font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:left}
 .pg-unete .n71{display:none}
 .pg-unete .n72{display:flex;position:relative;flex-direction:column;min-height:95px;padding-right:10px;padding-left:10px}
 .pg-unete .n73{display:flex;flex-direction:column;flex-grow:1;width:89.4367%;min-height:95px;margin-right:75px;margin-left:75px;padding-top:10px;padding-bottom:10px}

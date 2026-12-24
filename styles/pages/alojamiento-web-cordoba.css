@@ -1,5 +1,5 @@
 /* Generado por tools/compile-page.mjs a partir de estilos computados del original (/alojamiento-web-cordoba/). No editar a mano. */
-.pg-alojamiento-web-cordoba .n0{position:relative;z-index:2;min-height:6158.64px;background-color:rgb(255, 255, 255);background-image:url("/wp-content/uploads/2021/01/bg-pattern.svg");background-position:50% 50%;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
+.pg-alojamiento-web-cordoba .n0{position:relative;z-index:2;min-height:6158.64px;background-color:rgb(255, 255, 255);background-image:url("/wp-content/uploads/2021/01/bg-pattern.svg");background-position:50% 50%;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
 .pg-alojamiento-web-cordoba .n1{min-height:6158.64px}
 .pg-alojamiento-web-cordoba .n1::before{content:" ";display:table}
 .pg-alojamiento-web-cordoba .n1::after{content:" ";display:table}
@@ -352,9 +352,9 @@
 .pg-alojamiento-web-cordoba .n347{min-height:60.63px}
 .pg-alojamiento-web-cordoba .n348{min-height:60.63px}
 .pg-alojamiento-web-cordoba .n349{width:424.8px;height:60px;padding-top:1px;padding-right:2px;padding-bottom:1px;padding-left:15px;border-top:1px solid rgb(17, 17, 17);border-right:1px solid rgb(17, 17, 17);border-bottom:1px solid rgb(17, 17, 17);border-left:1px solid rgb(17, 17, 17);border-radius:7px;background-color:rgb(255, 255, 255);overflow-x:clip;overflow-y:clip;font-size:17px;letter-spacing:normal;color:rgb(17, 17, 17);text-align:start}
-.pg-alojamiento-web-cordoba .n349::placeholder{color:rgb(117, 117, 117);font-family:var(--font-chivo);font-size:17px;font-weight:400;opacity:1}
+.pg-alojamiento-web-cordoba .n349::placeholder{color:rgb(117, 117, 117);font-family:var(--font-poppins);font-size:17px;font-weight:400;opacity:1}
 .pg-alojamiento-web-cordoba .n350{width:150px;height:60px;margin-left:5px;padding-top:1px;padding-right:6px;padding-bottom:1px;padding-left:6px;border-radius:7px;background-color:rgb(0, 0, 0);overflow-x:clip;overflow-y:clip;font-size:16px;letter-spacing:normal;color:rgb(255, 255, 255);white-space:pre}
-.pg-alojamiento-web-cordoba .n350::placeholder{color:rgb(255, 255, 255);font-family:var(--font-chivo);font-size:16px;font-weight:400;opacity:1}
+.pg-alojamiento-web-cordoba .n350::placeholder{color:rgb(255, 255, 255);font-family:var(--font-poppins);font-size:16px;font-weight:400;opacity:1}
 .pg-alojamiento-web-cordoba .n351{position:absolute;top:176px;left:-34px;right:1174px;bottom:-36.9531px;z-index:1;width:130px;height:170.63px}
 .pg-alojamiento-web-cordoba .n352{width:130px;min-height:170.63px}
 .pg-alojamiento-web-cordoba .n353{position:relative;min-height:171px;transform:matrix(1, 0, 0, 1, 0, 1.98543);transform-origin:65px 85.3125px}
@@ -380,10 +380,10 @@
 .pg-alojamiento-web-cordoba .n373{min-height:60px}
 .pg-alojamiento-web-cordoba .n374{min-height:60px}
 .pg-alojamiento-web-cordoba .n375{display:flex;position:relative;flex-direction:column;min-height:684.38px;padding-right:30px;padding-left:30px}
-.pg-alojamiento-web-cordoba .n375::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:1440px;height:684.375px;background-color:rgba(174, 255, 251, 0.54);opacity:0.5;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
+.pg-alojamiento-web-cordoba .n375::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:1440px;height:684.375px;background-color:rgba(174, 255, 251, 0.54);opacity:0.5;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
 .pg-alojamiento-web-cordoba .n376{display:flex;flex-grow:1;width:92.029%;min-height:684.38px;margin-right:55px;margin-left:55px;padding-top:75px;padding-bottom:75px}
 .pg-alojamiento-web-cordoba .n377{display:flex;position:relative;flex-direction:column;flex-shrink:0;width:50%;min-height:534.38px;border-radius:8px 0px 0px 8px;background-color:rgb(255, 255, 255)}
-.pg-alojamiento-web-cordoba .n377::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:635px;height:534.375px;background-color:rgb(255, 255, 255);border-radius:8px 0px 0px 8px;opacity:0.5;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
+.pg-alojamiento-web-cordoba .n377::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:635px;height:534.375px;background-color:rgb(255, 255, 255);border-radius:8px 0px 0px 8px;opacity:0.5;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
 .pg-alojamiento-web-cordoba .n378{position:relative;width:100%;min-height:534.38px}
 .pg-alojamiento-web-cordoba .n379{min-height:534.38px;border-radius:8px 0px 0px 8px}
 .pg-alojamiento-web-cordoba .n380{position:relative;min-height:534.38px;border-radius:8px 0px 0px 8px}
@@ -391,7 +391,7 @@
 .pg-alojamiento-web-cordoba .n382{position:relative;width:574px;min-height:534.38px;border-radius:8px 0px 0px 8px}
 .pg-alojamiento-web-cordoba .n383{display:inline;width:574px;height:534.38px;border-radius:8px 0px 0px 8px;overflow-x:clip;overflow-y:clip;vertical-align:middle}
 .pg-alojamiento-web-cordoba .n384{display:flex;position:relative;flex-direction:column;width:50%;min-height:534.38px;padding-top:25px;padding-right:40px;padding-bottom:25px;padding-left:40px;border-radius:0px 8px 8px 0px;background-color:rgb(255, 255, 255)}
-.pg-alojamiento-web-cordoba .n384::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:635px;height:534.375px;background-color:rgb(255, 255, 255);border-radius:0px 8px 8px 0px;opacity:0.5;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
+.pg-alojamiento-web-cordoba .n384::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:635px;height:534.375px;background-color:rgb(255, 255, 255);border-radius:0px 8px 8px 0px;opacity:0.5;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
 .pg-alojamiento-web-cordoba .n385{position:relative;flex-shrink:0;width:100%;min-height:20px}
 .pg-alojamiento-web-cordoba .n386{min-height:20px}
 .pg-alojamiento-web-cordoba .n387{min-height:20px}
@@ -679,9 +679,9 @@
 .pg-alojamiento-web-cordoba .n697{min-height:60.63px}
 .pg-alojamiento-web-cordoba .n698{min-height:60.63px}
 .pg-alojamiento-web-cordoba .n699{width:424.8px;height:60px;padding-top:1px;padding-right:2px;padding-bottom:1px;padding-left:15px;border-top:1px solid rgb(17, 17, 17);border-right:1px solid rgb(17, 17, 17);border-bottom:1px solid rgb(17, 17, 17);border-left:1px solid rgb(17, 17, 17);border-radius:7px;background-color:rgb(255, 255, 255);overflow-x:clip;overflow-y:clip;font-size:17px;letter-spacing:normal;color:rgb(17, 17, 17);text-align:start}
-.pg-alojamiento-web-cordoba .n699::placeholder{color:rgb(117, 117, 117);font-family:var(--font-chivo);font-size:17px;font-weight:400;opacity:1}
+.pg-alojamiento-web-cordoba .n699::placeholder{color:rgb(117, 117, 117);font-family:var(--font-poppins);font-size:17px;font-weight:400;opacity:1}
 .pg-alojamiento-web-cordoba .n700{width:150px;height:60px;margin-left:5px;padding-top:1px;padding-right:6px;padding-bottom:1px;padding-left:6px;border-radius:7px;background-color:rgb(0, 0, 0);overflow-x:clip;overflow-y:clip;font-size:16px;letter-spacing:normal;color:rgb(255, 255, 255);white-space:pre}
-.pg-alojamiento-web-cordoba .n700::placeholder{color:rgb(255, 255, 255);font-family:var(--font-chivo);font-size:16px;font-weight:400;opacity:1}
+.pg-alojamiento-web-cordoba .n700::placeholder{color:rgb(255, 255, 255);font-family:var(--font-poppins);font-size:16px;font-weight:400;opacity:1}
 .pg-alojamiento-web-cordoba .n701{position:absolute;top:176px;left:-34px;right:1174px;bottom:-36.9531px;z-index:1;width:130px;height:170.63px}
 .pg-alojamiento-web-cordoba .n702{width:130px;min-height:170.63px}
 .pg-alojamiento-web-cordoba .n703{position:relative;min-height:171px;transform:matrix(1, 0, 0, 1, 0, 1.98543);transform-origin:65px 85.3125px}

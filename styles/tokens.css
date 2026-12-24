@@ -7,10 +7,8 @@
 
 :root {
   /* ---------- Tipografía: familias ---------- */
-  --font-poppins: var(--ff-poppins), sans-serif;    /* principal: cuerpo, menú, títulos de sección */
-  --font-chivo: var(--ff-chivo), sans-serif;       /* body por defecto del tema, botones, h2/h4/h5 blog */
+  --font-poppins: var(--ff-poppins), sans-serif;    /* principal: cuerpo, menú, antetítulos, botones y textos de la web */
   --font-oswald: var(--ff-oswald), sans-serif;     /* titulares display en mayúsculas (hero, PIENSA…, planes) */
-  --font-montserrat: var(--ff-montserrat), sans-serif; /* solo capa RevSlider "Empieza tu proyecto online" (600) */
 
   /* Pesos realmente cargados (document.fonts, status=loaded) */
   /* Poppins 300 400 500 600 700 800 + 400 italic · Chivo 400 500 600 700 800
@@ -32,10 +30,10 @@
   --type-display-oswald-50: 700 50px/50px var(--font-oswald);       /* «DOMINIOS» (home), ls -1px */
   --type-display-oswald-63: 700 63px/56.7px var(--font-oswald);     /* «PLANES DE HOSTING», ls -1.3px, uppercase */
   --type-plan-title: 600 45px/67.5px var(--font-oswald);            /* «STARTER», ls -1.3px, uppercase */
-  --type-unete-h1: 800 55px/55px var(--font-chivo);                 /* «Únete al squad», ls -0.02px */
-  --type-blog-h4: 500 32px/33.6px var(--font-chivo);                /* ls 0.1px */
-  --type-blog-h5: 500 20px/24px var(--font-chivo);                  /* ls -0.2px */
-  --type-dc-region: 700 19px/19px var(--font-chivo);                /* /data-center-espana/ «Andalucía» */
+  --type-unete-h1: 800 55px/55px var(--font-poppins);                 /* «Únete al squad», ls -0.02px */
+  --type-blog-h4: 500 32px/33.6px var(--font-poppins);                /* ls 0.1px */
+  --type-blog-h5: 500 20px/24px var(--font-poppins);                  /* ls -0.2px */
+  --type-dc-region: 700 19px/19px var(--font-poppins);                /* /data-center-espana/ «Andalucía» */
   --type-tabs-nav: 400 17px/0.4em var(--font-poppins);              /* pestañas home (valor literal del original) */
   --ls-tight-3: -3px; --ls-tight-13: -1.3px; --ls-tight-11: -1.1px; --ls-tight-1: -1px;
   --ls-tight-02: -0.2px; --ls-wide-1: 1px;

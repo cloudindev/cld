@@ -52,7 +52,10 @@ export function PlanPicker({ plans }: { plans: Record<PlanKey, PlansResult> }) {
   return (
     <section className={s.section} aria-labelledby="pp-heading">
       <div className={s.head}>
-        <h2 id="pp-heading" className={s.heading}>{c.heading}</h2>
+        <div>
+          <p className={s.eyebrow}>{c.eyebrow}</p>
+          <h2 id="pp-heading" className={s.heading}>{c.heading.before} <span className={s.mark}>{c.heading.mark}</span></h2>
+        </div>
         <div className={s.tabs} role="tablist" aria-label="Tipo de hosting">
           {c.options.map((o, i) => (
             <button

@@ -1,5 +1,5 @@
 /* Generado por tools/compile-page.mjs a partir de estilos computados del original (/alojamiento-web-asturias/). No editar a mano. */
-.pg-alojamiento-web-asturias .n0{position:relative;z-index:2;min-height:4428.14px;background-color:rgb(255, 255, 255);background-image:url("/wp-content/uploads/2021/01/bg-pattern.svg");background-position:50% 50%;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
+.pg-alojamiento-web-asturias .n0{position:relative;z-index:2;min-height:4428.14px;background-color:rgb(255, 255, 255);background-image:url("/wp-content/uploads/2021/01/bg-pattern.svg");background-position:50% 50%;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
 .pg-alojamiento-web-asturias .n1{min-height:4428.14px}
 .pg-alojamiento-web-asturias .n1::before{content:" ";display:table}
 .pg-alojamiento-web-asturias .n1::after{content:" ";display:table}
@@ -324,9 +324,9 @@
 .pg-alojamiento-web-asturias .n319{min-height:60.63px}
 .pg-alojamiento-web-asturias .n320{min-height:60.63px}
 .pg-alojamiento-web-asturias .n321{width:424.8px;height:60px;padding-top:1px;padding-right:2px;padding-bottom:1px;padding-left:15px;border-top:1px solid rgb(17, 17, 17);border-right:1px solid rgb(17, 17, 17);border-bottom:1px solid rgb(17, 17, 17);border-left:1px solid rgb(17, 17, 17);border-radius:7px;background-color:rgb(255, 255, 255);overflow-x:clip;overflow-y:clip;font-size:17px;letter-spacing:normal;color:rgb(17, 17, 17);text-align:start}
-.pg-alojamiento-web-asturias .n321::placeholder{color:rgb(117, 117, 117);font-family:var(--font-chivo);font-size:17px;font-weight:400;opacity:1}
+.pg-alojamiento-web-asturias .n321::placeholder{color:rgb(117, 117, 117);font-family:var(--font-poppins);font-size:17px;font-weight:400;opacity:1}
 .pg-alojamiento-web-asturias .n322{width:150px;height:60px;margin-left:5px;padding-top:1px;padding-right:6px;padding-bottom:1px;padding-left:6px;border-radius:7px;background-color:rgb(0, 0, 0);overflow-x:clip;overflow-y:clip;font-size:16px;letter-spacing:normal;color:rgb(255, 255, 255);white-space:pre}
-.pg-alojamiento-web-asturias .n322::placeholder{color:rgb(255, 255, 255);font-family:var(--font-chivo);font-size:16px;font-weight:400;opacity:1}
+.pg-alojamiento-web-asturias .n322::placeholder{color:rgb(255, 255, 255);font-family:var(--font-poppins);font-size:16px;font-weight:400;opacity:1}
 .pg-alojamiento-web-asturias .n323{position:absolute;top:176px;left:-34px;right:1174px;bottom:-36.9531px;z-index:1;width:130px;height:170.63px}
 .pg-alojamiento-web-asturias .n324{width:130px;min-height:170.63px}
 .pg-alojamiento-web-asturias .n325{position:relative;min-height:171px;transform:matrix(1, 0, 0, 1, 0, 0.309372);transform-origin:65px 85.3125px}
@@ -341,7 +341,7 @@
 .pg-alojamiento-web-asturias .n334{min-height:30.25px}
 .pg-alojamiento-web-asturias .n335{position:relative;min-height:30.25px}
 .pg-alojamiento-web-asturias .n336{display:inline-block;position:relative;width:268.48px;min-height:23.25px;margin-bottom:7px;vertical-align:middle;font-family:var(--font-poppins);font-size:14px}
-.pg-alojamiento-web-asturias .n337{font-family:var(--font-chivo);color:rgb(91, 123, 251)}
+.pg-alojamiento-web-asturias .n337{font-family:var(--font-poppins);color:rgb(91, 123, 251)}
 .pg-alojamiento-web-asturias .n338{color:rgb(122, 37, 255);text-decoration-line:underline;text-decoration-color:rgb(122, 37, 255);text-decoration-style:solid}
 .pg-alojamiento-web-asturias .n339{position:relative;min-height:80px}
 .pg-alojamiento-web-asturias .n340{display:flex;position:relative;width:88.1945%;min-height:80px;margin-left:auto;margin-right:auto}
@@ -358,9 +358,9 @@
 .pg-alojamiento-web-asturias .n351{display:flex;position:relative;flex-direction:column;min-height:700.38px;padding-right:10px;padding-left:10px}
 .pg-alojamiento-web-asturias .n352{display:flex;flex-direction:column;flex-grow:1;width:89.4367%;min-height:700.38px;margin-right:75px;margin-left:75px;padding-top:10px;padding-bottom:10px}
 .pg-alojamiento-web-asturias .n353{display:flex;position:relative;width:100%;min-height:680.38px;padding-top:75px;padding-right:30px;padding-bottom:75px;padding-left:30px}
-.pg-alojamiento-web-asturias .n353::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:1270px;height:680.375px;background-color:rgba(174, 255, 251, 0.54);opacity:0.5;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
+.pg-alojamiento-web-asturias .n353::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:1270px;height:680.375px;background-color:rgba(174, 255, 251, 0.54);opacity:0.5;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
 .pg-alojamiento-web-asturias .n354{display:flex;position:relative;flex-direction:column;flex-shrink:0;width:50%;min-height:530.38px;border-radius:8px 0px 0px 8px;background-color:rgb(255, 255, 255)}
-.pg-alojamiento-web-asturias .n354::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:605px;height:530.375px;background-color:rgb(255, 255, 255);border-radius:8px 0px 0px 8px;opacity:0.5;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
+.pg-alojamiento-web-asturias .n354::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:605px;height:530.375px;background-color:rgb(255, 255, 255);border-radius:8px 0px 0px 8px;opacity:0.5;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
 .pg-alojamiento-web-asturias .n355{position:relative;width:100%;min-height:530.38px}
 .pg-alojamiento-web-asturias .n356{min-height:530.38px;border-radius:8px 0px 0px 8px}
 .pg-alojamiento-web-asturias .n357{position:relative;min-height:530.38px;border-radius:8px 0px 0px 8px}
@@ -368,7 +368,7 @@
 .pg-alojamiento-web-asturias .n359{position:relative;width:574px;min-height:530.38px;border-radius:8px 0px 0px 8px}
 .pg-alojamiento-web-asturias .n360{display:inline;width:574px;height:530.38px;border-radius:8px 0px 0px 8px;overflow-x:clip;overflow-y:clip;vertical-align:middle}
 .pg-alojamiento-web-asturias .n361{display:flex;position:relative;flex-direction:column;width:50%;min-height:530.38px;padding-top:25px;padding-right:40px;padding-bottom:25px;padding-left:40px;border-radius:0px 8px 8px 0px;background-color:rgb(255, 255, 255)}
-.pg-alojamiento-web-asturias .n361::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:605px;height:530.375px;background-color:rgb(255, 255, 255);border-radius:0px 8px 8px 0px;opacity:0.5;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
+.pg-alojamiento-web-asturias .n361::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:605px;height:530.375px;background-color:rgb(255, 255, 255);border-radius:0px 8px 8px 0px;opacity:0.5;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
 .pg-alojamiento-web-asturias .n362{position:relative;flex-shrink:0;width:100%;min-height:20px}
 .pg-alojamiento-web-asturias .n363{min-height:20px}
 .pg-alojamiento-web-asturias .n364{min-height:20px}
@@ -433,7 +433,7 @@
 .pg-alojamiento-web-asturias .n418{min-height:77.19px}
 .pg-alojamiento-web-asturias .n419{position:relative;min-height:77.19px;text-align:justify}
 .pg-alojamiento-web-asturias .n420{display:inline-block;position:relative;width:575px;min-height:47.5px;margin-bottom:29.7px;vertical-align:middle;font-family:var(--font-poppins);font-size:18px;color:rgb(64, 64, 70)}
-.pg-alojamiento-web-asturias .n421{font-family:var(--font-chivo)}
+.pg-alojamiento-web-asturias .n421{font-family:var(--font-poppins)}
 .pg-alojamiento-web-asturias .n422{position:relative;width:100%;min-height:122.69px}
 .pg-alojamiento-web-asturias .n423{min-height:122.69px}
 .pg-alojamiento-web-asturias .n424{position:relative;min-height:122.69px;text-align:justify}

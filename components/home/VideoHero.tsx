@@ -79,7 +79,8 @@ export function VideoHero({ searchAction, searchTarget }: { searchAction: string
     <section className={s.section} aria-labelledby="hero-title">
       <div className={s.card}>
         <div className={s.copy}>
-          <h1 id="hero-title" className={s.title}>Ponle nombre a tu idea.</h1>
+          <p className={s.eyebrow}>Dominios y hosting</p>
+          <h1 id="hero-title" className={s.title}>Ponle nombre a <span className={s.mark}>tu idea.</span></h1>
           <p className={s.lead}>Busca el dominio para lanzar tu negocio online</p>
           <form className={s.form} action={searchAction} method="post" target={searchTarget} rel={searchTarget ? 'noopener' : undefined} aria-label="Buscar dominio">
             <Globe />

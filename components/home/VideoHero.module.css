@@ -12,10 +12,14 @@
 }
 .copy { width: 54%; padding: 4.5% 0 4.5% 5.2%; }
 .form, .form button, .badge, .more { display: flex; align-items: center; gap: 9px; }
+/* Tipografía de la home: antetítulo en Poppins mayúsculas, titular en Oswald mayúsculas con el resaltado turquesa
+   (como «¿QUÉ NECESITA TU EMPRESA?» de las misiones) y el resto en Poppins */
+.eyebrow { margin-bottom: 16px; font: 600 12px/1 var(--font-poppins); letter-spacing: 2.4px; text-transform: uppercase; color: #4f6466; }
 .title {
-  margin: 0 0 .3em -.045em; font-weight: 700; font-size: clamp(30px, 3.75vw, 52px); white-space: nowrap;
-  line-height: 1.1; letter-spacing: -.052em; word-spacing: .035em;
+  margin: 0 0 .32em; font: 700 clamp(38px, 4.3vw, 62px)/0.98 var(--font-oswald); white-space: nowrap;
+  letter-spacing: -1px; text-transform: uppercase; color: #020202;
 }
+.mark { display: inline-block; padding: 0 .1em .06em .08em; background: var(--bg-highlight-ahora); }
 .lead { color: #34494b; font-size: clamp(14px, 1.18vw, 16.5px); letter-spacing: -.02em; line-height: 1.5; white-space: nowrap; }
 .form {
   margin-top: 25px; padding: 8px 8px 8px 20px; gap: 13px; border-radius: 17px;
@@ -84,7 +88,8 @@
   .card { flex-direction: column; min-height: 0; background: linear-gradient(155deg,#fffce9,#c4f4eb 63%,#a1d9d4); }
   .copy { width: 100%; padding: 28px 5% 0; text-align: center; }
   .more { margin-inline: auto; }
-  .title { font-size: clamp(21px, 7vw, 48px); margin: 0 0 .35em; }
+  .title { font-size: clamp(34px, 10.5vw, 56px); margin: 0 0 .35em; }
+  .eyebrow { margin-bottom: 12px; font-size: 11px; }
   .lead { white-space: normal; text-wrap: balance; font-size: 14px; }
     .form { max-width: 480px; margin: 18px auto 0; padding: 6px 6px 6px 13px; border-radius: 13px; }
   .form button { height: 45px; border-radius: 9px; padding: 0 17px; }

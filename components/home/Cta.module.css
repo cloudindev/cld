@@ -18,7 +18,7 @@
   padding: 19.5px 40.5px;
   border-radius: 75px;
   background: #fff;
-  font: 400 15px/23.25px var(--font-chivo); letter-spacing: 0.1px; color: #000;
+  font: 400 15px/23.25px var(--font-poppins); letter-spacing: 0.1px; color: #000;
   transition: box-shadow 0.3s, transform 0.3s;
 }
 .btn:hover { color: #000; transform: translateY(-2px); box-shadow: var(--sh-btn-hover); }

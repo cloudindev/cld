@@ -52,7 +52,7 @@
   display: inline-flex; align-items: center; justify-content: center;
   padding: 17.25px 31.5px;
   background: #0044eb; color: #fff;
-  font: 400 15px/23.25px var(--font-chivo); letter-spacing: 0.1px;
+  font: 400 15px/23.25px var(--font-poppins); letter-spacing: 0.1px;
   white-space: nowrap;
 }
 .videoBtn:hover { color: #fff; }

@@ -1,5 +1,5 @@
 /* Generado por tools/compile-page.mjs a partir de estilos computados del original (/alojamiento-web-galicia/). No editar a mano. */
-.pg-alojamiento-web-galicia .n0{position:relative;z-index:2;min-height:6275.83px;background-color:rgb(255, 255, 255);background-image:url("/wp-content/uploads/2021/01/bg-pattern.svg");background-position:50% 50%;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
+.pg-alojamiento-web-galicia .n0{position:relative;z-index:2;min-height:6275.83px;background-color:rgb(255, 255, 255);background-image:url("/wp-content/uploads/2021/01/bg-pattern.svg");background-position:50% 50%;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;word-spacing:0px;color:rgb(77, 77, 77);text-align:start;text-transform:none;white-space:normal;text-indent:0px;word-break:normal;overflow-wrap:normal;list-style-type:disc;list-style-position:outside;border-collapse:separate}
 .pg-alojamiento-web-galicia .n1{min-height:6275.83px}
 .pg-alojamiento-web-galicia .n1::before{content:" ";display:table}
 .pg-alojamiento-web-galicia .n1::after{content:" ";display:table}
@@ -351,9 +351,9 @@
 .pg-alojamiento-web-galicia .n346{min-height:60.63px}
 .pg-alojamiento-web-galicia .n347{min-height:60.63px}
 .pg-alojamiento-web-galicia .n348{width:424.8px;height:60px;padding-top:1px;padding-right:2px;padding-bottom:1px;padding-left:15px;border-top:1px solid rgb(17, 17, 17);border-right:1px solid rgb(17, 17, 17);border-bottom:1px solid rgb(17, 17, 17);border-left:1px solid rgb(17, 17, 17);border-radius:7px;background-color:rgb(255, 255, 255);overflow-x:clip;overflow-y:clip;font-size:17px;letter-spacing:normal;color:rgb(17, 17, 17);text-align:start}
-.pg-alojamiento-web-galicia .n348::placeholder{color:rgb(117, 117, 117);font-family:var(--font-chivo);font-size:17px;font-weight:400;opacity:1}
+.pg-alojamiento-web-galicia .n348::placeholder{color:rgb(117, 117, 117);font-family:var(--font-poppins);font-size:17px;font-weight:400;opacity:1}
 .pg-alojamiento-web-galicia .n349{width:150px;height:60px;margin-left:5px;padding-top:1px;padding-right:6px;padding-bottom:1px;padding-left:6px;border-radius:7px;background-color:rgb(0, 0, 0);overflow-x:clip;overflow-y:clip;font-size:16px;letter-spacing:normal;color:rgb(255, 255, 255);white-space:pre}
-.pg-alojamiento-web-galicia .n349::placeholder{color:rgb(255, 255, 255);font-family:var(--font-chivo);font-size:16px;font-weight:400;opacity:1}
+.pg-alojamiento-web-galicia .n349::placeholder{color:rgb(255, 255, 255);font-family:var(--font-poppins);font-size:16px;font-weight:400;opacity:1}
 .pg-alojamiento-web-galicia .n350{position:absolute;top:176px;left:-34px;right:1174px;bottom:-36.9531px;z-index:1;width:130px;height:170.63px}
 .pg-alojamiento-web-galicia .n351{width:130px;min-height:170.63px}
 .pg-alojamiento-web-galicia .n352{position:relative;min-height:171px;transform:matrix(1, 0, 0, 1, 0, 5.04269);transform-origin:65px 85.3125px}
@@ -379,10 +379,10 @@
 .pg-alojamiento-web-galicia .n372{min-height:60px}
 .pg-alojamiento-web-galicia .n373{min-height:60px}
 .pg-alojamiento-web-galicia .n374{display:flex;position:relative;flex-direction:column;min-height:684.38px;padding-right:30px;padding-left:30px}
-.pg-alojamiento-web-galicia .n374::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:1440px;height:684.375px;background-color:rgba(174, 255, 251, 0.54);opacity:0.5;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
+.pg-alojamiento-web-galicia .n374::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:1440px;height:684.375px;background-color:rgba(174, 255, 251, 0.54);opacity:0.5;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
 .pg-alojamiento-web-galicia .n375{display:flex;flex-grow:1;width:92.029%;min-height:684.38px;margin-right:55px;margin-left:55px;padding-top:75px;padding-bottom:75px}
 .pg-alojamiento-web-galicia .n376{display:flex;position:relative;flex-direction:column;flex-shrink:0;width:50%;min-height:534.38px;border-radius:8px 0px 0px 8px;background-color:rgb(255, 255, 255)}
-.pg-alojamiento-web-galicia .n376::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:635px;height:534.375px;background-color:rgb(255, 255, 255);border-radius:8px 0px 0px 8px;opacity:0.5;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
+.pg-alojamiento-web-galicia .n376::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:635px;height:534.375px;background-color:rgb(255, 255, 255);border-radius:8px 0px 0px 8px;opacity:0.5;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
 .pg-alojamiento-web-galicia .n377{position:relative;width:100%;min-height:534.38px}
 .pg-alojamiento-web-galicia .n378{min-height:534.38px;border-radius:8px 0px 0px 8px}
 .pg-alojamiento-web-galicia .n379{position:relative;min-height:534.38px;border-radius:8px 0px 0px 8px}
@@ -390,7 +390,7 @@
 .pg-alojamiento-web-galicia .n381{position:relative;width:574px;min-height:534.38px;border-radius:8px 0px 0px 8px}
 .pg-alojamiento-web-galicia .n382{display:inline;width:574px;height:534.38px;border-radius:8px 0px 0px 8px;overflow-x:clip;overflow-y:clip;vertical-align:middle}
 .pg-alojamiento-web-galicia .n383{display:flex;position:relative;flex-direction:column;width:50%;min-height:534.38px;padding-top:25px;padding-right:40px;padding-bottom:25px;padding-left:40px;border-radius:0px 8px 8px 0px;background-color:rgb(255, 255, 255)}
-.pg-alojamiento-web-galicia .n383::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:635px;height:534.375px;background-color:rgb(255, 255, 255);border-radius:0px 8px 8px 0px;opacity:0.5;font-family:var(--font-chivo);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
+.pg-alojamiento-web-galicia .n383::before{content:"";display:block;position:absolute;top:0px;left:0px;right:0px;bottom:0px;width:635px;height:534.375px;background-color:rgb(255, 255, 255);border-radius:0px 8px 8px 0px;opacity:0.5;font-family:var(--font-poppins);font-size:15px;font-weight:400;font-style:normal;line-height:23.25px;letter-spacing:0.1px;color:rgb(77, 77, 77);text-align:start}
 .pg-alojamiento-web-galicia .n384{position:relative;flex-shrink:0;width:100%;min-height:20px}
 .pg-alojamiento-web-galicia .n385{min-height:20px}
 .pg-alojamiento-web-galicia .n386{min-height:20px}
@@ -687,9 +687,9 @@
 .pg-alojamiento-web-galicia .n713{min-height:60.63px}
 .pg-alojamiento-web-galicia .n714{min-height:60.63px}
 .pg-alojamiento-web-galicia .n715{width:424.8px;height:60px;padding-top:1px;padding-right:2px;padding-bottom:1px;padding-left:15px;border-top:1px solid rgb(17, 17, 17);border-right:1px solid rgb(17, 17, 17);border-bottom:1px solid rgb(17, 17, 17);border-left:1px solid rgb(17, 17, 17);border-radius:7px;background-color:rgb(255, 255, 255);overflow-x:clip;overflow-y:clip;font-size:17px;letter-spacing:normal;color:rgb(17, 17, 17);text-align:start}
-.pg-alojamiento-web-galicia .n715::placeholder{color:rgb(117, 117, 117);font-family:var(--font-chivo);font-size:17px;font-weight:400;opacity:1}
+.pg-alojamiento-web-galicia .n715::placeholder{color:rgb(117, 117, 117);font-family:var(--font-poppins);font-size:17px;font-weight:400;opacity:1}
 .pg-alojamiento-web-galicia .n716{width:150px;height:60px;margin-left:5px;padding-top:1px;padding-right:6px;padding-bottom:1px;padding-left:6px;border-radius:7px;background-color:rgb(0, 0, 0);overflow-x:clip;overflow-y:clip;font-size:16px;letter-spacing:normal;color:rgb(255, 255, 255);white-space:pre}
-.pg-alojamiento-web-galicia .n716::placeholder{color:rgb(255, 255, 255);font-family:var(--font-chivo);font-size:16px;font-weight:400;opacity:1}
+.pg-alojamiento-web-galicia .n716::placeholder{color:rgb(255, 255, 255);font-family:var(--font-poppins);font-size:16px;font-weight:400;opacity:1}
 .pg-alojamiento-web-galicia .n717{position:absolute;top:176px;left:-34px;right:1174px;bottom:-36.9531px;z-index:1;width:130px;height:170.63px}
 .pg-alojamiento-web-galicia .n718{width:130px;min-height:170.63px}
 .pg-alojamiento-web-galicia .n719{position:relative;min-height:171px;transform:matrix(1, 0, 0, 1, 0, 5.04269);transform-origin:65px 85.3125px}

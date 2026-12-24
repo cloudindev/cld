@@ -64,7 +64,7 @@
   padding: 12.75px 19.5px;
   border-radius: 45px;
   background: var(--bg-btn-unete);
-  font: 400 15px/23.25px var(--font-chivo);
+  font: 400 15px/23.25px var(--font-poppins);
   letter-spacing: 0.1px;
   color: #000;
   transition: all 0.3s;
@@ -130,10 +130,10 @@
 .mobileNav > ul > li > a {
   display: flex; align-items: center;
   padding: 15px 25px;
-  font: 500 16px/24px var(--font-chivo);
+  font: 500 16px/24px var(--font-poppins);
   color: #000;
 }
-.mobileNav .badge { font-family: var(--font-chivo); font-weight: 500; }
+.mobileNav .badge { font-family: var(--font-poppins); font-weight: 500; }
 .expander {
   position: absolute; top: 1.5px; right: 25px;
   display: flex; align-items: center; justify-content: center;

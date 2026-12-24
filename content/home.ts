@@ -229,7 +229,8 @@ export const family = {
 // gominola integrada abajo a la izquierda. «IA» no tiene planes en WHMCS: muestra sus ventajas y el botón de contacto.
 // TODO: textos de VPS e IA provisionales, pendientes de confirmar.
 export const planPicker = {
-  heading: 'Elige tu hosting',
+  eyebrow: 'Planes de hosting',
+  heading: { before: 'Elige tu', mark: 'hosting' },
   options: [
     { key: 'web', label: 'Hosting Web', title: 'Hosting Web', text: 'Alojamiento web rápido y fiable para tu web, tu tienda o tu blog.', plansTitle: 'Planes de Hosting Web' },
     { key: 'vps', label: 'Hosting VPS', title: 'Hosting VPS', text: 'Servidores virtuales con recursos dedicados para proyectos que necesitan más.', plansTitle: 'Planes de Hosting VPS' },
