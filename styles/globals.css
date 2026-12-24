@@ -113,3 +113,10 @@ button { cursor: pointer; }
 [class^='pg-'] a, [class^='pg-'] a:hover { color: inherit; transition: none; }
 [class^='pg-'] ul, [class^='pg-'] ol { list-style: inherit; }
 [class^='pg-'] button, [class^='pg-'] input, [class^='pg-'] select, [class^='pg-'] textarea { margin: 0; }
+
+/* Titulares de toda la web pública en Oswald 700 y mayúsculas, como los de la home (NOTAS.md, punto 63).
+   El id de <main> da más especificidad que las clases de las páginas generadas y de los módulos, sin !important.
+   Solo h1 y h2: los h3 (títulos de tarjetas y listas) siguen en Poppins. El panel no está dentro de este <main>.
+   Los hijos (p. ej. el degradado de «España y Europa») heredan la familia. */
+main#lqd-site-content :is(h1, h2) { font-family: var(--font-oswald); font-weight: 700; text-transform: uppercase; }
+main#lqd-site-content :is(h1, h2) :not(svg, svg *) { font-family: inherit; font-weight: inherit; }
