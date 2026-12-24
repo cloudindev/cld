@@ -1,0 +1,15 @@
+/* Botón de vídeo de /hosting-y-dominios-cloud-empresas/ y su modal. Antes iba bajo el monstruo de «¿Necesitas más?»;
+   esa sección se quitó (2026-12-24) y el botón queda solo, centrado, al final de la página. */
+.wrap { display: flex; justify-content: center; padding: 10px 20px 60px; }
+.videoBtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 17.25px 31.5px;
+  background: #0044eb; color: #fff;
+  font: 400 15px/23.25px var(--font-poppins); letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+.videoBtn:hover { color: #fff; }
+.dialog { width: min(1110px, calc(100vw - 60px)); max-width: none; padding: 0; border: 0; background: transparent; overflow: visible; }
+.dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
+.dialogClose { position: absolute; right: 0; top: -54px; padding: 0; border: 0; background: none; color: #fff; }
+.video { display: block; width: 100%; aspect-ratio: 1.77777; background: #000; }

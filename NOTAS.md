@@ -368,3 +368,9 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
     - Titular del hero de la home: 58 px como máximo (`clamp(38px, 4.3vw, 58px)`), elegido por el cliente.
     - «¿Necesitas más?» (`Family`, punto 57) ya no está en la home; sigue en `/hosting-y-dominios-cloud-empresas/`, donde lleva además el botón del vídeo.
     - En móvil, el h1 de las páginas de ciudades (`/alojamiento-web-*`) y de `/brief-alta-nuevo-cliente-fm/` se sale un poco del ancho de la pantalla. Ya pasaba antes, con Poppins, y con Oswald se sale menos.
+
+64. **Clientes y «¿Necesitas más?» (2026-12-24, a petición del cliente).**
+    - **«¿Necesitas más?» eliminada del todo:** ya no estaba en la home y ahora tampoco en `/hosting-y-dominios-cloud-empresas/`. Se borran `Family.tsx`, su CSS, `family` de `content/home.ts` y `public/family/`. El botón del vídeo de esa página sigue, solo y centrado al final (`VideoButton.tsx` con su propio CSS).
+    - **Carrusel de clientes** (`Portfolio`): un 20 % más bajo con alto fijo (`--k: 0.8` multiplica todas las alturas y posiciones verticales; antes era el alto de la ventana). Bendito pasa de la caja a la foto de la clienta con sus tuppers (`public/img/clientes/`). Una imagen puede ser `{ src, position }` para elegir el encuadre.
+    - **Segunda diapositiva**, de momento con Outcast y Buffetapp en una disposición de 2 imágenes (`.n2`). Cuando lleguen los otros dos clientes, pasa a la de 4 (`.n4`), como la primera.
+    - Con 4 diapositivas, la que no está ni en el centro ni a los lados espera fuera, oculta (`data-rel='2'`). La que salta de un lado al otro cambia de sitio sin animación, para que no cruce la pantalla.

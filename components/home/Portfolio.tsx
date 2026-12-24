@@ -14,8 +14,12 @@ export function Portfolio() {
   const wrap = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number } | null>(null);
 
-  const go = (d: number) => { setIndex(i => (i + d + N) % N); setKb(k => k + 1); };
-  const rel = (i: number) => { const r = (i - index + N) % N; return r === N - 1 ? -1 : r; };
+  // Índice anterior: la diapositiva que salta de un lado al otro (p. ej. de la izquierda a «esperando») cambia de sitio
+  // sin animación, para que no cruce la pantalla
+  const prev = useRef(0);
+  const go = (d: number) => { setIndex(i => { prev.current = i; return (i + d + N) % N; }); setKb(k => k + 1); };
+  const relOf = (i: number, at: number) => { const r = (i - at + N) % N; return r === N - 1 ? -1 : r; };
+  const rel = (i: number) => relOf(i, index);
 
   return (
     <div className={s.module} ref={wrap}
@@ -26,7 +30,8 @@ export function Portfolio() {
       {portfolio.slides.map((sl, i) => {
         const r = rel(i);
         return (
-          <div key={sl.id} className={`${s.slide} ${s[`n${sl.images.length}`]}`} data-rel={r} aria-hidden={r !== 0} role="group" aria-roledescription="diapositiva">
+          <div key={sl.id} className={`${s.slide} ${s[`n${sl.images.length}`]}`} data-rel={r} aria-hidden={r !== 0} role="group" aria-roledescription="diapositiva"
+            style={Math.abs(r - relOf(i, prev.current)) > 1 ? { transition: 'none' } : undefined}>
             {sl.images.map(img => {
               const { src, position } = typeof img === 'string' ? { src: img, position: undefined } : img;
               return (

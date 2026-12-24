@@ -2,13 +2,13 @@
 // Botón «Button» (texto literal del original) de /hosting-y-dominios-cloud-empresas/: abre un modal
 // (lity en el original) con el vídeo /cloudin-hosting.mp4 en autoplay. Esc o ✕ lo cierran.
 import { useRef } from 'react';
-import s from './Family.module.css';
+import s from './VideoButton.module.css';
 
 export function VideoButton() {
   const dlg = useRef<HTMLDialogElement>(null);
   const close = () => { const v = dlg.current?.querySelector('video'); v?.pause(); dlg.current?.close(); };
   return (
-    <div className={s.btnItem}>
+    <div className={s.wrap}>
       <a className={s.videoBtn} href="#modal-5061" onClick={e => { e.preventDefault(); dlg.current?.showModal(); void dlg.current?.querySelector('video')?.play(); }}>
         <span>Button</span>
       </a>

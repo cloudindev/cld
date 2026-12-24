@@ -169,6 +169,9 @@ export const portfolio = {
   // ve (background-position). Bendito: foto de la clienta con sus tuppers en lugar de la caja (2026-12-24).
   slides: [
     { id: 'slide-11', images: [{ src: '/img/clientes/bendito-tupper-foto.jpg', position: '50% 45%' }, '/wp-content/uploads/2024/05/subway.jpg', '/wp-content/uploads/2024/04/paddock-motors.jpg', '/wp-content/uploads/2024/05/bmw.jpg'] },
+    // Segunda diapositiva (2026-12-24): de momento Outcast y Buffetapp, en la disposición de 2 imágenes; cuando
+    // lleguen los otros dos clientes pasa a la de 4, como la primera
+    { id: 'slide-13', images: [{ src: '/img/clientes/outcast.jpg', position: '50% 25%' }, { src: '/img/clientes/buffetapp.jpg', position: '30% 50%' }] },
     { id: 'slide-10', images: ['/wp-content/uploads/2024/05/world-duty-free.jpg', '/wp-content/uploads/2024/05/omnisauto.jpg', '/wp-content/uploads/2024/05/sanchez-y-lago-4.jpg'] },
     { id: 'slide-12', images: ['/wp-content/uploads/2024/05/spacio-soluciones-1.jpg', '/wp-content/uploads/2024/05/funkybox.jpg', '/wp-content/uploads/2024/05/anytimefitness.jpg'] },
   ],
@@ -207,23 +210,6 @@ export const cta = {
   button: { label: 'Contactar', href: '/contacto' },
 };
 
-/* ---------- Familia Cloudin ---------- */
-// «¿Necesitas más?»: el monstruo de Cloudin y los servicios de la familia (cambiados a petición del cliente,
-// ver NOTAS.md, punto 57). Antes eran 3 imágenes: thesquads, chatbotweb y Synology.
-// TEXTOS PROVISIONALES de rentevent y visitcontrol: sus webs no dicen a qué se dedican (visitcontrol.es no respondía).
-export const family = {
-  intro: { src: '/family/necesitas-mas.webp', alt: '¿Necesitas más? Servicios powered by Cloudin' },
-  more: 'Más info',
-  newTab: '(se abre en una pestaña nueva)',
-  services: [
-    { name: 'thesquads.io', href: 'https://thesquads.io/es/', title: 'SEO', subtitle: 'Posicionamiento para inconformistas', icon: 'seo', theme: 'squads' },
-    { name: 'olabrain.com', href: 'https://olabrain.com/', title: 'IA', subtitle: 'Agentes para empresas', icon: 'ia', theme: 'olabrain' },
-    { name: 'rentevent.com', href: 'https://rentevent.com/', title: 'Alquiler', subtitle: 'Software para eventos', icon: 'tent', theme: 'rentevent' },
-    { name: 'buffetapp.es', href: 'https://buffetapp.es/', title: 'Buffets', subtitle: 'Pedidos por rondas', icon: 'buffet', theme: 'buffet' },
-    { name: 'upcamp.es', href: 'https://upcamp.es/', title: 'Campings', subtitle: 'Gestión en la nube', icon: 'camp', theme: 'upcamp' },
-    { name: 'visitcontrol.es', href: 'https://visitcontrol.es/', title: 'Visitas', subtitle: 'Control de accesos', icon: 'visit', theme: 'visit' },
-  ],
-} as const;
 
 /* ---------- Selector Hosting Web / VPS / IA + planes (añadido; no existe en el original) ---------- */
 // Pestañas tipo badge agrupadas (todas con el mismo tamaño de letra) y, debajo, la caja de planes con la pieza de
