@@ -24,7 +24,7 @@
 .slide[data-rel='-1'] { transform: translate3d(calc(var(--slide-w) * -1), 0, 10.82px) rotateY(-1deg); }
 
 .layer { position: absolute; overflow: hidden; background: rgba(0, 0, 0, 0.5); }
-.bg { position: absolute; inset: 0; background-size: cover; background-position: 50% 50%; }
+.bg { position: absolute; inset: 0; background-size: cover; background-position: var(--pos, 50% 50%); }
 .kenburns { animation: kenburns 1s cubic-bezier(0.39, 0.575, 0.565, 1) both; }
 @keyframes kenburns { from { transform: scale(1.5); } to { transform: scale(1); } }
 
@@ -80,6 +80,7 @@
 }
 @media (max-width: 767px) {
   .module { --base-h: 768px; }
+  .bg { background-position: var(--pos-m, var(--pos, 50% 50%)); }
   .n4 .layer:nth-child(1) { left: 8px; top: calc(95.15px * var(--k)); width: 179px; height: calc(387.4px * var(--k)); }
   .n4 .layer:nth-child(2) { left: 8px; top: calc(497.95px * var(--k)); width: 179px; height: calc(250px * var(--k)); }
   .n4 .layer:nth-child(3) { left: 203px; top: calc(94.95px * var(--k)); width: 179px; height: calc(250px * var(--k)); }
