@@ -58,14 +58,14 @@
   .filled .submit::after { animation: sheen 4s ease-in-out infinite; }
   @keyframes sheen { 0% { transform: translateX(-110%); } 30%, 100% { transform: translateX(110%); } }
 }
-/* Borrar lo escrito: una x pequeña y discreta al final del campo */
+/* Borrar lo escrito: una x en un círculo gris claro al final del campo (siempre visible así, no solo al pasar el ratón) */
 .clear {
   flex: none; align-self: center; display: grid; place-items: center;
   width: 26px; height: 26px; margin-left: 6px; padding: 0; border: 0; border-radius: 50%;
-  background: transparent; color: #9aabaa; cursor: pointer; transition: color .2s, background .2s;
+  background: #eef2f1; color: #4a5f5d; cursor: pointer; transition: color .2s, background .2s;
 }
 .clear svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.clear:hover, .clear:focus-visible { color: #3f5a58; background: #eef4f3; }
+.clear:hover, .clear:focus-visible { color: #22302f; background: #e2e9e8; }
 .clear:focus-visible { outline: 2px solid #00776a; outline-offset: 1px; }
 .form .submit svg { margin-left: 10px; }
 .form .submit:hover { background: #005950; }
