@@ -169,7 +169,7 @@ export const portfolio = {
   // Cada diapositiva: 4 (o 3) imágenes en dos columnas. Una imagen puede ser { src, position } para elegir qué parte se
   // ve (background-position), o { placeholder: true } para reservar el hueco de un cliente que aún no tiene imagen. Bendito: foto de la clienta con sus tuppers en lugar de la caja (2026-12-24).
   slides: [
-    { id: 'slide-11', images: [{ src: '/img/clientes/bendito-tupper-foto.jpg', position: '50% 45%' }, '/wp-content/uploads/2024/05/subway.jpg', '/wp-content/uploads/2024/04/paddock-motors.jpg', '/wp-content/uploads/2024/05/bmw.jpg'] },
+    { id: 'slide-11', images: [{ src: '/img/clientes/bendito-tupper-foto.jpg?v=2', position: '30% 50%' }, '/wp-content/uploads/2024/05/subway.jpg', '/wp-content/uploads/2024/04/paddock-motors.jpg', '/wp-content/uploads/2024/05/bmw.jpg'] },
     // Segunda diapositiva (2026-12-24), en la disposición de 4 como la primera: Outcast y Buffetapp, y dos huecos
     // reservados ({ placeholder: true }) para los clientes que faltan
     { id: 'slide-13', images: [{ src: '/img/clientes/outcast.jpg?v=2', position: '30% 50%' }, { src: '/img/clientes/ruralpop.jpg?v=2', position: '0% 50%' }, { src: '/img/clientes/buffetapp.jpg', position: '0% 50%' }, { placeholder: true }] },
