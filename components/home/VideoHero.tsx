@@ -76,10 +76,10 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
 
   return (
     <div className={s.scene}>
-      <video ref={video} className={s.video} poster="/video/hero-dominio.webp"
+      <video ref={video} className={`${s.video} ${s.first} ${playingSecond ? s.off : ''}`} poster="/video/hero-dominio.webp"
         src="/video/hero-dominio.mp4?v=2" muted loop playsInline preload="none" aria-hidden="true" />
       <video ref={second} className={`${s.video} ${s.second} ${playingSecond ? s.on : ''}`}
-        src="/video/hero-dominio-2.mp4" muted playsInline preload="none" aria-hidden="true" onEnded={backToFirst} />
+        src="/video/hero-dominio-2.mp4?v=2" muted playsInline preload="none" aria-hidden="true" onEnded={backToFirst} />
       {domain && (
         <div className={s.badge} aria-hidden="true">
           <Globe />
@@ -111,6 +111,8 @@ export function VideoHero({ searchAction, searchTarget }: { searchAction: string
   // Cada vez que se empieza a escribir (el campo pasa de vacío a tener texto) sube `typing`: lanza el segundo vídeo
   const [typing, setTyping] = useState(0);
   const [warm, setWarm] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const filled = query.trim() !== '';
   // La extensión sugerida solo aparece en la vista previa. El panel recibe la consulta original.
   const name = query.trim().toLowerCase().replace(/^https?:\/\//, '').split(/[/?#]/)[0]?.replace(/\s+/g, '-') ?? '';
   const domain = name && !name.includes('.') ? name + '.com' : name;
@@ -122,17 +124,23 @@ export function VideoHero({ searchAction, searchTarget }: { searchAction: string
           <p className={s.eyebrow}>Dominios y hosting</p>
           <h1 id="hero-title" className={s.title}>Ponle nombre a <span className={s.mark}>tu idea.</span></h1>
           <p className={s.lead}>Busca el dominio para lanzar tu negocio online</p>
-          <form className={s.form} action={searchAction} method="post" target={searchTarget} rel={searchTarget ? 'noopener' : undefined} aria-label="Buscar dominio">
+          <form className={`${s.form} ${filled ? s.filled : ''}`} action={searchAction} method="post" target={searchTarget} rel={searchTarget ? 'noopener' : undefined} aria-label="Buscar dominio">
             <Globe />
             <span className={s.field}>
-              <input name="query" type="text" aria-label="Escribe tu dominio"
+              <input ref={input} name="query" type="text" aria-label="Escribe tu dominio"
                 autoCapitalize="none" autoComplete="off" spellCheck={false} required maxLength={253}
                 value={query} onFocus={() => setWarm(true)}
                 onChange={event => { const v = event.target.value; if (!query.trim() && v.trim()) setTyping(n => n + 1); setQuery(v); }} />
               {/* «placeholder» propio: el atributo nativo no deja animar la extensión */}
               {!query && <span className={s.hint} aria-hidden="true">Escribe tu dominio<RotatingExt active={!query} /></span>}
+              {/* Borrar de un toque lo escrito (vuelve el foco al campo) */}
+              {query && (
+                <button type="button" className={s.clear} aria-label="Borrar el dominio escrito" onClick={() => { setQuery(''); input.current?.focus(); }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+                </button>
+              )}
             </span>
-            <button type="submit" aria-label={domainSearch.submit}>
+            <button type="submit" className={s.submit} aria-label={domainSearch.submit}>
               Buscar<span> dominio</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
             </button>

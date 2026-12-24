@@ -11,7 +11,7 @@
   stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8;
 }
 .copy { width: 54%; padding: 4.5% 0 4.5% 5.2%; }
-.form, .form button, .badge, .more { display: flex; align-items: center; gap: 9px; }
+.form, .form .submit, .badge, .more { display: flex; align-items: center; gap: 9px; }
 /* Tipografía de la home: antetítulo en Poppins mayúsculas, titular en Oswald mayúsculas con el resaltado turquesa
    (como «¿QUÉ NECESITA TU EMPRESA?» de las misiones) y el resto en Poppins */
 .eyebrow { margin-bottom: 16px; font: 600 12px/1 var(--font-poppins); letter-spacing: 2.4px; text-transform: uppercase; color: #4f6466; }
@@ -41,13 +41,34 @@
   .ext { animation: ext-in .42s cubic-bezier(.2,.8,.2,1); }
   @keyframes ext-in { from { opacity: 0; transform: translateY(.7em); filter: blur(2px); } }
 }
-.form button {
+.form .submit {
   justify-content: center; gap: 0; height: 54px; padding: 0 22px; background: #101b1d;
   color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; letter-spacing: -.02em;
 }
-.form button span { white-space: pre; }
-.form button svg { margin-left: 10px; }
-.form button:hover { background: #005950; }
+.form .submit { position: relative; overflow: hidden; isolation: isolate; }
+.form .submit span { white-space: pre; }
+/* Con texto en el buscador: un velo teal sutil cruza el botón de izquierda a derecha cada 4 s (pasa en ~1,2 s y
+   espera el resto) */
+.filled .submit::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgba(94, 234, 212, .38) 48%, rgba(45, 212, 191, .18) 56%, transparent 80%);
+  transform: translateX(-110%); mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filled .submit::after { animation: sheen 4s ease-in-out infinite; }
+  @keyframes sheen { 0% { transform: translateX(-110%); } 30%, 100% { transform: translateX(110%); } }
+}
+/* Borrar lo escrito: una x pequeña y discreta al final del campo */
+.clear {
+  flex: none; align-self: center; display: grid; place-items: center;
+  width: 26px; height: 26px; margin-left: 6px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: #9aabaa; cursor: pointer; transition: color .2s, background .2s;
+}
+.clear svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.clear:hover, .clear:focus-visible { color: #3f5a58; background: #eef4f3; }
+.clear:focus-visible { outline: 2px solid #00776a; outline-offset: 1px; }
+.form .submit svg { margin-left: 10px; }
+.form .submit:hover { background: #005950; }
 .more { width: fit-content; margin-top: 34px; color: inherit; font-size: 14px; font-weight: 600; letter-spacing: -.02em; }
 .more:hover { color: #006c66; text-decoration: underline; text-underline-offset: 4px; }
 .scene { position: absolute; inset: 0 0 0 auto; width: 51%; z-index: -1; }
@@ -56,9 +77,14 @@
   mask-image: linear-gradient(90deg, transparent, #0003 8%, #000 26%);
 }
 /* Segundo vídeo (al escribir un dominio): encima del primero, aparece con un fundido y se va al terminar.
-   Es 16:9; se encuadra algo más a la derecha para que la chica y el escaparate queden dentro */
-.second { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; object-position: 65% 50%; pointer-events: none; }
+   Es 16:9 y la chica pasa por la mitad izquierda del encuadre: se centra al 25 % y el degradado es corto (15 %) para
+   que no quede velada */
+.second { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease; object-position: 25% 50%; pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #0006 5%, #000 15%); }
 .second.on { opacity: 1; }
+/* Mientras suena el segundo, el primero se va del todo (si no, se transparenta por la zona del degradado) */
+.first { transition: opacity .4s ease; }
+.first.off { opacity: 0; }
 .badge {
   position: absolute; bottom: 7%; left: 47%; max-width: 70%; pointer-events: none;
   border: 1px solid white; padding: .67em 1.18em; border-radius: 50px; color: #14292c;
@@ -79,12 +105,12 @@
   .section { margin-inline: 20px; }
   .copy { padding-left: 4%; }
   .form { padding-left: 14px; gap: 8px; }
-  .form button { font-size: 14px; padding: 0 15px; height: 48px; }
+  .form .submit { font-size: 14px; padding: 0 15px; height: 48px; }
   .hint { font-size: 14px; }
 }
 @media (max-width: 960px) {
-  .form > svg, .form button svg { display: none; }
-  .form button { padding: 0 12px; font-size: 13px; }
+  .form > svg, .form .submit svg { display: none; }
+  .form .submit { padding: 0 12px; font-size: 13px; }
   .badge { max-width: 62%; left: 44%; }
 }
 @media (max-width: 699px) {
@@ -96,8 +122,8 @@
   .eyebrow { margin-bottom: 12px; font-size: 11px; }
   .lead { white-space: normal; text-wrap: balance; font-size: 14px; }
     .form { max-width: 480px; margin: 18px auto 0; padding: 6px 6px 6px 13px; border-radius: 13px; }
-  .form button { height: 45px; border-radius: 9px; padding: 0 17px; }
-  .form button span { display: none; }
+  .form .submit { height: 45px; border-radius: 9px; padding: 0 17px; }
+  .form .submit span { display: none; }
   .more { margin-top: 26px; font-size: 13px; }
   .scene { position: relative; width: 100%; height: min(81vw, 505px); margin-top: -6px; }
   .video { object-position: 50% 50%; mask-image: linear-gradient(transparent, black 17%); }
