@@ -362,3 +362,9 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
     - **Hero de la home:** antetítulo «Dominios y hosting» y titular «PONLE NOMBRE A TU IDEA.» en Oswald con «TU IDEA.» resaltado, como «¿QUÉ NECESITA TU EMPRESA?». En una línea en escritorio y en dos en móvil.
     - **Selector de hosting:** «Planes de hosting» + «ELIGE TU HOSTING» a la izquierda y las pestañas a la derecha; precios en Oswald, como en las misiones.
     - Los titulares de las páginas interiores copiadas del original (en Poppins, mezcla de mayúsculas y minúsculas) no se han cambiado.
+
+63. **Titulares interiores en Oswald y home sin «¿Necesitas más?» (2026-12-24, a petición del cliente).**
+    - **h1 y h2 de toda la web pública** en Oswald 700 y mayúsculas, con una sola regla en `styles/globals.css` (`main#lqd-site-content :is(h1, h2)`): el id de `<main>` pesa más que las clases de las páginas generadas y de los módulos, así que no hace falta `!important`. Los hijos heredan la familia (p. ej. el degradado de «España y Europa»). Los h3 y h4 siguen en Poppins: títulos de tarjetas, listas y los subtítulos dentro de los artículos del blog. El panel queda fuera (no está en ese `<main>`).
+    - Titular del hero de la home: 58 px como máximo (`clamp(38px, 4.3vw, 58px)`), elegido por el cliente.
+    - «¿Necesitas más?» (`Family`, punto 57) ya no está en la home; sigue en `/hosting-y-dominios-cloud-empresas/`, donde lleva además el botón del vídeo.
+    - En móvil, el h1 de las páginas de ciudades (`/alojamiento-web-*`) y de `/brief-alta-nuevo-cliente-fm/` se sale un poco del ancho de la pantalla. Ya pasaba antes, con Poppins, y con Oswald se sale menos.

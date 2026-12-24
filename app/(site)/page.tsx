@@ -7,7 +7,6 @@ import { PortfolioSection } from '@/components/home/PortfolioHead';
 import { Help } from '@/components/home/Help';
 import { Partners } from '@/components/home/Partners';
 import { Cta } from '@/components/home/Cta';
-import { Family } from '@/components/home/Family';
 import { domainSearch } from '@/content/home';
 import { domainSearchForm } from '@/lib/orderLinks';
 
@@ -15,7 +14,8 @@ export const metadata = buildMetadata('/');
 
 // «¿Qué necesitas para tu empresa?» (Needs) ya no está en la home: sigue en /hosting-y-dominios-cloud-empresas/
 // (ver NOTAS.md, punto 40). «Piensa como los grandes» (Think) y las tarjetas Cloud/Hosting/Dominios
-// (ProductCards) tampoco: siguen en esa página.
+// (ProductCards) tampoco: siguen en esa página. «¿Necesitas más?» (Family) se quitó de la home el 2026-12-24 y sigue
+// en esa misma página (NOTAS.md, punto 63).
 export default function HomePage() {
   // El buscador del hero va a la compra de la web si está activa (se decide al compilar; lib/orderLinks.ts).
   const search = domainSearchForm({ action: domainSearch.action, target: '_blank' as string | undefined });
@@ -32,7 +32,6 @@ export default function HomePage() {
       <Help />
       <Partners />
       <Cta />
-      <Family />
     </>
   );
 }
