@@ -75,13 +75,18 @@
 .scene { position: absolute; inset: 0 0 0 auto; width: 51%; z-index: -1; }
 .video {
   width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%;
-  mask-image: linear-gradient(90deg, transparent, #0003 8%, #000 26%);
+  /* Degradado con curva suave (sin escalones que se noten como un corte) */
+  mask-image: linear-gradient(90deg, transparent, #00000008 4%, #0000001f 8%, #00000040 12%, #0000006b 16%,
+    #0000009c 20%, #000000c9 24%, #000000ea 27%, #000 30%);
 }
 /* Segundo vídeo (al escribir un dominio): encima del primero, aparece con un fundido y se va al terminar.
-   Es 16:9 y la chica pasa por la mitad izquierda del encuadre: se centra al 25 % y el degradado es corto (15 %) para
-   que no quede velada */
-.second { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease; object-position: 25% 50%; pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, #0006 5%, #000 15%); }
+   Es 16:9 y en la caja casi cuadrada se recortaba la web simulada de la derecha: se ensancha un 22 % hacia la
+   izquierda (por detrás del texto) para que quepan la chica y las tres columnas de la web, y el borde izquierdo se
+   funde con un degradado largo y suave */
+.second { position: absolute; inset: 0 0 0 -22%; width: 122%; max-width: none; opacity: 0; transition: opacity .4s ease;
+  object-position: 30% 50%; pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #00000008 4%, #0000001a 8%, #00000038 12%, #00000061 16%,
+    #0000008f 20%, #000000ba 24%, #000000de 28%, #000000f5 32%, #000 36%); }
 .second.on { opacity: 1; }
 /* Mientras suena el segundo, el primero se va del todo (si no, se transparenta por la zona del degradado) */
 .first { transition: opacity .4s ease; }
@@ -128,5 +133,6 @@
   .more { margin-top: 26px; font-size: 13px; }
   .scene { position: relative; width: 100%; height: min(81vw, 505px); margin-top: -6px; }
   .video { object-position: 50% 50%; mask-image: linear-gradient(transparent, black 17%); }
+  .second { inset: 0; width: 100%; }
   .badge { bottom: 7%; font-size: 14px; }
 }
