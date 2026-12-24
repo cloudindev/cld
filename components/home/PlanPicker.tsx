@@ -100,7 +100,7 @@ export function PlanPicker({ plans }: { plans: Record<PlanKey, PlansResult> }) {
             </div>
           )}
           {res && <p className={s.vat}>{c.vat}</p>}
-          <JellyCloud key={sel} image={JELLY[sel].image} alt={JELLY[sel].alt} className={`${s.jelly} ${s['j-' + sel]}`} hop={hop} />
+          <JellyCloud key={sel} image={JELLY[sel].image} alt={JELLY[sel].alt} className={`${s.jelly} ${s['j-' + sel] ?? ''}`} hop={hop} />
         </div>
 
         <div className={s.main}>

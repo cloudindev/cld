@@ -136,7 +136,7 @@
   .heading { font-size: 40px; }
   .tabs { align-self: stretch; }
   .tabs { width: 100%; justify-content: center; }
-  .tab { padding: 10px 12px; gap: 7px; font-size: 14px; }
+  .tab { padding: 10px 12px; gap: 7px; font-size: 13px; }
   .panel { --gap: 12px; padding: 26px 18px 24px; border-radius: 16px; }
   .title, .text { max-width: 62%; }
   .title { font-size: 34px; }
@@ -152,5 +152,6 @@
 /* Móvil estrecho: sin el punto de color, para que las tres pestañas quepan enteras */
 @media (max-width: 420px) {
   .dot { display: none; }
-  .tab { padding: 10px 11px; }
+  .tabs { gap: 2px; }
+  .tab { padding: 10px 10px; }
 }
