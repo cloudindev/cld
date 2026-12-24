@@ -55,6 +55,10 @@
   width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%;
   mask-image: linear-gradient(90deg, transparent, #0003 8%, #000 26%);
 }
+/* Segundo vídeo (al escribir un dominio): encima del primero, aparece con un fundido y se va al terminar.
+   Es 16:9; se encuadra algo más a la derecha para que la chica y el escaparate queden dentro */
+.second { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; object-position: 65% 50%; pointer-events: none; }
+.second.on { opacity: 1; }
 .badge {
   position: absolute; bottom: 7%; left: 47%; max-width: 70%; pointer-events: none;
   border: 1px solid white; padding: .67em 1.18em; border-radius: 50px; color: #14292c;

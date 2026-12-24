@@ -14,21 +14,31 @@ function Globe() {
   );
 }
 
-function PhoneAnimation({ domain }: { domain: string }) {
+// Vídeo del hero. Al empezar a escribir un dominio (`typing` cambia) entra el segundo vídeo (hero-dominio-2.mp4) desde
+// el principio, sin bucle; al terminar vuelve el primero, en bucle. El segundo solo se descarga al poner el foco en
+// el buscador (`warm`), para no gastar datos si nadie escribe.
+function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: number; warm: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
+  const second = useRef<HTMLVideoElement>(null);
+  const [playingSecond, setPlayingSecond] = useState(false);
+  const playingRef = useRef(false);
+  const visibleRef = useRef(false);
 
   // Siempre en marcha, sin botón de pausa y también con «movimiento reducido» (a petición del cliente).
   // Solo se para fuera de pantalla o con la pestaña oculta, para no gastar datos ni batería.
   useEffect(() => {
     const el = video.current;
     if (!el) return;
-    let visible = false;
     const sync = () => {
-      if (!visible || document.hidden) el.pause();
-      else el.play().catch(() => {});
+      const on = visibleRef.current && !document.hidden;
+      const active = playingRef.current ? second.current : el;
+      const idle = playingRef.current ? el : second.current;
+      idle?.pause();
+      if (!on) active?.pause();
+      else active?.play().catch(() => {});
     };
     const observer = new IntersectionObserver(([entry]) => {
-      visible = !!entry?.isIntersecting;
+      visibleRef.current = !!entry?.isIntersecting;
       sync();
     });
     observer.observe(el);
@@ -39,10 +49,37 @@ function PhoneAnimation({ domain }: { domain: string }) {
     };
   }, []);
 
+  // Precarga del segundo vídeo al poner el foco en el buscador
+  useEffect(() => {
+    const el = second.current;
+    if (warm && el && el.preload === 'none') { el.preload = 'auto'; el.load(); }
+  }, [warm]);
+
+  // Empieza a escribir: entra el segundo vídeo desde el principio
+  useEffect(() => {
+    if (!typing || playingRef.current) return;
+    const el = second.current;
+    if (!el) return;
+    playingRef.current = true;
+    setPlayingSecond(true);
+    video.current?.pause();
+    el.currentTime = 0;
+    el.play().catch(() => { playingRef.current = false; setPlayingSecond(false); video.current?.play().catch(() => {}); });
+  }, [typing]);
+
+  // Al terminar el segundo, vuelve el primero
+  const backToFirst = () => {
+    playingRef.current = false;
+    setPlayingSecond(false);
+    if (visibleRef.current && !document.hidden) video.current?.play().catch(() => {});
+  };
+
   return (
     <div className={s.scene}>
       <video ref={video} className={s.video} poster="/video/hero-dominio.webp"
         src="/video/hero-dominio.mp4?v=2" muted loop playsInline preload="none" aria-hidden="true" />
+      <video ref={second} className={`${s.video} ${s.second} ${playingSecond ? s.on : ''}`}
+        src="/video/hero-dominio-2.mp4" muted playsInline preload="none" aria-hidden="true" onEnded={backToFirst} />
       {domain && (
         <div className={s.badge} aria-hidden="true">
           <Globe />
@@ -71,6 +108,9 @@ function RotatingExt({ active }: { active: boolean }) {
 // `searchAction`/`searchTarget` los calcula la página en el servidor con domainSearchForm (compra de la web o carrito de WHMCS).
 export function VideoHero({ searchAction, searchTarget }: { searchAction: string; searchTarget: string | undefined }) {
   const [query, setQuery] = useState('');
+  // Cada vez que se empieza a escribir (el campo pasa de vacío a tener texto) sube `typing`: lanza el segundo vídeo
+  const [typing, setTyping] = useState(0);
+  const [warm, setWarm] = useState(false);
   // La extensión sugerida solo aparece en la vista previa. El panel recibe la consulta original.
   const name = query.trim().toLowerCase().replace(/^https?:\/\//, '').split(/[/?#]/)[0]?.replace(/\s+/g, '-') ?? '';
   const domain = name && !name.includes('.') ? name + '.com' : name;
@@ -87,7 +127,8 @@ export function VideoHero({ searchAction, searchTarget }: { searchAction: string
             <span className={s.field}>
               <input name="query" type="text" aria-label="Escribe tu dominio"
                 autoCapitalize="none" autoComplete="off" spellCheck={false} required maxLength={253}
-                value={query} onChange={event => setQuery(event.target.value)} />
+                value={query} onFocus={() => setWarm(true)}
+                onChange={event => { const v = event.target.value; if (!query.trim() && v.trim()) setTyping(n => n + 1); setQuery(v); }} />
               {/* «placeholder» propio: el atributo nativo no deja animar la extensión */}
               {!query && <span className={s.hint} aria-hidden="true">Escribe tu dominio<RotatingExt active={!query} /></span>}
             </span>
@@ -100,7 +141,7 @@ export function VideoHero({ searchAction, searchTarget }: { searchAction: string
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
           </a>
         </div>
-        <PhoneAnimation domain={domain} />
+        <PhoneAnimation domain={domain} typing={typing} warm={warm} />
       </div>
     </section>
   );

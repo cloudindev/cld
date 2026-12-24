@@ -41,10 +41,12 @@
 .slide[data-rel='-1'].n3 .layer:nth-child(2) { left: 0; width: 600px; height: calc(474px * var(--k)); }
 .slide[data-rel='-1'].n3 .layer:nth-child(3) { left: 0; top: calc(513px * var(--k)); width: 600px; height: calc(367px * var(--k)); }
 
-/* Diapositiva de 2 imágenes, provisional hasta tener los 4 clientes de la segunda diapositiva (Outcast y Buffetapp):
-   retrato estrecho a la izquierda y apaisada ancha a la derecha, a toda la altura */
-.n2 .layer:nth-child(1) { left: 11px; top: calc(20px * var(--k)); width: 470px; height: calc(860px * var(--k)); }
-.n2 .layer:nth-child(2) { left: 500px; top: calc(20px * var(--k)); width: 730px; height: calc(860px * var(--k)); }
+/* Hueco reservado para un cliente que aún no tiene imagen */
+.placeholder {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #eef4f4, #e2ecec);
+  font: 600 12px/1 var(--font-poppins); letter-spacing: 2.4px; text-transform: uppercase; color: #8a9a9c;
+}
 /* Con 4 o más diapositivas, las que no están en el centro ni a los lados esperan fuera, ocultas */
 .slide[data-rel='2'] { transform: translate3d(calc(var(--slide-w) * 2), 0, 0); visibility: hidden; }
 
@@ -67,8 +69,6 @@
   .n4 .layer:nth-child(2) { left: 9px; top: calc(532px * var(--k)); width: 445px; height: calc(272px * var(--k)); }
   .n4 .layer:nth-child(3) { left: 469px; top: calc(95px * var(--k)); width: 547px; height: calc(272px * var(--k)); }
   .n4 .layer:nth-child(4) { left: 469px; top: calc(383px * var(--k)); width: 547px; height: calc(421px * var(--k)); }
-  .n2 .layer:nth-child(1) { left: 9px; top: calc(95px * var(--k)); width: 390px; height: calc(709px * var(--k)); }
-  .n2 .layer:nth-child(2) { left: 415px; top: calc(95px * var(--k)); width: 601px; height: calc(709px * var(--k)); }
 }
 @media (max-width: 1023px) {
   .module { --base-h: 872px; }
@@ -77,8 +77,6 @@
   .n4 .layer:nth-child(2) { left: 28.5px; top: calc(542px * var(--k)); width: 347px; height: calc(310px * var(--k)); }
   .n4 .layer:nth-child(3) { left: 392.5px; top: calc(47px * var(--k)); width: 347px; height: calc(310px * var(--k)); }
   .n4 .layer:nth-child(4) { left: 392.5px; top: calc(374px * var(--k)); width: 347px; height: calc(478px * var(--k)); }
-  .n2 .layer:nth-child(1) { left: 28.5px; top: calc(47px * var(--k)); width: 300px; height: calc(805px * var(--k)); }
-  .n2 .layer:nth-child(2) { left: 344.5px; top: calc(47px * var(--k)); width: 395px; height: calc(805px * var(--k)); }
 }
 @media (max-width: 767px) {
   .module { --base-h: 768px; }
@@ -86,7 +84,4 @@
   .n4 .layer:nth-child(2) { left: 8px; top: calc(497.95px * var(--k)); width: 179px; height: calc(250px * var(--k)); }
   .n4 .layer:nth-child(3) { left: 203px; top: calc(94.95px * var(--k)); width: 179px; height: calc(250px * var(--k)); }
   .n4 .layer:nth-child(4) { left: 203px; top: calc(360.95px * var(--k)); width: 179px; height: calc(387px * var(--k)); }
-  /* En móvil, una encima de otra */
-  .n2 .layer:nth-child(1) { left: 8px; top: calc(95px * var(--k)); width: 374px; height: calc(320px * var(--k)); }
-  .n2 .layer:nth-child(2) { left: 8px; top: calc(431px * var(--k)); width: 374px; height: calc(317px * var(--k)); }
 }

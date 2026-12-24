@@ -165,13 +165,14 @@ export const needs = {
 export const portfolio = {
   eyebrow: 'DOS DÉCADAS ROMPIENDO MOLDES',
   title: ['Y LOS MEJORES ', 'CLIENTES ', 'DEL MUNDO'],
+  placeholder: 'Próximamente',
   // Cada diapositiva: 4 (o 3) imágenes en dos columnas. Una imagen puede ser { src, position } para elegir qué parte se
-  // ve (background-position). Bendito: foto de la clienta con sus tuppers en lugar de la caja (2026-12-24).
+  // ve (background-position), o { placeholder: true } para reservar el hueco de un cliente que aún no tiene imagen. Bendito: foto de la clienta con sus tuppers en lugar de la caja (2026-12-24).
   slides: [
     { id: 'slide-11', images: [{ src: '/img/clientes/bendito-tupper-foto.jpg', position: '50% 45%' }, '/wp-content/uploads/2024/05/subway.jpg', '/wp-content/uploads/2024/04/paddock-motors.jpg', '/wp-content/uploads/2024/05/bmw.jpg'] },
-    // Segunda diapositiva (2026-12-24): de momento Outcast y Buffetapp, en la disposición de 2 imágenes; cuando
-    // lleguen los otros dos clientes pasa a la de 4, como la primera
-    { id: 'slide-13', images: [{ src: '/img/clientes/outcast.jpg', position: '50% 25%' }, { src: '/img/clientes/buffetapp.jpg', position: '30% 50%' }] },
+    // Segunda diapositiva (2026-12-24), en la disposición de 4 como la primera: Outcast y Buffetapp, y dos huecos
+    // reservados ({ placeholder: true }) para los clientes que faltan
+    { id: 'slide-13', images: [{ src: '/img/clientes/outcast.jpg', position: '50% 5%' }, { placeholder: true }, { src: '/img/clientes/buffetapp.jpg', position: '0% 50%' }, { placeholder: true }] },
     { id: 'slide-10', images: ['/wp-content/uploads/2024/05/world-duty-free.jpg', '/wp-content/uploads/2024/05/omnisauto.jpg', '/wp-content/uploads/2024/05/sanchez-y-lago-4.jpg'] },
     { id: 'slide-12', images: ['/wp-content/uploads/2024/05/spacio-soluciones-1.jpg', '/wp-content/uploads/2024/05/funkybox.jpg', '/wp-content/uploads/2024/05/anytimefitness.jpg'] },
   ],

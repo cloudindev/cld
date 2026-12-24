@@ -32,7 +32,8 @@ export function Portfolio() {
         return (
           <div key={sl.id} className={`${s.slide} ${s[`n${sl.images.length}`]}`} data-rel={r} aria-hidden={r !== 0} role="group" aria-roledescription="diapositiva"
             style={Math.abs(r - relOf(i, prev.current)) > 1 ? { transition: 'none' } : undefined}>
-            {sl.images.map(img => {
+            {sl.images.map((img, j) => {
+              if (typeof img === 'object' && 'placeholder' in img) return <div key={`ph-${j}`} className={`${s.layer} ${s.placeholder}`}><span>{portfolio.placeholder}</span></div>;
               const { src, position } = typeof img === 'string' ? { src: img, position: undefined } : img;
               return (
                 <div key={src} className={s.layer}>
