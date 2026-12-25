@@ -43,13 +43,13 @@
 
 /* ---------- Hasta la cintura (mascota-cintura.webp, 650 × 528, cintura en y = 456) ----------
    El escenario llega hasta abajo de la imagen y un clip-path oculta lo que queda por debajo de la cintura salvo las
-   dos manos (por fuera de x = 140 y x = 514 de la imagen): el cuerpo queda detrás del borde y las manos se apoyan por
-   delante. Mientras sube, las manos también van ocultas; luego «caen» sobre el borde. */
+   dos manos (por fuera de x = 148 y x = 506 de la imagen; el lado interior de cada mano viene ya redondeado en la
+   imagen y en el vídeo): el cuerpo queda detrás del borde y las manos se apoyan por delante. Mientras sube, las manos también van ocultas; luego «caen» sobre el borde. */
 .waist { --iw: 650; --ih: 528; --il: 456; padding-top: 0; }
 .waist .stage {
   --line: calc(100% - var(--below));
-  --hl: calc(50% - var(--w) * 0.2846);   /* (140 − 325) / 650 */
-  --hr: calc(50% + var(--w) * 0.2908);   /* (514 − 325) / 650 */
+  --hl: calc(50% - var(--w) * 0.2723);   /* (148 − 325) / 650 */
+  --hr: calc(50% + var(--w) * 0.2785);   /* (506 − 325) / 650 */
   height: calc(var(--clip) + 18px + var(--below));
   clip-path: polygon(0 0, 100% 0, 100% var(--line), var(--hr) var(--line), var(--hr) var(--line), var(--hl) var(--line), var(--hl) var(--line), 0 var(--line));
   transition: clip-path 0.35s ease-out 0.85s;

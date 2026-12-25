@@ -14,12 +14,13 @@ type Rig = { size: number[]; face: { c: number[]; r: number[] }; head: { c: numb
 const ENGINE = '/mascota/mascota.js';
 const ART = {
   shoulders: { src: '/mascota/mascota.webp', w: 542, h: 402, opts: {} },
-  // RIG impreso por tools/mascota/saludo.py. Se inclina menos y apenas sube, para que las manos sigan apoyadas
+  // RIG impreso por tools/mascota/saludo.py. El cuerpo no se inclina (al girar, el borde de pelo del cuerpo asomaría
+  // junto a las manos) y apenas sube, para que las manos sigan apoyadas; la cabeza y la mirada siguen el ratón igual
   waist: {
     src: '/mascota/mascota-cintura.webp', w: 650, h: 528,
     opts: {
       rig: { size: [650, 528], face: { c: [328.5, 182], r: [129, 86] }, head: { c: [330, 161], r: [205, 165] }, eyes: [[259.3, 182.7], [396.7, 182.7]], eyeR: 15.5, pivot: [330, 456] } satisfies Rig,
-      config: { lean: 2.5, lift: { up: 5, down: 2 } },
+      config: { lean: 0, lift: { up: 5, down: 2 } },
     },
   },
 } as const;
