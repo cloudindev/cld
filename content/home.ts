@@ -180,7 +180,7 @@ export const portfolio = {
 
 /* ---------- Ayuda ---------- */
 export const help = {
-  bg: '/wp-content/uploads/2025/01/ayuda-cloudin-1.jpg',
+  bg: '/img/ayuda/ayuda-cloudin.jpg',   // nueva foto sin el monstruo (2026-12-25): en su sitio va Cloudy (Mascot)
   name: 'Raquel Sanz',
   role: 'Guía Cloudin',
   title: ['Nos gusta ayudarte con ', 'tus nuevos proyectos'],
