@@ -173,7 +173,7 @@ export const portfolio = {
     // Segunda diapositiva (2026-12-24), en la disposición de 4 como la primera: Outcast y Buffetapp, y dos huecos
     // reservados ({ placeholder: true }) para los clientes que faltan
     { id: 'slide-13', images: [{ src: '/img/clientes/outcast.jpg?v=3', position: '100% 50%' }, { src: '/img/clientes/ruralpop.jpg?v=3', position: '100% 50%', mobilePosition: '88% 50%' }, { src: '/img/clientes/buffetapp.jpg', position: '0% 50%' }, '/img/clientes/ditto.jpg'] },
-    { id: 'slide-10', images: [{ src: '/img/clientes/avolta.jpg', size: 'contain', fill: '#8250e3' }, '/wp-content/uploads/2024/05/omnisauto.jpg', '/wp-content/uploads/2024/05/sanchez-y-lago-4.jpg'] },
+    { id: 'slide-10', images: [{ src: '/img/clientes/avolta.jpg?v=2', size: 'contain', fill: '#8250e3' }, '/wp-content/uploads/2024/05/omnisauto.jpg', '/wp-content/uploads/2024/05/sanchez-y-lago-4.jpg'] },
     { id: 'slide-12', images: [{ src: '/wp-content/uploads/2024/05/spacio-soluciones-1.jpg', position: '80% 50%', mobilePosition: '84% 50%' }, { src: '/wp-content/uploads/2024/05/funkybox.jpg', position: '70% 50%', mobilePosition: '100% 50%' }, '/wp-content/uploads/2024/05/anytimefitness.jpg'] },
   ],
 };
