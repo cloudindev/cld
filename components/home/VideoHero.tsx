@@ -14,15 +14,19 @@ function Globe() {
   );
 }
 
-// Vídeo del hero. Al empezar a escribir un dominio (`typing` cambia) entra el segundo vídeo (hero-dominio-2.mp4) desde
-// el principio, sin bucle; al terminar vuelve el primero, en bucle. El segundo solo se descarga al poner el foco en
+// Vídeo del hero. Al escribir un dominio (`typing` cambia con cada tecla) entra el segundo vídeo (hero-dominio-2.mp4)
+// desde el principio, sin bucle; al terminar vuelve el primero, en bucle. Para no repetirlo a cada rato, vuelve a
+// entrar solo si se escribe otra vez cuando han pasado 60 s desde que terminó. El segundo solo se descarga al poner el foco en
 // el buscador (`warm`), para no gastar datos si nadie escribe.
+const REPLAY_AFTER_MS = 60_000;
+
 function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: number; warm: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const second = useRef<HTMLVideoElement>(null);
   const [playingSecond, setPlayingSecond] = useState(false);
   const playingRef = useRef(false);
   const visibleRef = useRef(false);
+  const endedAt = useRef(-Infinity);
 
   // Siempre en marcha, sin botón de pausa y también con «movimiento reducido» (a petición del cliente).
   // Solo se para fuera de pantalla o con la pestaña oculta, para no gastar datos ni batería.
@@ -55,9 +59,9 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
     if (warm && el && el.preload === 'none') { el.preload = 'auto'; el.load(); }
   }, [warm]);
 
-  // Empieza a escribir: entra el segundo vídeo desde el principio
+  // Escribe: entra el segundo vídeo desde el principio (la primera vez, o si hace 60 s o más que terminó)
   useEffect(() => {
-    if (!typing || playingRef.current) return;
+    if (!typing || playingRef.current || Date.now() - endedAt.current < REPLAY_AFTER_MS) return;
     const el = second.current;
     if (!el) return;
     playingRef.current = true;
@@ -70,6 +74,7 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
   // Al terminar el segundo, vuelve el primero
   const backToFirst = () => {
     playingRef.current = false;
+    endedAt.current = Date.now();
     setPlayingSecond(false);
     if (visibleRef.current && !document.hidden) video.current?.play().catch(() => {});
   };
@@ -108,7 +113,7 @@ function RotatingExt({ active }: { active: boolean }) {
 // `searchAction`/`searchTarget` los calcula la página en el servidor con domainSearchForm (compra de la web o carrito de WHMCS).
 export function VideoHero({ searchAction, searchTarget }: { searchAction: string; searchTarget: string | undefined }) {
   const [query, setQuery] = useState('');
-  // Cada vez que se empieza a escribir (el campo pasa de vacío a tener texto) sube `typing`: lanza el segundo vídeo
+  // Cada tecla con texto en el campo sube `typing`: lanza el segundo vídeo si toca (ver PhoneAnimation)
   const [typing, setTyping] = useState(0);
   const [warm, setWarm] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -130,7 +135,7 @@ export function VideoHero({ searchAction, searchTarget }: { searchAction: string
               <input ref={input} name="query" type="text" aria-label="Escribe tu dominio"
                 autoCapitalize="none" autoComplete="off" spellCheck={false} required maxLength={253}
                 value={query} onFocus={() => setWarm(true)}
-                onChange={event => { const v = event.target.value; if (!query.trim() && v.trim()) setTyping(n => n + 1); setQuery(v); }} />
+                onChange={event => { const v = event.target.value; if (v.trim()) setTyping(n => n + 1); setQuery(v); }} />
               {/* «placeholder» propio: el atributo nativo no deja animar la extensión */}
               {!query && <span className={s.hint} aria-hidden="true">Escribe tu dominio<RotatingExt active={!query} /></span>}
               {/* Borrar de un toque lo escrito (vuelve el foco al campo) */}
