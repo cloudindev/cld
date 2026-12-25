@@ -21,19 +21,19 @@ export const mainNav: NavItem[] = [
 // (/academy/, ver NOTAS.md, punto 38); antes era un sitio aparte, cloudin.academy. Conserva la flecha del menú.
 export const academyLink = { label: 'Academy', href: '/academy/' };
 
-// Submenú Hosting. TODO: los href '#' no tienen página todavía; los subtítulos son provisionales.
+// Submenú Hosting: cada opción tiene su página (content/hosting.ts; ver NOTAS.md, punto 67).
 export const hostingMenu = {
   mainTitle: 'Hosting',
   main: [
-    { title: 'Hosting Web', href: '/hosting/', icon: '/wp-content/uploads/2020/10/hosting-wordpress.png' },
-    { title: 'Hosting VPS', href: '#', icon: '/wp-content/uploads/2020/10/alojamiento-web.png' },
-    { title: 'Hosting GPU', href: '#', icon: '/icons/hosting-gpu.png' }, // icono «Hosting web» de Academy sin la nube (ver NOTAS.md, punto 31)
+    { title: 'Hosting Web', href: '/hosting-web/', icon: '/wp-content/uploads/2020/10/hosting-wordpress.png' },
+    { title: 'Hosting VPS', href: '/hosting-vps/', icon: '/wp-content/uploads/2020/10/alojamiento-web.png' },
+    { title: 'Hosting GPU', href: '/hosting-gpu/', icon: '/icons/hosting-gpu.png' }, // icono «Hosting web» de Academy sin la nube (ver NOTAS.md, punto 31)
   ],
   specializedTitle: 'Casos de uso',
   specialized: [
-    { title: 'Hosting node.js for apps', text: 'Despliega y escala tus aplicaciones Node.js.', href: '#' },
-    { title: 'Hosting Wordpress', text: 'Optimizado para que tu WordPress vuele.', href: '#' },
-    { title: 'Hosting Woocommerce', text: 'Tu tienda online rápida y segura.', href: '#' },
+    { title: 'Hosting node.js for apps', text: 'Despliega y escala tus aplicaciones Node.js.', href: '/hosting-nodejs/' },
+    { title: 'Hosting Wordpress', text: 'Optimizado para que tu WordPress vuele.', href: '/hosting-wordpress/' },
+    { title: 'Hosting Woocommerce', text: 'Tu tienda online rápida y segura.', href: '/hosting-woocommerce/' },
   ],
 } as const;
 

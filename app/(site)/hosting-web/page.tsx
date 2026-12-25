@@ -1,16 +1,11 @@
-// Generado por tools/gen-routes.mjs · /hosting-web/
-import content from '@/content/pages/hosting-web.json';
-import '@/styles/pages/hosting-web.css';
-import { GenericPage, type GPage } from '@/components/generic/GenericPage';
-import { buildMetadata, JsonLd } from '@/lib/seo';
+// /hosting-web/ · página de hosting (ver NOTAS.md, punto 67). Contenido en content/hosting.ts.
+import { hostingWeb as page } from '@/content/hosting';
+import { HostingProductPage } from '@/components/hosting/Pages';
+import { hostingMetadata } from '@/components/hosting/meta';
 
-export const metadata = buildMetadata('/hosting-web/');
+export const revalidate = 3600;
+export const metadata = hostingMetadata(page.path, page.meta);
 
-export default function Page_hosting_web() {
-  return (
-    <>
-      <JsonLd path="/hosting-web/" />
-      <GenericPage page={content as unknown as GPage} />
-    </>
-  );
+export default function Page() {
+  return <HostingProductPage page={page} />;
 }
