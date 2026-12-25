@@ -3,13 +3,32 @@
 // Barra bajo el menú con los tres tipos de hosting. En /hosting/ son anclas a cada sección y se marca la que se está
 // viendo (IntersectionObserver); en las páginas de cada tipo enlazan a esas páginas y se marca la actual.
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import s from './Hosting.module.css';
 
 export type SubnavItem = { label: string; href: string; jelly: 'web' | 'cloud' | 'chip'; tone: string };
 
 export function Subnav({ items, extra, current, currentExtra, spy = false }: { items: SubnavItem[]; extra?: { label: string; href: string }[]; current?: string; currentExtra?: string; spy?: boolean }) {
   const [active, setActive] = useState<string | undefined>(current);
+  const nav = useRef<HTMLElement>(null);
+
+  // Marca cuándo va fijada bajo el menú: solo entonces se pone por encima del contenido (si no, taparía la mitad de
+  // arriba de los puntos negros de la primera fila)
+  useEffect(() => {
+    const el = nav.current;
+    if (!el) return;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const stuck = el.getBoundingClientRect().top <= parseFloat(getComputedStyle(el).top) + 0.5 && window.scrollY > 0;
+      el.toggleAttribute('data-stuck', stuck);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
+    check();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+  }, []);
 
   useEffect(() => {
     if (!spy) return;
@@ -26,7 +45,7 @@ export function Subnav({ items, extra, current, currentExtra, spy = false }: { i
   }, [items, spy]);
 
   return (
-    <nav className={s.subnav} aria-label="Tipos de hosting">
+    <nav ref={nav} className={s.subnav} aria-label="Tipos de hosting">
       <div className={s.subnavIn}>
         <ul className={s.subnavList}>
           {items.map((it, i) => {
