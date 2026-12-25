@@ -1,16 +1,18 @@
 /* Personaje asomado detrás de la raya de colores.
-   La imagen (mascota.webp) mide 542 × 402 y la raya pasa por y = 308: por encima se ven la cabeza y los
-   hombros, por debajo el cuerpo queda oculto (overflow) detrás de la raya. */
+   La imagen (mascota.webp) mide 542 × 402 (--iw × --ih) y la raya pasa por y = 308 (--il): por encima se ven la
+   cabeza y los hombros, por debajo el cuerpo queda oculto (overflow) detrás de la raya. */
 .section {
   --w: 300px;                                    /* ancho del personaje */
-  --clip: calc(var(--w) * 308 / 542);            /* parte visible, de la cabeza a la raya */
+  --iw: 542; --ih: 402; --il: 308;
+  --clip: calc(var(--w) * var(--il) / var(--iw));             /* parte visible, de la cabeza a la raya */
+  --below: calc(var(--w) * (var(--ih) - var(--il)) / var(--iw)); /* parte de la imagen por debajo de la raya */
   position: relative;
   padding-top: 30px;
 }
 .stage { position: relative; height: calc(var(--clip) + 18px); overflow: hidden; pointer-events: none; }
 .char {
-  position: absolute; left: 50%; bottom: calc(var(--w) * -94 / 542);
-  width: var(--w); aspect-ratio: 542 / 402; margin-left: calc(var(--w) / -2);
+  position: absolute; left: 50%; bottom: calc(var(--below) * -1);
+  width: var(--w); aspect-ratio: var(--iw) / var(--ih); margin-left: calc(var(--w) / -2);
   /* escondido detrás de la raya hasta que la sección entra en pantalla; entonces sube con un pequeño rebote */
   transform: translateY(calc(var(--clip) + 40px));
   transition: transform 1s cubic-bezier(0.22, 1.3, 0.36, 1);
@@ -38,6 +40,29 @@
 }
 .char :global(.mascota-canvas) { position: absolute; pointer-events: none; }
 .char:global(.mascota--webgl) img { opacity: 0; }
+
+/* ---------- Hasta la cintura (mascota-cintura.webp, 650 × 528, cintura en y = 456) ----------
+   El escenario llega hasta abajo de la imagen y un clip-path oculta lo que queda por debajo de la cintura salvo las
+   dos manos (por fuera de x = 140 y x = 514 de la imagen): el cuerpo queda detrás del borde y las manos se apoyan por
+   delante. Mientras sube, las manos también van ocultas; luego «caen» sobre el borde. */
+.waist { --iw: 650; --ih: 528; --il: 456; padding-top: 0; }
+.waist .stage {
+  --line: calc(100% - var(--below));
+  --hl: calc(50% - var(--w) * 0.2846);   /* (140 − 325) / 650 */
+  --hr: calc(50% + var(--w) * 0.2908);   /* (514 − 325) / 650 */
+  height: calc(var(--clip) + 18px + var(--below));
+  clip-path: polygon(0 0, 100% 0, 100% var(--line), var(--hr) var(--line), var(--hr) var(--line), var(--hl) var(--line), var(--hl) var(--line), 0 var(--line));
+  transition: clip-path 0.35s ease-out 0.85s;
+}
+.waist.up .stage {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--hr) 100%, var(--hr) var(--line), var(--hl) var(--line), var(--hl) 100%, 0 100%);
+}
+.waist .char { bottom: 0; }
+/* Vídeo del saludo: mismo encuadre que la imagen; se funde con el personaje mientras suena */
+.greet { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.char img, .char :global(.mascota-canvas) { transition: opacity 0.25s; }
+.greeting .greet { opacity: 1; }
+.greeting .char img, .greeting .char :global(.mascota-canvas) { opacity: 0; }
 
 /* Raya: seis tramos con colores de la paleta de la web (styles/tokens.css): azul primario (#0044eb, el del
    badge HOT), turquesa claro de la barra promocional, marino de los titulares, cian de los resaltados

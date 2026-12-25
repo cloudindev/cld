@@ -1,5 +1,5 @@
-// «Nos gusta ayudarte con tus nuevos proyectos». A la izquierda de la guía, Cloudy asomado sobre el borde de abajo
-// de la franja azul, siguiendo el ratón (el mismo personaje de las misiones, sin la raya de colores).
+// «Nos gusta ayudarte con tus nuevos proyectos». A la izquierda de la guía, Cloudy asomado hasta la cintura sobre el
+// borde de abajo de la franja azul, con las manos apoyadas por delante; saluda al llegar y luego sigue el ratón.
 import Link from 'next/link';
 import { Mascot } from './Mascot';
 import { help } from '@/content/home';
@@ -8,7 +8,7 @@ import s from './Help.module.css';
 export function Help() {
   return (
     <section className={s.section}>
-      <Mascot className={s.cloudy} />
+      <Mascot className={s.cloudy} waist greet />
       <div className={s.colL}>
         <div className={s.fh}><p className={s.person}><b>{help.name}</b><br />{help.role}</p></div>
         <div className={s.spacer} />

@@ -5,12 +5,13 @@
   min-height: 450px; margin-bottom: 50px; padding: 0 40px;
   background: url('/img/ayuda/ayuda-cloudin.jpg') top left / cover no-repeat;
 }
-/* Cloudy (Mascot) donde antes estaba el monstruo: a la izquierda de la guía, con el cuerpo escondido por debajo del
-   borde de la franja azul (la línea de corte del personaje es ese borde; sin raya de colores) */
+/* Cloudy (Mascot, hasta la cintura) donde antes estaba el monstruo: a la izquierda de la guía. Su cintura coincide
+   con el borde de abajo de la franja azul y las manos sobresalen un poco sobre el blanco (--below por debajo).
+   --w es el ancho del recorte (650px de imagen): 276px = la misma escala que tenía (230px para el de 542) */
 .section .cloudy {
-  --w: 230px; --line-h: 0px;
-  position: absolute; z-index: 0; left: 12.5%; bottom: 0;
-  width: calc(var(--w) * 1.25); margin-left: calc(var(--w) * -0.625); padding-top: 0;
+  --w: 276px; --line-h: 0px;
+  position: absolute; z-index: 0; left: 12.5%; bottom: calc(var(--w) * -72 / 650);
+  width: calc(var(--w) * 1.25); margin-left: calc(var(--w) * -0.625);
 }
 .colL, .colR { position: relative; z-index: 1; }
 .colL { flex: 0 0 55.83%; padding: 10px; }
@@ -31,5 +32,5 @@
   .colL, .colR { flex-basis: auto; }
   /* en móvil la foto (1000px de ancho → 281px de alto) no llega al final de la sección: Cloudy se apoya en su borde
      de abajo, a la izquierda de la guía (la altura del escenario del personaje es --w·308/542 + 18px) */
-  .section .cloudy { --w: 150px; left: 22%; bottom: auto; top: calc(281px - var(--w) * 308 / 542 - 18px); }
+  .section .cloudy { --w: 180px; left: 22%; bottom: auto; top: calc(281px - var(--w) * 456 / 650 - 18px); }
 }
