@@ -1,5 +1,6 @@
-/* Selector de hosting · pestañas tipo badge agrupadas + caja de planes con la pieza de gominola abajo a la izquierda */
-.section { max-width: var(--container-boxed); margin-inline: auto; padding: 40px 0 48px; }
+/* Selector de hosting · pestañas tipo badge agrupadas + caja con cabecera (pieza de gominola arriba a la derecha) y
+   los 4 planes en fila */
+.section { max-width: var(--container-boxed); margin-inline: auto; padding: 58px 0 48px; }
 
 /* ---------- Cabecera: título y grupo de pestañas (todas con el mismo tamaño de letra) ---------- */
 /* Misma tipografía que el resto de la home: antetítulo Poppins en mayúsculas y titular Oswald con resaltado turquesa */
@@ -30,18 +31,21 @@
 .vps { --bg: #f1edea; --accent: #e0a46c; }
 .ia { --bg: #f1eefa; --accent: #8f7ce0; }
 
-/* ---------- Caja: columna con título, ciclo y pieza; a la derecha los planes ---------- */
+/* ---------- Caja: arriba título, texto y ciclo de pago (la pieza, en la esquina de arriba a la derecha); debajo los
+   planes a todo el ancho ---------- */
 .panel {
   --gap: 18px;
   position: relative; overflow: hidden;   /* el lienzo 3D de la pieza cubre la caja (y la pieza se arrastra por ella) */
-  display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 44px;
-  min-height: 540px; padding: 48px 48px 44px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px;
+  padding: 44px 44px 40px;
   border-radius: 20px; background-color: var(--bg);
   transition: background-color 0.35s;
 }
-.aside { display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 210px; } /* sin position: la pieza se coloca respecto a la caja */
-.title { margin-bottom: 14px; font: 700 46px/1 var(--font-oswald); letter-spacing: -1.2px; text-transform: uppercase; color: var(--c-navy); }
-.text { margin-bottom: 24px; font: 400 15px/1.6 var(--font-poppins); color: var(--c-text); }
+/* sin position: la pieza se coloca respecto a la caja. El texto deja libre la esquina derecha para la pieza */
+.aside { max-width: 62%; }
+.title { margin-bottom: 12px; font: 700 46px/1 var(--font-oswald); letter-spacing: -1.2px; text-transform: uppercase; color: var(--c-navy); }
+.text { margin-bottom: 22px; font: 400 15px/1.6 var(--font-poppins); color: var(--c-text); }
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
 .toggle { display: flex; padding: 5px; border-radius: 40px; background: #fff; }
 .toggle button {
   display: inline-flex; align-items: center; gap: 8px;
@@ -50,22 +54,20 @@
   cursor: pointer; transition: background 0.3s, color 0.3s;
 }
 .toggle button.on { background: #222; color: #fff; }
-.save { padding: 3px 7px; border-radius: 20px; background: #dff5c9; color: #2c4a12; font-size: 11px; letter-spacing: 0.4px; }
-.vat { margin-top: 14px; font: 400 11px/1 var(--font-poppins); letter-spacing: 2px; text-transform: uppercase; color: #6a7576; }
-/* Pieza de gominola abajo a la izquierda, algo recortada por la caja. Sin transform (ver NOTAS.md, punto 34) */
-.jelly { position: absolute; left: -36px; bottom: -40px; width: 330px; }
-.j-vps { width: 300px; left: -28px; bottom: -34px; }
-.j-ia { width: 290px; left: -10px; bottom: -26px; }
+.save { white-space: nowrap; padding: 3px 7px; border-radius: 20px; background: #dff5c9; color: #2c4a12; font-size: 11px; letter-spacing: 0.4px; }
+.vat { font: 400 11px/1 var(--font-poppins); letter-spacing: 2px; text-transform: uppercase; color: #6a7576; }
+/* Pieza de gominola arriba a la derecha, algo recortada por la caja. Sin transform (ver NOTAS.md, punto 34) */
+.jelly { position: absolute; right: -34px; top: 6px; width: 300px; }
+.j-vps { width: 270px; right: -24px; top: 10px; }
+.j-ia { width: 262px; right: -12px; top: 12px; }
 
 .main { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 
-/* ---------- Planes: tarjetas blancas, 3 a la vista y carrusel si hay más ---------- */
+/* ---------- Planes: tarjetas blancas, las 4 en fila (2 × 2 en tablet, carrusel en móvil) ---------- */
 .slider { display: flex; flex-direction: column; }
 .track {
-  display: grid; grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gap);
-  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 .track::-webkit-scrollbar { display: none; }
@@ -113,38 +115,44 @@
 .more { font: 500 15px/1 var(--font-poppins); color: #222; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 1199px) {
-  .section { max-width: none; padding: 32px 20px 40px; }
-  .panel { grid-template-columns: 250px minmax(0, 1fr); gap: 32px; padding: 40px 36px; }
+  .section { max-width: none; padding: 50px 20px 40px; }
+  .panel { padding: 40px 36px 36px; }
   .title { font-size: 40px; }
-  .track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
-  .jelly { width: 290px; } .j-vps { width: 260px; } .j-ia { width: 250px; }
-  .aside { padding-bottom: 180px; }
+  .plan { padding: 28px 20px 22px; }
+  .amount { font-size: 38px; }
+  .jelly { width: 270px; } .j-vps { width: 245px; } .j-ia { width: 235px; }
+}
+/* Tablet: 2 × 2 */
+@media (max-width: 1023px) {
+  .track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .heading { font-size: 48px; }
-  /* Una columna: la pieza pasa arriba a la derecha, junto al título */
-  .panel { grid-template-columns: 1fr; gap: 26px; min-height: 0; padding: 32px 28px 30px; }
-  .aside { padding-bottom: 0; }
-  .title, .text { max-width: 60%; }
-  .jelly { left: auto; right: -50px; bottom: auto; top: 18px; width: 250px; }
+  .panel { gap: 26px; padding: 32px 28px 30px; }
+  .aside { max-width: 64%; }
+  .jelly { right: -50px; top: 18px; width: 250px; }
   .j-vps { width: 220px; right: -30px; }
   .j-ia { width: 210px; right: -20px; }
 }
 @media (max-width: 767px) {
-  .section { padding: 24px 10px 30px; }
+  .section { padding: 34px 10px 30px; }
   .head { gap: 16px; margin-bottom: 20px; }
   .heading { font-size: 40px; }
   .tabs { align-self: stretch; }
   .tabs { width: 100%; justify-content: center; }
   .tab { padding: 10px 12px; gap: 7px; font-size: 13px; }
   .panel { --gap: 12px; padding: 26px 18px 24px; border-radius: 16px; }
-  .title, .text { max-width: 62%; }
+  .aside { max-width: 62%; }
   .title { font-size: 34px; }
   .text { font-size: 14px; }
   .jelly { width: 190px; right: -55px; top: 14px; }
   .j-vps { width: 170px; right: -40px; }
   .j-ia { width: 160px; right: -30px; }
-  .track { grid-auto-columns: 84%; }
+  /* Móvil: carrusel deslizable */
+  .track {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  }
   .plan { padding: 26px 20px 22px; }
   .amount { font-size: 36px; }
   .iaGrid { grid-template-columns: 1fr; }

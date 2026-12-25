@@ -1,7 +1,7 @@
 'use client';
 // Selector de hosting (home): pestañas tipo badge agrupadas (Web, VPS, IA; todas con el mismo tamaño de letra) y,
-// debajo, la caja de la opción elegida: a la izquierda el título, el texto, el ciclo de pago y la pieza de gominola
-// integrada abajo; a la derecha los planes de WHMCS en carrusel. «IA» no tiene planes en WHMCS: muestra sus
+// debajo, la caja de la opción elegida: arriba el título, el texto y el ciclo de pago (mensual por defecto), con la
+// pieza de gominola en la esquina de arriba a la derecha; debajo, los 4 primeros planes de WHMCS en fila, sin carrusel. «IA» no tiene planes en WHMCS: muestra sus
 // ventajas y el botón de contacto (las mismas de la sección «Hosting para IA»).
 // Solo se monta la pieza de la pestaña activa: al cambiar, la nueva entra en su sitio y la anterior se destruye.
 import Link from 'next/link';
@@ -16,6 +16,7 @@ type Key = (typeof c.options)[number]['key'];
 type PlanKey = Exclude<Key, 'ia'>;
 type Cycle = 'monthly' | 'annually';
 
+const MAX_PLANS = 4;     // planes por pestaña (los primeros de PLAN_IDS); la compra admite todos los de PLAN_IDS
 const HOP_REST = 3000;   // ms fuera de la caja para que la pieza vuelva a saludar al llegar el ratón (NOTAS.md, punto 34)
 
 const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -28,12 +29,13 @@ const JELLY: Record<Key, { image: 'web' | 'cloud' | 'chip'; alt: string }> = {
 
 export function PlanPicker({ plans }: { plans: Record<PlanKey, PlansResult> }) {
   const [sel, setSel] = useState<Key>('web');
-  const [cycle, setCycle] = useState<Cycle>('annually');
+  const [cycle, setCycle] = useState<Cycle>('monthly');
   const [hop, setHop] = useState(0);
   const away = useRef(-Infinity);   // cuándo salió el ratón de la caja
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const opt = c.options.find(o => o.key === sel)!;
-  const res = sel === 'ia' ? null : plans[sel];
+  const all = sel === 'ia' ? null : plans[sel];
+  const res = all?.ok ? { ...all, plans: all.plans.slice(0, MAX_PLANS) } : all;
 
   // Ahorro máximo del pago anual frente a 12 mensualidades (para la etiqueta «-X %»)
   const saving = res?.ok ? Math.max(0, ...res.plans.map(p => (p.monthly && p.annually ? 1 - p.annually / (p.monthly * 12) : 0))) : 0;
@@ -89,17 +91,19 @@ export function PlanPicker({ plans }: { plans: Record<PlanKey, PlansResult> }) {
         <div className={s.aside}>
           <h3 className={s.title}>{opt.title}</h3>
           <p className={s.text}>{opt.text}</p>
-          {hasAnnual && (
-            <div className={s.toggle} role="radiogroup" aria-label="Ciclo de pago">
-              {(['monthly', 'annually'] as const).map(cy => (
-                <button key={cy} type="button" role="radio" aria-checked={cycle === cy} className={cycle === cy ? s.on : undefined} onClick={() => setCycle(cy)}>
-                  {c.cycles[cy]}
-                  {cy === 'annually' && saving >= 0.01 && <span className={s.save}>-{Math.round(saving * 100)} %</span>}
-                </button>
-              ))}
-            </div>
-          )}
-          {res && <p className={s.vat}>{c.vat}</p>}
+          <div className={s.controls}>
+            {hasAnnual && (
+              <div className={s.toggle} role="radiogroup" aria-label="Ciclo de pago">
+                {(['monthly', 'annually'] as const).map(cy => (
+                  <button key={cy} type="button" role="radio" aria-checked={cycle === cy} className={cycle === cy ? s.on : undefined} onClick={() => setCycle(cy)}>
+                    {c.cycles[cy]}
+                    {cy === 'annually' && saving >= 0.01 && <span className={s.save}>-{Math.round(saving * 100)} %</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+            {res && <p className={s.vat}>{c.vat}</p>}
+          </div>
           <JellyCloud key={sel} image={JELLY[sel].image} alt={JELLY[sel].alt} className={`${s.jelly} ${s['j-' + sel] ?? ''}`} hop={hop} />
         </div>
 
@@ -143,7 +147,8 @@ function IaPanel() {
   );
 }
 
-// Carrusel: 3 planes visibles en escritorio; si hay más, se desplaza con flechas (scroll-snap nativo).
+// Planes: los 4 en fila en escritorio y 2 × 2 en tablet, sin desplazamiento. En móvil, carrusel con scroll-snap nativo
+// (las flechas solo aparecen si de verdad se puede desplazar).
 function PlanSlider({ plans, cycle }: { plans: Plan[]; cycle: Cycle }) {
   const track = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: true });
