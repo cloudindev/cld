@@ -72,7 +72,7 @@
 .form .submit:hover { background: #005950; }
 .more { width: fit-content; margin-top: 34px; color: inherit; font-size: 14px; font-weight: 600; letter-spacing: -.02em; }
 .more:hover { color: #006c66; text-decoration: underline; text-underline-offset: 4px; }
-.scene { position: absolute; inset: 0 0 0 auto; width: 51%; z-index: -1; }
+.scene { position: absolute; inset: 0 0 0 auto; width: 51%; z-index: -1; container-type: size; }
 .video {
   width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%;
   /* Degradado con curva suave (sin escalones que se noten como un corte) */
@@ -88,8 +88,11 @@
   mask-image: linear-gradient(90deg, transparent, #00000008 4%, #0000001a 8%, #00000038 12%, #00000061 16%,
     #0000008f 20%, #000000ba 24%, #000000de 28%, #000000f5 32%, #000 36%); }
 .second.on { opacity: 1; }
-/* hero-dominio-3: la tarjeta «Compra online» llega al 92 % del ancho del vídeo; encuadrado al 30 % se cortaba */
-.second.shop { object-position: 75% 50%; }
+/* hero-dominio-3: la tarjeta «Compra online» llega al 92 % del ancho del vídeo. Se encuadra lo más a la derecha
+   posible (la chica se aparta del título) dejando la tarjeta siempre a 20px del borde: el vídeo mide
+   177.78cqh de ancho (16:9 a toda la altura de .scene) y su 8 % derecho son 14.22cqh. El max() evita que el
+   vídeo deje hueco a la izquierda de la caja (122cqw) en pantallas muy apaisadas */
+.second.shop { object-position: right max(20px - 14.22cqh, 122cqw - 177.78cqh) top 50%; }
 /* Mientras suena el segundo, el primero se va del todo (si no, se transparenta por la zona del degradado) */
 .first { transition: opacity .4s ease; }
 .first.off { opacity: 0; }
@@ -120,7 +123,6 @@
   .form > svg, .form .submit svg { display: none; }
   .form .submit { padding: 0 12px; font-size: 13px; }
   .badge { max-width: 62%; left: 44%; }
-  .second.shop { object-position: 85% 50%; }
 }
 @media (max-width: 699px) {
   .section { margin: 12px 10px 0; }
@@ -137,6 +139,6 @@
   .scene { position: relative; width: 100%; height: min(81vw, 505px); margin-top: -6px; }
   .video { object-position: 50% 50%; mask-image: linear-gradient(transparent, black 17%); }
   .second { inset: 0; width: 100%; }
-  .second.shop { object-position: 100% 50%; }
+  .second.shop { object-position: right max(20px - 14.22cqh, 100cqw - 177.78cqh) top 50%; }
   .badge { bottom: 7%; font-size: 14px; }
 }

@@ -28,7 +28,7 @@
 .nav > li > a {
   position: relative; z-index: 1;
   display: flex; align-items: center; height: 100%;
-  padding: 15px 14px;
+  padding: 15px 19px;
   font: 600 16px/23.25px var(--font-poppins);
   letter-spacing: 0.1px;
   color: #111;
@@ -37,7 +37,7 @@
 /* main-nav-hover-fade-inactive: al pasar sobre el menú se atenúan los demás ítems */
 .nav:hover > li > a { opacity: 0.5; }
 .nav:hover > li:hover > a { opacity: 1; }
-.navIcon { display: inline-flex; margin-left: 8px; font-size: 16px; }
+.navIcon { display: inline-flex; margin-left: 10px; font-size: 16px; }
 
 .badge {
   position: relative;
