@@ -41,7 +41,7 @@
   /* ---------- Color: texto ---------- */
   --c-text-muted-navy: rgba(0, 36, 88, 0.6);  /* enlaces footer/menús custom (el más usado) */
   --c-text: #4d4d4d;                           /* rgb(77,77,77) body por defecto */
-  --c-navy: #01213a;                           /* rgb(1,33,58) titulares (CLOUD, Y LOS MEJORES…) */
+  --c-navy: #01213a;                           /* rgb(1,33,58) titulares (CLOUD, LOS MEJORES…) */
   --c-white: #ffffff;
   --c-link: #5b7bfb;                           /* --color-link del tema */
   --c-link-hover: #181b31;                     /* --color-link-hover del tema */

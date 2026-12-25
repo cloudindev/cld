@@ -163,8 +163,8 @@ export const needs = {
 
 /* ---------- Casos de éxito (RevSlider slider-7, carrusel de 3 diapositivas) ---------- */
 export const portfolio = {
-  eyebrow: 'DOS DÉCADAS ROMPIENDO MOLDES',
-  title: ['Y LOS MEJORES ', 'CLIENTES ', 'DEL MUNDO'],
+  eyebrow: 'TRABAJAMOS CON',
+  title: ['LOS MEJORES ', 'CLIENTES ', 'DEL MUNDO'],
   placeholder: 'Próximamente',
   // Cada diapositiva: 4 (o 3) imágenes en dos columnas. Una imagen puede ser { src, position } para elegir qué parte se
   // ve (background-position), o { placeholder: true } para reservar el hueco de un cliente que aún no tiene imagen. Bendito: foto de la clienta con sus tuppers en lugar de la caja (2026-12-24).
