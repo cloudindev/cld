@@ -80,7 +80,7 @@
 }
 @media (max-width: 767px) {
   .module { --base-h: 768px; }
-  .bg { background-position: var(--pos-m, var(--pos, 50% 50%)); }
+  .bg { background-position: var(--pos-m, var(--pos, 50% 50%)); background-size: var(--size-m, cover); background-repeat: no-repeat; }
   .n4 .layer:nth-child(1) { left: 8px; top: calc(95.15px * var(--k)); width: 179px; height: calc(387.4px * var(--k)); }
   .n4 .layer:nth-child(2) { left: 8px; top: calc(497.95px * var(--k)); width: 179px; height: calc(250px * var(--k)); }
   .n4 .layer:nth-child(3) { left: 203px; top: calc(94.95px * var(--k)); width: 179px; height: calc(250px * var(--k)); }
