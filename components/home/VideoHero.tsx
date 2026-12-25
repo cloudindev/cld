@@ -19,8 +19,13 @@ function Globe() {
 // entrar solo si se escribe otra vez cuando han pasado 60 s desde que terminó. El segundo solo se descarga al poner el foco en
 // el buscador (`warm`), para no gastar datos si nadie escribe.
 const REPLAY_AFTER_MS = 60_000;
-const SECOND_VIDEOS = ['/video/hero-dominio-2.mp4?v=2', '/video/hero-dominio-3.mp4?v=1'];
-const pickSecond = () => SECOND_VIDEOS[Math.floor(Math.random() * SECOND_VIDEOS.length)]!;
+// `frame`: encuadre propio (hero-dominio-3 lleva la tarjeta «Compra online» pegada a la derecha y se encuadra más a la derecha)
+const SECOND_VIDEOS = [
+  { src: '/video/hero-dominio-2.mp4?v=2', frame: '' },
+  { src: '/video/hero-dominio-3.mp4?v=1', frame: 'shop' },
+] as const;
+type SecondVideo = (typeof SECOND_VIDEOS)[number];
+const pickSecond = (): SecondVideo => SECOND_VIDEOS[Math.floor(Math.random() * SECOND_VIDEOS.length)]!;
 
 function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: number; warm: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -31,8 +36,8 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
   const endedAt = useRef(-Infinity);
   // Vídeo que toca la próxima vez. Se elige en el navegador (no en el servidor, para no desajustar la hidratación) y,
   // al terminar, se sortea el siguiente, que se precarga si el buscador sigue con el foco.
-  const [secondSrc, setSecondSrc] = useState<string | undefined>(undefined);
-  useEffect(() => { setSecondSrc(pickSecond()); }, []);
+  const [secondVid, setSecondVid] = useState<SecondVideo | undefined>(undefined);
+  useEffect(() => { setSecondVid(pickSecond()); }, []);
 
   // Siempre en marcha, sin botón de pausa y también con «movimiento reducido» (a petición del cliente).
   // Solo se para fuera de pantalla o con la pestaña oculta, para no gastar datos ni batería.
@@ -62,8 +67,8 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
   // Precarga del segundo vídeo al poner el foco en el buscador
   useEffect(() => {
     const el = second.current;
-    if (warm && el && secondSrc && el.preload === 'none') { el.preload = 'auto'; el.load(); }
-  }, [warm, secondSrc]);
+    if (warm && el && secondVid && el.preload === 'none') { el.preload = 'auto'; el.load(); }
+  }, [warm, secondVid]);
 
   // Escribe: entra el segundo vídeo desde el principio (la primera vez, o si hace 60 s o más que terminó)
   useEffect(() => {
@@ -85,10 +90,10 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
     // Sortea el siguiente (puede repetir). Se cambia cuando el segundo ya se ha desvanecido (0,4 s), para que su último
     // fotograma no desaparezca de golpe; si el buscador sigue con el foco, se precarga ya.
     const next = pickSecond();
-    if (next !== secondSrc) window.setTimeout(() => {
+    if (next !== secondVid) window.setTimeout(() => {
       if (playingRef.current) return;
       if (second.current) second.current.preload = warm ? 'auto' : 'none';
-      setSecondSrc(next);
+      setSecondVid(next);
     }, 450);
     if (visibleRef.current && !document.hidden) video.current?.play().catch(() => {});
   };
@@ -97,8 +102,8 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
     <div className={s.scene}>
       <video ref={video} className={`${s.video} ${s.first} ${playingSecond ? s.off : ''}`} poster="/video/hero-dominio.webp"
         src="/video/hero-dominio.mp4?v=2" muted loop playsInline preload="none" aria-hidden="true" />
-      <video ref={second} className={`${s.video} ${s.second} ${playingSecond ? s.on : ''}`}
-        src={secondSrc} muted playsInline preload="none" aria-hidden="true" onEnded={backToFirst} />
+      <video ref={second} className={`${s.video} ${s.second} ${secondVid?.frame ? s[secondVid.frame] : ''} ${playingSecond ? s.on : ''}`}
+        src={secondVid?.src} muted playsInline preload="none" aria-hidden="true" onEnded={backToFirst} />
       {domain && (
         <div className={s.badge} aria-hidden="true">
           <Globe />

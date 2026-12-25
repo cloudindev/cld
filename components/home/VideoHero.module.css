@@ -88,6 +88,8 @@
   mask-image: linear-gradient(90deg, transparent, #00000008 4%, #0000001a 8%, #00000038 12%, #00000061 16%,
     #0000008f 20%, #000000ba 24%, #000000de 28%, #000000f5 32%, #000 36%); }
 .second.on { opacity: 1; }
+/* hero-dominio-3: la tarjeta «Compra online» llega al 92 % del ancho del vídeo; encuadrado al 30 % se cortaba */
+.second.shop { object-position: 75% 50%; }
 /* Mientras suena el segundo, el primero se va del todo (si no, se transparenta por la zona del degradado) */
 .first { transition: opacity .4s ease; }
 .first.off { opacity: 0; }
@@ -118,6 +120,7 @@
   .form > svg, .form .submit svg { display: none; }
   .form .submit { padding: 0 12px; font-size: 13px; }
   .badge { max-width: 62%; left: 44%; }
+  .second.shop { object-position: 85% 50%; }
 }
 @media (max-width: 699px) {
   .section { margin: 12px 10px 0; }
@@ -134,5 +137,6 @@
   .scene { position: relative; width: 100%; height: min(81vw, 505px); margin-top: -6px; }
   .video { object-position: 50% 50%; mask-image: linear-gradient(transparent, black 17%); }
   .second { inset: 0; width: 100%; }
+  .second.shop { object-position: 100% 50%; }
   .badge { bottom: 7%; font-size: 14px; }
 }
