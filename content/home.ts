@@ -183,6 +183,7 @@ export const help = {
   bg: '/img/ayuda/ayuda-cloudin.jpg',   // nueva foto sin el monstruo (2026-12-25): en su sitio va Cloudy (Mascot)
   name: 'Raquel Sanz',
   role: 'Guía Cloudin',
+  cloudy: { name: 'Cloudy', role: 'Asistente IA' },
   title: ['Nos gusta ayudarte con ', 'tus nuevos proyectos'],
   text: '¿No sabes exactamente qué necesitas o cómo empezar online? Escríbenos un email o llámanos. Estaremos encantados de ayudarte, aunque no seas nuestro cliente. Llámanos al +34 900 433 400. ¡Es gratis!',
   text2: 'Te atenderemos o nos pondremos en contacto contigo cuanto antes.',

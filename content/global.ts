@@ -55,7 +55,8 @@ export const footer = {
     { label: 'Soporte', href: '/panel/soporte/nuevo/', external: false, rel: undefined },
     { label: 'Contacto', href: '/contacto', external: false, rel: undefined },
     { label: 'Academy', href: '/academy/', external: false, rel: undefined },
-    { label: '|\u00a0\u00a0\u00a0\u00a0\u00a0Área de cliente', href: 'https://panel.cloudin.pro/index.php?rp=/login', external: true, rel: 'nofollow' },
+    // va al mismo sitio que «Iniciar sesión» de la cabecera (antes, al login de WHMCS)
+    { label: '|\u00a0\u00a0\u00a0\u00a0\u00a0Área de cliente', href: uneteButton.href, external: false, rel: undefined },
   ],
   vat: 'Los precios no incluyen IVA',
   helpEyebrow: '¿Te ayudamos?',

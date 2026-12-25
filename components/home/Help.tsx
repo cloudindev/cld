@@ -9,8 +9,10 @@ export function Help() {
   return (
     <section className={s.section}>
       <Mascot className={s.cloudy} waist greet />
+      {/* nombres: el de la guía a la izquierda de su cabeza y el de Cloudy a la izquierda de la suya */}
+      <p className={`${s.tag} ${s.tagGuide}`}><b>{help.name}</b><br />{help.role}</p>
+      <p className={`${s.tag} ${s.tagCloudy}`}><b>{help.cloudy.name}</b><br />{help.cloudy.role}</p>
       <div className={s.colL}>
-        <div className={s.fh}><p className={s.person}><b>{help.name}</b><br />{help.role}</p></div>
         <div className={s.spacer} />
       </div>
       <div className={s.colR}>

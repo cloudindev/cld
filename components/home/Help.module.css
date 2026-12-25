@@ -4,20 +4,31 @@
   display: flex; align-items: center;
   min-height: 450px; margin-bottom: 50px; padding: 0 40px;
   background: url('/img/ayuda/ayuda-cloudin.jpg') top left / cover no-repeat;
+  /* ancho al que se pinta la foto (cover con 450px de alto → 1602,6px; más ancha si la sección lo es): sirve para
+     colocar cosas sobre la foto en las mismas proporciones (x de la foto de 2500px → calc(var(--img) * x / 2500)) */
+  --img: max(100%, 1602.6px);
 }
 /* Cloudy (Mascot, hasta la cintura) donde antes estaba el monstruo: a la izquierda de la guía. Su cintura coincide
    con el borde de abajo de la franja azul y las manos sobresalen un poco sobre el blanco (--below por debajo).
    --w es el ancho del recorte (650px de imagen): 276px = la misma escala que tenía (230px para el de 542) */
 .section .cloudy {
   --w: 276px; --line-h: 0px;
-  position: absolute; z-index: 0; left: 12.5%; bottom: calc(var(--w) * -72 / 650);
+  position: absolute; z-index: 0; left: calc(var(--img) * 0.1404); bottom: calc(var(--w) * -72 / 650);
   width: calc(var(--w) * 1.25); margin-left: calc(var(--w) * -0.625);
 }
 .colL, .colR { position: relative; z-index: 1; }
 .colL { flex: 0 0 55.83%; padding: 10px; }
 .colR { flex: 0 0 44.17%; padding: 10px; }
 .fh { font: 400 15px/23.25px var(--font-poppins); }
-.person { display: inline-block; margin-bottom: 7px; font: 400 14px/19.6px var(--font-poppins); letter-spacing: 0.1px; color: var(--c-text-070707); }
+/* Nombres sobre la foto, alineados a la derecha y con aire a la izquierda de cada cabeza:
+   la de la guía empieza en x ≈ 600 de la foto (2500px) con la cara hacia y ≈ 150; la capucha de Cloudy mide 89px
+   de medio ancho a la altura de la cara, que queda 116px por encima del borde de abajo */
+.tag {
+  position: absolute; z-index: 2; margin: 0; transform: translateX(-100%); white-space: nowrap; text-align: right;
+  font: 400 14px/19.6px var(--font-poppins); letter-spacing: 0.1px; color: var(--c-text-070707);
+}
+.tagGuide { left: calc(var(--img) * 600 / 2500 - 34px); top: calc(var(--img) * 110 / 2500); }
+.tagCloudy { left: calc(var(--img) * 0.1404 - 89px - 24px); bottom: calc(116px - 19.6px); }
 .spacer { height: 228px; }
 .title { display: inline-block; margin-bottom: 17.5px; font: 700 35px/36.75px var(--font-poppins); letter-spacing: -0.2px; color: var(--c-navy); }
 .text { display: inline-block; margin-bottom: 8px; font: 400 16px/22.4px var(--font-poppins); letter-spacing: 0.1px; color: var(--c-text-070707); }
@@ -30,7 +41,14 @@
     background: url('/img/ayuda/ayuda-cloudin.jpg') 0 0 / 1000px auto no-repeat;
   }
   .colL, .colR { flex-basis: auto; }
+  .colL { height: 281px; padding: 0; }   /* lo que mide la foto: el texto empieza debajo */
+  .colL .spacer { display: none; }
+  /* foto a 1000px de ancho (escala 0,4): la cabeza de la guía empieza en x ≈ 240. A la izquierda de Cloudy no cabe
+     nada: su nombre va encima de la cabeza, centrado */
+  .tagGuide { left: calc(240px - 18px); top: 34px; }
+  .tagCloudy { left: 22%; bottom: auto; top: calc(281px - var(--w-cloudy) * 456 / 650 - 52px); transform: translateX(-50%); text-align: center; }
   /* en móvil la foto (1000px de ancho → 281px de alto) no llega al final de la sección: Cloudy se apoya en su borde
-     de abajo, a la izquierda de la guía (la altura del escenario del personaje es --w·308/542 + 18px) */
-  .section .cloudy { --w: 180px; left: 22%; bottom: auto; top: calc(281px - var(--w) * 456 / 650 - 18px); }
+     de abajo, a la izquierda de la guía (la cintura queda a --w·456/650 + 18px de arriba del personaje) */
+  .section { --w-cloudy: 180px; }
+  .section .cloudy { --w: var(--w-cloudy); left: 22%; bottom: auto; top: calc(281px - var(--w) * 456 / 650 - 18px); }
 }
