@@ -93,6 +93,10 @@
    177.78cqh de ancho (16:9 a toda la altura de .scene) y su 8 % derecho son 14.22cqh. El max() evita que el
    vídeo deje hueco a la izquierda de la caja (122cqw) en pantallas muy apaisadas */
 .second.shop { object-position: right max(20px - 14.22cqh, 122cqw - 177.78cqh) top 50%; }
+/* Primeros 6 s (la chica con el panel de gafas, que acaba en el 85 % del vídeo): 8.8cqh (unos 50px) más a la derecha.
+   Se pasa al encuadre de arriba con un deslizamiento suave mientras solo se ve el cielo */
+.second.shop.early { object-position: right max(20px - 23cqh, 122cqw - 177.78cqh) top 50%; }
+.second.shop.on { transition: opacity .4s ease, object-position .8s ease-in-out; }
 /* Mientras suena el segundo, el primero se va del todo (si no, se transparenta por la zona del degradado) */
 .first { transition: opacity .4s ease; }
 .first.off { opacity: 0; }
@@ -139,6 +143,7 @@
   .scene { position: relative; width: 100%; height: min(81vw, 505px); margin-top: -6px; }
   .video { object-position: 50% 50%; mask-image: linear-gradient(transparent, black 17%); }
   .second { inset: 0; width: 100%; }
-  .second.shop { object-position: right max(20px - 14.22cqh, 100cqw - 177.78cqh) top 50%; }
+  /* En móvil la chica ya queda debajo del texto: el mismo encuadre todo el vídeo (más a la derecha le corta la cara) */
+  .second.shop, .second.shop.early { object-position: right max(20px - 14.22cqh, 100cqw - 177.78cqh) top 50%; }
   .badge { bottom: 7%; font-size: 14px; }
 }
