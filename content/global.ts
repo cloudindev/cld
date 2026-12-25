@@ -7,13 +7,14 @@ export const logo = { src: '/wp-content/uploads/2021/06/cloudin.png', alt: 'Clou
 export type NavItem = { label: string; href: string; badge?: string; submenu?: 'hosting' };
 
 // Menú principal (cambiado a petición del cliente; ver NOTAS.md, puntos 31 y 37): Hosting con desplegable,
-// Páginas Web y Seguridad son nuevas; Cloud, Casos de éxito y Contacto se quitaron del menú (las páginas y
+// Páginas Web, Ciberseguridad (/seguridad/) y Correo son nuevas; Cloud, Casos de éxito y Contacto se quitaron del menú (las páginas y
 // secciones siguen existiendo). Academy ya no tiene submenú: es un enlace a la derecha, junto a «Iniciar sesión».
 export const mainNav: NavItem[] = [
   { label: 'Hosting', href: '/hosting/', submenu: 'hosting' },
   { label: 'Dominios', href: '/dominios/', badge: 'HOT' },
   { label: 'Páginas Web', href: '/paginas-web/' },
-  { label: 'Seguridad', href: '/seguridad/' },
+  { label: 'Ciberseguridad', href: '/seguridad/' },
+  { label: 'Correo', href: '/correo/' },
 ];
 
 // Enlace a Academy, a la derecha junto a «Iniciar sesión». Academy (Centro de Ayuda) ya está dentro de la web

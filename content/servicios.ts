@@ -1,4 +1,5 @@
-// Páginas de servicio añadidas a petición del cliente (no existen en el original): /paginas-web/ y /seguridad/.
+// Páginas de servicio añadidas a petición del cliente (no existen en el original): /paginas-web/, /seguridad/
+// (en el menú, «Ciberseguridad») y /correo/.
 // Los textos reutilizan lo que ya dice la web (página «Diseño de páginas web», política de seguridad IT,
 // características de los planes, data center en España). Son provisionales: ver NOTAS.md, punto 37.
 
@@ -93,11 +94,11 @@ export const paginasWeb: ServicePage = {
 export const seguridad: ServicePage = {
   path: '/seguridad/',
   meta: {
-    title: 'Seguridad | Cloudin',
+    title: 'Ciberseguridad | Cloudin',
     description: 'La seguridad de tus datos es el centro de nuestro negocio: certificados SSL gratis, copias de seguridad diarias, servidores en España y correo protegido contra el spam.',
   },
   hero: {
-    eyebrow: 'Seguridad',
+    eyebrow: 'Ciberseguridad',
     title: ['TUS DATOS,', 'SIEMPRE'],
     highlight: 'PROTEGIDOS',
     text: 'En Cloudin la seguridad de tus datos es el centro de nuestro negocio. Protegemos tu web, tu correo y tu información con medidas incluidas en nuestros servicios.',
@@ -144,5 +145,62 @@ export const seguridad: ServicePage = {
     text: 'Nuestro equipo de soporte te ayuda.',
     button: { label: 'Abre un ticket', href: '/panel/soporte/nuevo/' },
     secondary: { label: 'o contacta con nosotros', href: '/contacto/' },
+  },
+};
+
+// /correo/ · alojamiento de correo de Cloudin y Microsoft 365. Precio y datos de 365 tomados de la pestaña «Correo
+// electrónico» de la home; los datos técnicos (IMAP/POP/SMTP, SPF/DKIM/DMARC) de las guías de Academy.
+export const correo: ServicePage = {
+  path: '/correo/',
+  meta: {
+    title: 'Correo profesional para empresas | Cloudin',
+    description: 'Correo con tu propio dominio: alojamiento de correo de Cloudin desde 3,90 €/mes o Microsoft 365 con Outlook, Word, Excel y Teams. Te ayudamos a elegir y a configurarlo.',
+  },
+  hero: {
+    eyebrow: 'Correo',
+    title: ['CORREO', 'PROFESIONAL CON'],
+    highlight: 'TU DOMINIO',
+    text: 'Crea confianza con una dirección como tunombre@tudominio.com. Elige nuestro alojamiento de correo o Microsoft 365 y trabaja desde cualquier dispositivo.',
+    cta: { label: 'Habla con nosotros', href: '/contacto/' },
+    secondary: { label: 'Busca tu dominio', href: '/dominios/' },
+    jelly: 'web',
+    tone: 'web',
+  },
+  intro: {
+    title: 'Dos formas de tener tu correo profesional',
+    text: 'Con el alojamiento de correo de Cloudin tienes buzones con tu dominio, sencillos y económicos, en nuestros servidores en España. Con Microsoft 365 sumas al correo las aplicaciones de Office y las herramientas para trabajar en equipo. Te ayudamos a elegir y a configurarlo.',
+  },
+  features: {
+    title: 'Qué incluye cada opción',
+    items: [
+      { icon: 'mail', title: 'Alojamiento de correo', text: 'Direcciones con tu propio dominio desde 3,90 €/mes, para dar una imagen profesional a tu negocio y a tu marca.' },
+      { icon: 'devices', title: 'En todos tus dispositivos', text: 'Webmail desde el navegador y acceso por IMAP, POP y SMTP en el móvil, el ordenador o tu programa de correo favorito.', link: { label: 'Cómo configurarlo', href: '/academy/correo/datos-imap-pop-smtp/' } },
+      { icon: 'lock', title: 'Protegido y con buena entrega', text: 'Filtros antispam configurables y registros SPF, DKIM y DMARC para que tus mensajes no acaben en la carpeta de spam.' },
+      { icon: 'server', title: 'Microsoft 365', text: 'Tu correo en Outlook, con tu dominio y hasta 50 GB de almacenamiento por buzón.' },
+      { icon: 'design', title: 'Word, Excel y Teams', text: 'Combina tu email con las aplicaciones de Microsoft 365 y trabaja con tu equipo estés donde estés.' },
+      { icon: 'support', title: 'Te lo dejamos listo', text: 'Configuramos los registros de tu dominio para el correo y te ayudamos con cualquier duda desde soporte.' },
+    ],
+  },
+  steps: {
+    title: '¿Cuál te conviene?',
+    items: [
+      { title: 'Alojamiento de correo', text: 'Si lo que necesitas es correo con tu dominio, fiable y a buen precio, para ti o para un equipo pequeño.' },
+      { title: 'Microsoft 365', text: 'Si tu equipo trabaja con Word, Excel y Teams, comparte documentos o necesita buzones más grandes.' },
+      { title: '¿Aún no tienes dominio?', text: 'Regístralo con nosotros y crea tu correo en el mismo sitio.', link: { label: 'Busca tu dominio', href: '/dominios/' } },
+    ],
+  },
+  faq: {
+    title: 'Preguntas frecuentes',
+    items: [
+      { q: '¿Puedo usar mi dominio actual?', a: 'Sí. Tu dirección de correo será la de tu dominio, como tunombre@tudominio.com, tanto con nuestro alojamiento de correo como con Microsoft 365.' },
+      { q: '¿Puedo leer el correo en el móvil?', a: 'Sí. Con el alojamiento de correo usas IMAP en cualquier app de correo; con Microsoft 365, Outlook en todos tus dispositivos.' },
+      { q: '¿Cuánto cuesta?', a: 'El alojamiento de correo está disponible desde 3,90 €/mes. Para Microsoft 365, cuéntanos cuántos buzones necesitas y te preparamos una propuesta.' },
+    ],
+  },
+  cta: {
+    title: '¿Te ayudamos a elegir tu correo?',
+    text: 'Cuéntanos cuántas personas sois y cómo trabajáis, y te recomendamos la mejor opción.',
+    button: { label: 'Habla con nosotros', href: '/contacto/' },
+    secondary: { label: 'o abre un ticket', href: '/panel/soporte/nuevo/' },
   },
 };
