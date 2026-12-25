@@ -57,7 +57,8 @@
 .waist.up .stage {
   clip-path: polygon(0 0, 100% 0, 100% 100%, var(--hr) 100%, var(--hr) var(--line), var(--hl) var(--line), var(--hl) 100%, 0 100%);
 }
-.waist .char { bottom: 0; }
+/* Sube sin rebote: con el de siempre se pasaba ~20px de su sitio, se separaba del borde y se veía el cuerpo cortado */
+.waist .char { bottom: 0; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 /* Vídeo del saludo: mismo encuadre que la imagen; se funde con el personaje mientras suena */
 .greet { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
 .char img, .char :global(.mascota-canvas) { transition: opacity 0.25s; }
