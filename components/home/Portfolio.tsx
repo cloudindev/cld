@@ -34,11 +34,12 @@ export function Portfolio() {
             style={Math.abs(r - relOf(i, prev.current)) > 1 ? { transition: 'none' } : undefined}>
             {sl.images.map((img, j) => {
               if (typeof img === 'object' && 'placeholder' in img) return <div key={`ph-${j}`} className={`${s.layer} ${s.placeholder}`}><span>{portfolio.placeholder}</span></div>;
-              // position: encuadre de la imagen; mobilePosition / mobileSize: encuadre y tamaño en móvil (≤767px), donde los
-              // huecos son estrechos; fill: color de fondo del hueco, para cuando en móvil la imagen no lo llena entero
-              const { src, position, mobilePosition, mobileSize, fill } = typeof img === 'string' ? { src: img } :
-                (img as { src: string; position?: string; mobilePosition?: string; mobileSize?: string; fill?: string });
-              const style = { backgroundImage: `url(${src})`, backgroundColor: fill, '--pos': position, '--pos-m': mobilePosition, '--size-m': mobileSize } as CSSProperties;
+              // position / size: encuadre y tamaño de la imagen (por defecto, centrada y llenando el hueco); mobilePosition /
+              // mobileSize: los mismos en móvil (≤767px), donde los huecos son estrechos; fill: color de fondo del hueco,
+              // para cuando la imagen no lo llena entero
+              const { src, position, size, mobilePosition, mobileSize, fill } = typeof img === 'string' ? { src: img } :
+                (img as { src: string; position?: string; size?: string; mobilePosition?: string; mobileSize?: string; fill?: string });
+              const style = { backgroundImage: `url(${src})`, backgroundColor: fill, '--pos': position, '--size': size, '--pos-m': mobilePosition, '--size-m': mobileSize } as CSSProperties;
               return (
                 <div key={src} className={s.layer}>
                   <span key={r === 0 ? kb : 'static'} className={`${s.bg} ${r === 0 ? s.kenburns : ''}`} style={style} />

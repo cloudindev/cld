@@ -24,7 +24,7 @@
 .slide[data-rel='-1'] { transform: translate3d(calc(var(--slide-w) * -1), 0, 10.82px) rotateY(-1deg); }
 
 .layer { position: absolute; overflow: hidden; background: rgba(0, 0, 0, 0.5); }
-.bg { position: absolute; inset: 0; background-size: cover; background-position: var(--pos, 50% 50%); }
+.bg { position: absolute; inset: 0; background-size: var(--size, cover); background-repeat: no-repeat; background-position: var(--pos, 50% 50%); }
 .kenburns { animation: kenburns 1s cubic-bezier(0.39, 0.575, 0.565, 1) both; }
 @keyframes kenburns { from { transform: scale(1.5); } to { transform: scale(1); } }
 
@@ -69,6 +69,11 @@
   .n4 .layer:nth-child(2) { left: 9px; top: calc(532px * var(--k)); width: 445px; height: calc(272px * var(--k)); }
   .n4 .layer:nth-child(3) { left: 469px; top: calc(95px * var(--k)); width: 547px; height: calc(272px * var(--k)); }
   .n4 .layer:nth-child(4) { left: 469px; top: calc(383px * var(--k)); width: 547px; height: calc(421px * var(--k)); }
+  /* 3 imágenes: la grande a la izquierda y dos a la derecha, en la misma rejilla que las de 4 (también cuando la
+     diapositiva está a la izquierda, que en escritorio tiene otra disposición) */
+  .n3 .layer:nth-child(1), .slide[data-rel='-1'].n3 .layer:nth-child(1) { left: 9px; top: calc(95px * var(--k)); width: 445px; height: calc(709px * var(--k)); }
+  .n3 .layer:nth-child(2), .slide[data-rel='-1'].n3 .layer:nth-child(2) { left: 469px; top: calc(95px * var(--k)); width: 547px; height: calc(347px * var(--k)); }
+  .n3 .layer:nth-child(3), .slide[data-rel='-1'].n3 .layer:nth-child(3) { left: 469px; top: calc(457px * var(--k)); width: 547px; height: calc(347px * var(--k)); }
 }
 @media (max-width: 1023px) {
   .module { --base-h: 872px; }
@@ -77,12 +82,18 @@
   .n4 .layer:nth-child(2) { left: 28.5px; top: calc(542px * var(--k)); width: 347px; height: calc(310px * var(--k)); }
   .n4 .layer:nth-child(3) { left: 392.5px; top: calc(47px * var(--k)); width: 347px; height: calc(310px * var(--k)); }
   .n4 .layer:nth-child(4) { left: 392.5px; top: calc(374px * var(--k)); width: 347px; height: calc(478px * var(--k)); }
+  .n3 .layer:nth-child(1), .slide[data-rel='-1'].n3 .layer:nth-child(1) { left: 28.5px; top: calc(47px * var(--k)); width: 347px; height: calc(805px * var(--k)); }
+  .n3 .layer:nth-child(2), .slide[data-rel='-1'].n3 .layer:nth-child(2) { left: 392.5px; top: calc(47px * var(--k)); width: 347px; height: calc(395px * var(--k)); }
+  .n3 .layer:nth-child(3), .slide[data-rel='-1'].n3 .layer:nth-child(3) { left: 392.5px; top: calc(458px * var(--k)); width: 347px; height: calc(394px * var(--k)); }
 }
 @media (max-width: 767px) {
   .module { --base-h: 768px; }
-  .bg { background-position: var(--pos-m, var(--pos, 50% 50%)); background-size: var(--size-m, cover); background-repeat: no-repeat; }
+  .bg { background-position: var(--pos-m, var(--pos, 50% 50%)); background-size: var(--size-m, var(--size, cover)); }
   .n4 .layer:nth-child(1) { left: 8px; top: calc(95.15px * var(--k)); width: 179px; height: calc(387.4px * var(--k)); }
   .n4 .layer:nth-child(2) { left: 8px; top: calc(497.95px * var(--k)); width: 179px; height: calc(250px * var(--k)); }
   .n4 .layer:nth-child(3) { left: 203px; top: calc(94.95px * var(--k)); width: 179px; height: calc(250px * var(--k)); }
   .n4 .layer:nth-child(4) { left: 203px; top: calc(360.95px * var(--k)); width: 179px; height: calc(387px * var(--k)); }
+  .n3 .layer:nth-child(1), .slide[data-rel='-1'].n3 .layer:nth-child(1) { left: 8px; top: calc(95px * var(--k)); width: 179px; height: calc(653px * var(--k)); }
+  .n3 .layer:nth-child(2), .slide[data-rel='-1'].n3 .layer:nth-child(2) { left: 203px; top: calc(95px * var(--k)); width: 179px; height: calc(318px * var(--k)); }
+  .n3 .layer:nth-child(3), .slide[data-rel='-1'].n3 .layer:nth-child(3) { left: 203px; top: calc(430px * var(--k)); width: 179px; height: calc(318px * var(--k)); }
 }
