@@ -71,12 +71,21 @@
 .subnav {
   position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.86);
   backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  border-bottom: 1px solid var(--line);
+  border-block: 1px solid var(--line);
+  /* empieza por debajo de la línea gris que hay siempre bajo el menú, separado de ella */
+  margin-top: 32px;
 }
 @media (min-width: 1200px) { .subnav { top: 65px; } }
-.subnavIn { display: flex; align-items: stretch; max-width: 1270px; margin: 0 auto; border-inline: 1px solid var(--line); }
+@media (max-width: 767px) { .subnav { margin-top: 16px; } }
+.subnavIn { position: relative; display: flex; align-items: stretch; max-width: 1270px; margin: 0 auto; border-inline: 1px solid var(--line); }
+/* puntos negros en las uniones de la línea de arriba con los raíles, como en el resto de filas */
+.subnavIn::before, .subnavIn::after {
+  content: ''; position: absolute; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: #111;
+}
+.subnavIn::before { left: -5px; }
+.subnavIn::after { right: -5px; }
 @media (max-width: 1320px) { .subnavIn { margin-inline: 24px; } }
-@media (max-width: 767px) { .subnavIn { margin-inline: 0; border: 0; overflow-x: auto; scrollbar-width: none; } .subnavIn::-webkit-scrollbar { display: none; } }
+@media (max-width: 767px) { .subnavIn::before, .subnavIn::after { display: none; } .subnavIn { margin-inline: 0; border: 0; overflow-x: auto; scrollbar-width: none; } .subnavIn::-webkit-scrollbar { display: none; } }
 .subnavList { display: flex; flex: 1; margin: 0; padding: 0; list-style: none; }
 .subnavList li { flex: 1; min-width: max-content; }
 .subnavList li + li { border-left: 1px solid var(--line); }
