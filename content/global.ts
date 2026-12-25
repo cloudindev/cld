@@ -11,7 +11,7 @@ export type NavItem = { label: string; href: string; badge?: string; submenu?: '
 // secciones siguen existiendo). Academy ya no tiene submenú: es un enlace a la derecha, junto a «Iniciar sesión».
 export const mainNav: NavItem[] = [
   { label: 'Hosting', href: '/hosting/', submenu: 'hosting' },
-  { label: 'Dominios', href: '/dominios/', badge: 'HOT' },
+  { label: 'Dominios', href: '/dominios/' },
   { label: 'Páginas Web', href: '/paginas-web/' },
   { label: 'Ciberseguridad', href: '/seguridad/' },
   { label: 'Correo', href: '/correo/' },
