@@ -14,11 +14,13 @@ function Globe() {
   );
 }
 
-// Vídeo del hero. Al escribir un dominio (`typing` cambia con cada tecla) entra el segundo vídeo (hero-dominio-2.mp4)
-// desde el principio, sin bucle; al terminar vuelve el primero, en bucle. Para no repetirlo a cada rato, vuelve a
+// Vídeo del hero. Al escribir un dominio (`typing` cambia con cada tecla) entra el segundo vídeo desde el principio,
+// sin bucle: uno de SECOND_VIDEOS al azar cada vez (hero-dominio-2 o hero-dominio-3, alternados aleatoriamente); al terminar vuelve el primero, en bucle. Para no repetirlo a cada rato, vuelve a
 // entrar solo si se escribe otra vez cuando han pasado 60 s desde que terminó. El segundo solo se descarga al poner el foco en
 // el buscador (`warm`), para no gastar datos si nadie escribe.
 const REPLAY_AFTER_MS = 60_000;
+const SECOND_VIDEOS = ['/video/hero-dominio-2.mp4?v=2', '/video/hero-dominio-3.mp4?v=1'];
+const pickSecond = () => SECOND_VIDEOS[Math.floor(Math.random() * SECOND_VIDEOS.length)]!;
 
 function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: number; warm: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -27,6 +29,10 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
   const playingRef = useRef(false);
   const visibleRef = useRef(false);
   const endedAt = useRef(-Infinity);
+  // Vídeo que toca la próxima vez. Se elige en el navegador (no en el servidor, para no desajustar la hidratación) y,
+  // al terminar, se sortea el siguiente, que se precarga si el buscador sigue con el foco.
+  const [secondSrc, setSecondSrc] = useState<string | undefined>(undefined);
+  useEffect(() => { setSecondSrc(pickSecond()); }, []);
 
   // Siempre en marcha, sin botón de pausa y también con «movimiento reducido» (a petición del cliente).
   // Solo se para fuera de pantalla o con la pestaña oculta, para no gastar datos ni batería.
@@ -56,8 +62,8 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
   // Precarga del segundo vídeo al poner el foco en el buscador
   useEffect(() => {
     const el = second.current;
-    if (warm && el && el.preload === 'none') { el.preload = 'auto'; el.load(); }
-  }, [warm]);
+    if (warm && el && secondSrc && el.preload === 'none') { el.preload = 'auto'; el.load(); }
+  }, [warm, secondSrc]);
 
   // Escribe: entra el segundo vídeo desde el principio (la primera vez, o si hace 60 s o más que terminó)
   useEffect(() => {
@@ -76,6 +82,14 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
     playingRef.current = false;
     endedAt.current = Date.now();
     setPlayingSecond(false);
+    // Sortea el siguiente (puede repetir). Se cambia cuando el segundo ya se ha desvanecido (0,4 s), para que su último
+    // fotograma no desaparezca de golpe; si el buscador sigue con el foco, se precarga ya.
+    const next = pickSecond();
+    if (next !== secondSrc) window.setTimeout(() => {
+      if (playingRef.current) return;
+      if (second.current) second.current.preload = warm ? 'auto' : 'none';
+      setSecondSrc(next);
+    }, 450);
     if (visibleRef.current && !document.hidden) video.current?.play().catch(() => {});
   };
 
@@ -84,7 +98,7 @@ function PhoneAnimation({ domain, typing, warm }: { domain: string; typing: numb
       <video ref={video} className={`${s.video} ${s.first} ${playingSecond ? s.off : ''}`} poster="/video/hero-dominio.webp"
         src="/video/hero-dominio.mp4?v=2" muted loop playsInline preload="none" aria-hidden="true" />
       <video ref={second} className={`${s.video} ${s.second} ${playingSecond ? s.on : ''}`}
-        src="/video/hero-dominio-2.mp4?v=2" muted playsInline preload="none" aria-hidden="true" onEnded={backToFirst} />
+        src={secondSrc} muted playsInline preload="none" aria-hidden="true" onEnded={backToFirst} />
       {domain && (
         <div className={s.badge} aria-hidden="true">
           <Globe />
