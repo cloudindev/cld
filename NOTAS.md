@@ -413,3 +413,6 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
       - arriba, la imagen de Cloudy (con esquinas de 12px) sobre un fondo tintado con el color de la misión (`--soft`); debajo, el título, una flecha discreta, el texto en gris y «desde X €».
       - En móvil van una debajo de otra (antes, carrusel).
     - La «ventana» que se abre hasta ser el panel es ahora la imagen (`.shot`), no el fondo tintado. Al abrir, la tarjeta elegida pierde líneas, puntos y fondo y queda solo la imagen; al volver los recupera.
+    - **Titular y Seguridad (2026-12-27):**
+      - El titular pasa a «Cloudy te ayuda / Más formas de **crecer**». «Crecer» va sobre lila (#dcd2f7), de la familia de la tarjeta «Hosting para IA» que viene debajo. Su suelo #f1eefa, tal cual, apenas se ve sobre blanco.
+      - La tercera misión deja de ser Marketing y pasa a ser **Seguridad**, con la misma imagen del escudo. El texto sale de la página `/seguridad/`, a la que enlaza. Los dos planes, «Seguridad Esencial» (9,90 €/mes) y «Seguridad Pro» (29 €/mes), son simulados, como los demás: hay que confirmarlos con Cloudin.

@@ -2,7 +2,7 @@
 // Tres tarjetas; al elegir una, Cloudy se zambulle detrás de la raya y aparece su vídeo con dos planes.
 // LOS PLANES SON SIMULADOS (nombres, precios y características de ejemplo): ver NOTAS.md, punto 39.
 
-export type MisionId = 'web' | 'correo' | 'marketing';
+export type MisionId = 'web' | 'correo' | 'seguridad';
 export type Link = { label: string; href: string };
 
 export type Plan = {
@@ -29,9 +29,9 @@ export type Mision = {
 };
 
 export const misiones = {
-  eyebrow: 'Cloudy está listo',
-  title: '¿Qué necesita tu',
-  highlight: 'empresa?',
+  eyebrow: 'Cloudy te ayuda',
+  title: 'Más formas de',
+  highlight: 'crecer',
   more: 'Ver planes',
   close: 'Volver a las misiones',
   note: 'Precios sin IVA.',
@@ -104,34 +104,34 @@ export const misiones = {
       ],
     },
     {
-      id: 'marketing',
+      id: 'seguridad',
       accent: '#e1603e',
       soft: '#fdebe4',
-      card: { title: 'Marketing', text: 'Que te encuentren en Google y confíen en ti a la primera.' },
-      short: 'Marketing',
+      card: { title: 'Seguridad', text: 'SSL, copias de seguridad y tus datos protegidos en servidores en España.' },
+      short: 'Seguridad',
       video: { src: '/mascota/cloudy-shield.mp4', poster: '/mascota/cloudy-shield.webp', label: 'Cloudy sostiene un escudo con un check de verificado' },
       detail: {
-        eyebrow: 'Misión 03 · Marketing',
-        title: ['Que te encuentren', 'y que te'],
-        highlight: 'elijan',
-        text: 'SEO, Google Business Profile y campañas para que tu negocio aparezca cuando te buscan… y transmita confianza cuando te encuentran. Cloudy pone el sello de verificado.',
-        more: { label: 'Posicionamiento SEO', href: '/posicionamiento-seo-asturias/' },
+        eyebrow: 'Misión 03 · Seguridad',
+        title: ['Tus datos,', 'siempre'],
+        highlight: 'protegidos',
+        text: 'Certificados SSL, copias de seguridad diarias, correo protegido contra el spam y servidores en España. Cloudy levanta el escudo para que tu web y tu información estén siempre a salvo.',
+        more: { label: 'Ciberseguridad', href: '/seguridad/' },
       },
       plans: [
         {
-          name: 'SEO Local',
-          text: 'Aparece en Google y en Maps en tu zona.',
-          price: 149, unit: '/mes',
-          features: ['Auditoría SEO inicial', 'Ficha de Google Business optimizada', 'Gestión de reseñas', 'Palabras clave de tu zona', 'Informe mensual de resultados'],
-          cta: { label: 'Lo quiero', href: '/contacto/' },
+          name: 'Seguridad Esencial',
+          text: 'Lo básico para que tu web sea de confianza.',
+          price: 9.9, unit: '/mes',
+          features: ['Certificado SSL gratis', 'Copias de seguridad semanales', 'Antispam en tu correo', 'Servidores en España'],
+          cta: { label: 'La quiero', href: '/contacto/' },
         },
         {
-          name: 'Marketing 360',
-          tag: 'Todo incluido',
-          text: 'SEO, campañas y redes en una sola estrategia.',
-          price: 349, unit: '/mes',
-          features: ['Todo lo de SEO Local', 'Campañas en Google Ads y Meta', 'Gestión de 2 redes sociales', 'Contenidos mensuales para tu blog', 'Reunión de seguimiento mensual'],
-          cta: { label: 'Lo quiero', href: '/contacto/' },
+          name: 'Seguridad Pro',
+          tag: 'Recomendado',
+          text: 'Vigilancia continua y copias diarias.',
+          price: 29, unit: '/mes',
+          features: ['Todo lo de Esencial', 'Copias de seguridad diarias', 'Monitorización del servicio', 'Restauración si algo sale mal', '99,95 % de disponibilidad'],
+          cta: { label: 'La quiero', href: '/contacto/' },
           featured: true,
         },
       ],

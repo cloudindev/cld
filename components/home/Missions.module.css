@@ -19,6 +19,8 @@
 .eyebrow { margin-bottom: 16px; font: 600 12px/1 var(--font-poppins); letter-spacing: 2.4px; text-transform: uppercase; color: var(--muted); }
 .title { font: 700 68px/0.95 var(--font-oswald); letter-spacing: -1px; text-transform: uppercase; color: #020202; }
 .mark { display: inline-block; padding: 0 8px 5px 6px; background: var(--bg-highlight-ahora); }
+/* «CRECER» va sobre el lila de la tarjeta «Hosting para IA» de debajo (un punto más intenso que su suelo #f1eefa, que sobre blanco apenas se ve), no sobre el turquesa */
+.title .mark { background: #dcd2f7; }
 
 /* ---------- Escenario: tarjetas o panel ---------- */
 .stage { position: relative; width: var(--wrap); margin: 40px auto 0; }
@@ -234,7 +236,7 @@
   .missions { padding-bottom: 70px; }
   .head { margin-top: 44px; }
   .title { font-size: 44px; }
-  .title .mark { margin-top: 6px; }   /* «EMPRESA?» baja a la segunda línea: aire bajo el «¿» de la primera */
+  .title .mark { margin-top: 6px; }   /* «CRECER» baja a la segunda línea: aire entre las dos */
   .stage { margin-top: 26px; }
   /* una tarjeta debajo de otra, con las líneas compartidas */
   .grid { grid-template-columns: minmax(0, 1fr); }
