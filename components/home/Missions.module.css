@@ -11,6 +11,7 @@
   --wrap: min(var(--container-boxed), 100% - 40px);
   position: relative;
   padding-bottom: 110px;
+  overflow-x: clip;   /* las líneas a todo el ancho no ensanchan la página (clip no rompe el sticky del panel) */
 }
 
 /* ---------- Titular ---------- */
@@ -23,29 +24,36 @@
 .stage { position: relative; width: var(--wrap); margin: 40px auto 0; }
 
 /* Tres accesos enmarcados al estilo de las páginas de hosting (y de aside.com): líneas finas grises entre
-   las tarjetas, puntos negros en los cruces y, en cada una, la imagen sobre un fondo tintado con el color
-   de la misión; debajo, el título y el texto en gris. Sin cajas redondeadas ni sombras. */
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+   las tarjetas (arriba y abajo, a todo el ancho de la pantalla), un punto negro en cada esquina y, en cada
+   tarjeta, la imagen sobre un fondo tintado con el color de la misión; debajo, el título y el texto en gris.
+   Sin cajas redondeadas ni sombras. */
+.grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 1px; }
+.grid::before, .grid::after {
+  content: ''; position: absolute; left: 50%; z-index: 1; width: 100vw; height: 1px;
+  background: var(--line); transform: translateX(-50%); pointer-events: none; transition: opacity 0.25s;
+}
+.grid::before { top: 0; }
+.grid::after { bottom: 0; }
 .grid[data-hidden] { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; pointer-events: none; }
 
 .card {
   position: relative; display: flex; flex-direction: column;
-  padding: 0; border: 1px solid var(--line); border-left: 0;
+  padding: 0; border: 0; border-right: 1px solid var(--line);
   background: #fff; color: inherit; text-align: left; font: inherit; cursor: pointer;
   transition: border-color 0.3s, background-color 0.3s;
 }
 .card:first-child { border-left: 1px solid var(--line); }
 .card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 3; }
 .card[aria-disabled='true'] { cursor: default; }
-/* puntos en los cuatro cruces de cada tarjeta (los de las vecinas coinciden en el mismo sitio) */
+/* solo cuatro puntos: en las esquinas del conjunto */
 .card::before, .card::after, .body::before, .body::after {
-  content: ''; position: absolute; z-index: 2; width: 9px; height: 9px; border-radius: 50%;
+  position: absolute; z-index: 2; width: 9px; height: 9px; border-radius: 50%;
   background: #111; pointer-events: none; transition: opacity 0.25s;
 }
-.card::before { top: -5px; left: -5px; }
-.card::after { top: -5px; right: -5px; }
-.body::before { bottom: -5px; left: -5px; }
-.body::after { bottom: -5px; right: -5px; }
+.card:first-child::before { content: ''; top: -5px; left: -5px; }
+.card:first-child .body::before { content: ''; bottom: -5px; left: -5px; }
+.card:last-child::after { content: ''; top: -5px; right: -5px; }
+.card:last-child .body::after { content: ''; bottom: -5px; right: -5px; }
 
 .window { position: relative; display: block; padding: 26px; }
 .window::before {
@@ -85,14 +93,14 @@
 .picked, .picked:hover { border-color: transparent; background-color: transparent; }
 .grid[data-phase='out'] .picked .body { opacity: 0; transform: translateY(10px); }
 .grid[data-phase='out'] .picked::before, .grid[data-phase='out'] .picked::after,
-.grid[data-phase='out'] .picked .window::before { opacity: 0; }
+.grid[data-phase='out'] .picked .window::before, .grid[data-phase='out']::before, .grid[data-phase='out']::after { opacity: 0; }
 .grid[data-phase='out'] .card:not(.picked) { animation: fall 0.48s cubic-bezier(0.55, 0, 0.75, 0.2) both; animation-delay: calc(var(--k) * 70ms); }
 @keyframes fall { to { opacity: 0; transform: translateY(80px) rotate(var(--rot)) scale(0.9); } }
 /* Al volver: las otras suben a su sitio y la elegida recupera su fondo, sus líneas y su texto */
 .grid[data-phase='back'] .card:not(.picked) { animation: rise 0.65s var(--ease-out) both; animation-delay: calc(0.08s + var(--k) * 90ms); }
 .grid[data-phase='back'] .picked { animation: fill 0.4s ease 0.1s both; }
 .grid[data-phase='back'] .picked::before, .grid[data-phase='back'] .picked::after,
-.grid[data-phase='back'] .picked .window::before { animation: fade 0.4s ease 0.1s both; }
+.grid[data-phase='back'] .picked .window::before, .grid[data-phase='back']::before, .grid[data-phase='back']::after { animation: fade 0.4s ease 0.1s both; }
 .grid[data-phase='back'] .picked .body { animation: rise 0.5s var(--ease-out) 0.18s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(50px) rotate(var(--rot, 0deg)) scale(0.95); } }
 @keyframes fill { from { background-color: transparent; border-color: transparent; } }
@@ -230,8 +238,12 @@
   .stage { margin-top: 26px; }
   /* una tarjeta debajo de otra, con las líneas compartidas */
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .card, .card:first-child { border: 1px solid var(--line); }
-  .card + .card { margin-top: -1px; }
+  .card, .card:first-child { border: 0; border-inline: 1px solid var(--line); }
+  .card + .card { border-top: 1px solid var(--line); }
+  /* los puntos: arriba en la primera tarjeta y abajo en la última */
+  .card:first-child .body::before, .card:last-child::after { content: none; }
+  .card:first-child::after { content: ''; top: -5px; right: -5px; }
+  .card:last-child .body::before { content: ''; bottom: -5px; left: -5px; }
   .window { padding: 18px; }
   .body { padding: 18px 20px 22px; }
   .cardText { font-size: 14px; }

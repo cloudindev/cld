@@ -407,7 +407,8 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
 69. **Home · «¿Qué necesita tu empresa?»: accesos enmarcados, sin Cloudy asomado (2026-12-26)**
     - Se quita el Cloudy que seguía al ratón sobre la raya de colores, y la raya con él. La sección empieza ya en el titular. Al elegir una misión ya no se zambulle nadie: solo caen las otras tarjetas.
     - Las tres tarjetas siguen el estilo de las páginas de hosting (y de aside.com, la referencia del cliente):
-      - líneas grises finas compartidas entre ellas y puntos negros en los cruces;
+      - líneas grises finas compartidas entre ellas; la de arriba y la de abajo, a todo el ancho de la pantalla (2026-12-27);
+      - solo cuatro puntos negros, en las esquinas del conjunto;
       - sin bordes redondeados, sin sombra ni elevación al pasar el ratón;
       - arriba, la imagen de Cloudy (con esquinas de 12px) sobre un fondo tintado con el color de la misión (`--soft`); debajo, el título, una flecha discreta, el texto en gris y «desde X €».
       - En móvil van una debajo de otra (antes, carrusel).
