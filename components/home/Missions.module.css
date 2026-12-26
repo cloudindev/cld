@@ -6,6 +6,7 @@
   --navy: #01213a;
   --muted: #5d6470;
   --studio: #eaebe7;
+  --line: #e3e6e6;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --wrap: min(var(--container-boxed), 100% - 40px);
   position: relative;
@@ -21,60 +22,81 @@
 /* ---------- Escenario: tarjetas o panel ---------- */
 .stage { position: relative; width: var(--wrap); margin: 40px auto 0; }
 
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+/* Tres accesos enmarcados al estilo de las páginas de hosting (y de aside.com): líneas finas grises entre
+   las tarjetas, puntos negros en los cruces y, en cada una, la imagen sobre un fondo tintado con el color
+   de la misión; debajo, el título y el texto en gris. Sin cajas redondeadas ni sombras. */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid[data-hidden] { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; pointer-events: none; }
 
 .card {
   position: relative; display: flex; flex-direction: column;
-  padding: 12px; border: 1px solid #ececec; border-radius: 26px;
+  padding: 0; border: 1px solid var(--line); border-left: 0;
   background: #fff; color: inherit; text-align: left; font: inherit; cursor: pointer;
-  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), border-color 0.3s, background-color 0.3s;
+  transition: border-color 0.3s, background-color 0.3s;
 }
-.card:hover { transform: translateY(-8px); border-color: transparent; box-shadow: 0 34px 60px -38px rgba(1, 33, 58, 0.55); }
-.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.card:first-child { border-left: 1px solid var(--line); }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 3; }
 .card[aria-disabled='true'] { cursor: default; }
-
-.window {
-  position: relative; display: block; overflow: hidden;
-  aspect-ratio: 1284 / 716; border-radius: 16px; background: var(--studio);
+/* puntos en los cuatro cruces de cada tarjeta (los de las vecinas coinciden en el mismo sitio) */
+.card::before, .card::after, .body::before, .body::after {
+  content: ''; position: absolute; z-index: 2; width: 9px; height: 9px; border-radius: 50%;
+  background: #111; pointer-events: none; transition: opacity 0.25s;
 }
-.window img, .window video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
-.window video { opacity: 0; transition: opacity 0.35s, transform 0.8s var(--ease-out); }
-.window video.on { opacity: 1; }
-.card:hover .window img, .card:hover .window video { transform: scale(1.04); }
+.card::before { top: -5px; left: -5px; }
+.card::after { top: -5px; right: -5px; }
+.body::before { bottom: -5px; left: -5px; }
+.body::after { bottom: -5px; right: -5px; }
+
+.window { position: relative; display: block; padding: 26px; }
+.window::before {
+  content: ''; position: absolute; inset: 0; transition: opacity 0.3s;
+  background: radial-gradient(120% 90% at 50% 0%, #fff 0%, transparent 70%), var(--soft);
+}
+.shot {
+  position: relative; display: block; overflow: hidden;
+  aspect-ratio: 1284 / 716; border-radius: 12px; background: var(--studio);
+  box-shadow: 0 1px 2px rgba(1, 33, 58, 0.06), 0 18px 36px -24px rgba(1, 33, 58, 0.45);
+  transition: box-shadow 0.3s;
+}
+.shot img, .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
+.shot video { opacity: 0; transition: opacity 0.35s, transform 0.8s var(--ease-out); }
+.shot video.on { opacity: 1; }
+.card:hover .shot img, .card:hover .shot video { transform: scale(1.04); }
 
 .body {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px;
-  padding: 20px 10px 8px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; flex: 1;
+  padding: 22px 26px 26px;
   transition: opacity 0.22s, transform 0.3s;
 }
-.cardTitle { font: 600 25px/1.2 var(--font-poppins); letter-spacing: -0.3px; color: var(--navy); }
+.cardTitle { font: 500 20px/1.3 var(--font-poppins); letter-spacing: -0.2px; color: var(--navy); }
 .go {
-  grid-row: 1 / span 2; grid-column: 2; align-self: start;
-  display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
-  background: var(--soft); color: var(--accent);
-  transition: background-color 0.3s, color 0.3s, transform 0.5s var(--ease-out);
+  grid-row: 1; grid-column: 2; align-self: center; display: grid; place-items: center;
+  color: var(--muted); transition: color 0.3s, transform 0.4s var(--ease-out);
 }
-.card:hover .go, .card:focus-visible .go { background: var(--accent); color: #fff; transform: rotate(-45deg); }
-.cardText { font: 400 15px/1.55 var(--font-poppins); color: #4d4d4d; }
+.card:hover .go, .card:focus-visible .go { color: var(--accent); transform: translateX(4px); }
+.cardText { grid-column: 1 / -1; font: 400 15px/1.55 var(--font-poppins); color: var(--muted); }
 .teaser {
-  grid-column: 1 / -1; display: flex; align-items: center; gap: 8px;
-  margin-top: 12px; padding-top: 14px; border-top: 1px dashed #e3e3e3;
-  font: 500 13px/1 var(--font-poppins); color: var(--muted);
+  grid-column: 1 / -1; align-self: end; display: flex; align-items: center; gap: 8px;
+  margin-top: 10px; font: 500 13px/1 var(--font-poppins); color: var(--navy);
 }
-.teaser::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.teaser::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-/* Al elegir: la tarjeta elegida se queda solo con su ventana y las otras caen */
-.picked, .picked:hover { border-color: transparent; background-color: transparent; box-shadow: none; transform: none; }
+/* Al elegir: la tarjeta elegida se queda solo con su imagen (sin líneas, puntos ni fondo) y las otras caen */
+.picked, .picked:hover { border-color: transparent; background-color: transparent; }
 .grid[data-phase='out'] .picked .body { opacity: 0; transform: translateY(10px); }
+.grid[data-phase='out'] .picked::before, .grid[data-phase='out'] .picked::after,
+.grid[data-phase='out'] .picked .window::before { opacity: 0; }
 .grid[data-phase='out'] .card:not(.picked) { animation: fall 0.48s cubic-bezier(0.55, 0, 0.75, 0.2) both; animation-delay: calc(var(--k) * 70ms); }
 @keyframes fall { to { opacity: 0; transform: translateY(80px) rotate(var(--rot)) scale(0.9); } }
-/* Al volver: las otras suben a su sitio y la elegida recupera su fondo y su texto */
+/* Al volver: las otras suben a su sitio y la elegida recupera su fondo, sus líneas y su texto */
 .grid[data-phase='back'] .card:not(.picked) { animation: rise 0.65s var(--ease-out) both; animation-delay: calc(0.08s + var(--k) * 90ms); }
 .grid[data-phase='back'] .picked { animation: fill 0.4s ease 0.1s both; }
+.grid[data-phase='back'] .picked::before, .grid[data-phase='back'] .picked::after,
+.grid[data-phase='back'] .picked .window::before { animation: fade 0.4s ease 0.1s both; }
 .grid[data-phase='back'] .picked .body { animation: rise 0.5s var(--ease-out) 0.18s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(50px) rotate(var(--rot, 0deg)) scale(0.95); } }
 @keyframes fill { from { background-color: transparent; border-color: transparent; } }
+@keyframes fade { from { opacity: 0; } }
 
 /* ---------- Panel de la misión ---------- */
 .panel {
@@ -193,21 +215,12 @@
 /* ---------- Tamaños ---------- */
 @media (max-width: 1199px) {
   .title { font-size: 56px; }
-  .grid { gap: 16px; }
-  .cardTitle { font-size: 22px; }
+  .window { padding: 20px; }
+  .body { padding: 20px 20px 22px; }
+  .cardTitle { font-size: 18px; }
   .panel { grid-template-columns: minmax(0, 1fr); padding: 18px 22px 28px; }
   .media { position: relative; top: auto; width: min(100%, 640px); margin: 0 auto; }
   .dTitle { font-size: 52px; }
-}
-@media (max-width: 900px) {
-  /* carrusel: se ven la tarjeta y un trozo de la siguiente */
-  .grid {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    margin: 0 -20px; padding: 6px 20px 26px; scroll-padding: 0 20px;
-  }
-  .grid::-webkit-scrollbar { display: none; }
-  .card { flex: 0 0 min(82%, 380px); scroll-snap-align: center; }
-  .card:hover { transform: none; box-shadow: none; border-color: #ececec; }
 }
 @media (max-width: 767px) {
   .missions { padding-bottom: 70px; }
@@ -215,9 +228,13 @@
   .title { font-size: 44px; }
   .title .mark { margin-top: 6px; }   /* «EMPRESA?» baja a la segunda línea: aire bajo el «¿» de la primera */
   .stage { margin-top: 26px; }
-  .cardTitle { font-size: 21px; }
+  /* una tarjeta debajo de otra, con las líneas compartidas */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card, .card:first-child { border: 1px solid var(--line); }
+  .card + .card { margin-top: -1px; }
+  .window { padding: 18px; }
+  .body { padding: 18px 20px 22px; }
   .cardText { font-size: 14px; }
-  .go { width: 44px; height: 44px; }
   .panel { padding: 14px 14px 22px; border-radius: 22px; gap: 14px; }
   .close { width: 40px; height: 40px; }
   .pill { height: 34px; padding: 0 12px; font-size: 12px; }
@@ -229,8 +246,8 @@
   .planText { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card, .window img, .window video, .go, .plan, .close { transition: none; }
-  .card:hover { transform: none; }
+  .card, .shot img, .shot video, .go, .plan, .close { transition: none; }
+  .card:hover .shot img, .card:hover .shot video { transform: none; }
   .grid[data-phase] .card, .grid[data-phase] .picked .body, .content[data-enter] .reveal,
   .content[data-enter] .ln > span, .content[data-enter] .plan, .video { animation: none; }
 }

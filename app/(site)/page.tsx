@@ -24,7 +24,7 @@ export default function HomePage() {
       <JsonLd path="/" />
       <VideoHero searchAction={search.action} searchTarget={search.target} />
       <HostingPlans />
-      {/* personaje asomado sobre la raya + misiones de Cloudy (sustituye a «Digitaliza tu negocio», ver NOTAS.md, punto 39) */}
+      {/* misiones de Cloudy en tres accesos enmarcados (sustituye a «Digitaliza tu negocio», ver NOTAS.md, punto 39) */}
       <Missions />
       {/* «Hosting para IA»: el chip de gominola sobre su placa (a petición del cliente, ver NOTAS.md, punto 42) */}
       <AiHosting />

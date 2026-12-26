@@ -1,19 +1,17 @@
 'use client';
-// Home · «¿Qué necesita tu empresa?»: las misiones de Cloudy, debajo del personaje asomado sobre la raya.
-// Contenido en content/misiones.ts (los planes son simulados). Ver NOTAS.md, punto 39.
+// Home · «¿Qué necesita tu empresa?»: las misiones de Cloudy en tres accesos enmarcados al estilo de las
+// páginas de hosting (líneas finas y puntos negros en los cruces). Contenido en content/misiones.ts (los
+// planes son simulados). Ver NOTAS.md, puntos 39 y 69.
 //
 // Al elegir una tarjeta:
-//   1. Cloudy se zambulle detrás de la raya (que se ondula al pasar);
-//   2. las otras dos tarjetas caen y la elegida se queda solo con su ventana;
-//   3. la ventana se abre hasta ser el panel de la misión (clip-path) mientras Cloudy, en vídeo, viaja de
+//   1. las otras dos tarjetas caen y la elegida se queda solo con su ventana (la imagen sobre el fondo tintado);
+//   2. la ventana se abre hasta ser el panel de la misión (clip-path) mientras Cloudy, en vídeo, viaja de
 //      la ventana a su sitio (FLIP); después entran el título, el texto y los dos planes, y los precios cuentan.
-// Al cerrar (×, Esc) se deshace el camino y Cloudy vuelve a asomarse. Cloudy no habla: sin burbuja, a
-// petición del cliente. Con «movimiento reducido» no hay coreografía: se cambia de vista sin animaciones
+// Al cerrar (×, Esc) se deshace el camino. Cloudy no habla: sin burbuja, a petición del cliente. Con «movimiento reducido» no hay coreografía: se cambia de vista sin animaciones
 // y los vídeos no arrancan solos.
 import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { desde, euros, misiones, type Mision, type MisionId, type Plan } from '@/content/misiones';
-import { Mascot } from './Mascot';
 import s from './Missions.module.css';
 
 type Phase = 'grid' | 'out' | 'open' | 'closing' | 'back';
@@ -42,7 +40,6 @@ export function Missions() {
   const [phase, setPhase] = useState<Phase>('grid');
   const [active, setActive] = useState<MisionId | null>(null);   // misión abierta
   const [picked, setPicked] = useState<MisionId | null>(null);   // tarjeta que se abrió (para ir y volver)
-  const [down, setDown] = useState(false);
   const [paused, setPaused] = useState(false);
   const [first, setFirst] = useState(true);                      // primera entrada del panel (con espera)
 
@@ -76,12 +73,11 @@ export function Missions() {
     window.gtag?.('event', 'mision_cloudy', { mision: id });
     setPicked(id);
     if (reduced.current) {
-      setActive(id); setPhase('open'); setDown(true);
+      setActive(id); setPhase('open');
       return;
     }
     gridH.current = stage.current?.offsetHeight ?? 0;
     setPhase('out');                                  // las otras tarjetas caen
-    later(() => setDown(true), 380);                  // Cloudy se zambulle
     later(() => { flip.current = 'open'; setFirst(true); setActive(id); setPhase('open'); }, OUT_MS);
   };
 
@@ -92,13 +88,13 @@ export function Missions() {
     if (!st || !pn || !sl || !win || !g) return null;
     // al volver, en el carrusel del móvil la tarjeta se centra antes de medir (no se ve: el carrusel está oculto)
     if (center && g.scrollWidth > g.clientWidth) {
-      const card = win.parentElement as HTMLElement;
+      const card = win.closest('button') as HTMLElement;
       g.scrollLeft = card.offsetLeft - (g.clientWidth - card.offsetWidth) / 2;
     }
     const w = rel(win, st), p = rel(pn, st), v = rel(sl, st);
     const t = w.top - p.top, l = w.left - p.left;
     return {
-      clip: `inset(${t}px ${p.width - l - w.width}px ${p.height - t - w.height}px ${l}px round 16px)`,
+      clip: `inset(${t}px ${p.width - l - w.width}px ${p.height - t - w.height}px ${l}px round 12px)`,
       move: `translate(${w.left - v.left}px, ${w.top - v.top}px) scale(${w.width / v.width})`,
     };
   };
@@ -142,7 +138,7 @@ export function Missions() {
     if (phase !== 'open') return;
     const id = picked;
     const back = () => {
-      setActive(null); setDown(false); setPhase('back');
+      setActive(null); setPhase('back');
       refocus.current = id;
       later(() => { setPhase('grid'); setPicked(null); }, BACK_MS);
     };
@@ -184,8 +180,6 @@ export function Missions() {
 
   return (
     <div className={s.missions}>
-      <Mascot down={down} />
-
       <div className={s.head}>
         <p className={s.eyebrow}>{misiones.eyebrow}</p>
         <h2 className={s.title}>{misiones.title} <span className={s.mark}>{misiones.highlight}</span></h2>
@@ -292,11 +286,14 @@ function Card({ m, i, k, picked, disabled, hidden, onChoose, windowRef, buttonRe
       onClick={onChoose} onPointerEnter={enter} onPointerLeave={leave}
       aria-controls="mision-panel" aria-describedby={`mision-${m.id}-texto`} aria-disabled={disabled || undefined} tabIndex={hidden ? -1 : undefined}
     >
-      <span ref={windowRef} className={s.window}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- la portada es el primer fotograma del vídeo: mismo tamaño y recorte */}
-        <img src={m.video.poster} alt="" width={1284} height={716} loading="lazy" decoding="async" />
-        <video ref={vid} muted loop playsInline preload="none" aria-hidden="true" className={playing ? s.on : ''}
-          onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      {/* fondo tintado con el color de la misión; dentro, la imagen (la «ventana» que se abre hasta ser el panel) */}
+      <span className={s.window}>
+        <span ref={windowRef} className={s.shot}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- la portada es el primer fotograma del vídeo: mismo tamaño y recorte */}
+          <img src={m.video.poster} alt="" width={1284} height={716} loading="lazy" decoding="async" />
+          <video ref={vid} muted loop playsInline preload="none" aria-hidden="true" className={playing ? s.on : ''}
+            onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        </span>
       </span>
       <span className={s.body}>
         <span className={s.cardTitle}>{m.card.title}</span>

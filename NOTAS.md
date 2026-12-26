@@ -403,3 +403,12 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
     - **Nombres sobre la foto (2026-12-26):** «Raquel Sanz / Guía Cloudin» va a la izquierda de su cabeza y «Cloudy / Asistente IA» a la izquierda de la de Cloudy, alineados a la derecha y con aire. Se colocan en proporción a la foto (`--img`: el ancho al que se pinta con `cover`), igual que Cloudy, que se movió unos 45px a la derecha para dejar sitio a su nombre. En móvil el de Cloudy va encima de su cabeza (a su izquierda no cabe).
     - **Pie:** «Área de cliente» lleva ahora a `/iniciar-sesion/`, como «Iniciar sesión» de la cabecera (antes, al login de WHMCS).
     - La barra de tipos de hosting (punto 67) empieza ahora por debajo de la línea del menú (32px de aire), con su línea de arriba solo entre los raíles; sin fijar queda por debajo de los puntos negros de la primera fila (`data-stuck` en `Subnav.tsx`).
+
+69. **Home · «¿Qué necesita tu empresa?»: accesos enmarcados, sin Cloudy asomado (2026-12-26)**
+    - Se quita el Cloudy que seguía al ratón sobre la raya de colores, y la raya con él. La sección empieza ya en el titular. Al elegir una misión ya no se zambulle nadie: solo caen las otras tarjetas.
+    - Las tres tarjetas siguen el estilo de las páginas de hosting (y de aside.com, la referencia del cliente):
+      - líneas grises finas compartidas entre ellas y puntos negros en los cruces;
+      - sin bordes redondeados, sin sombra ni elevación al pasar el ratón;
+      - arriba, la imagen de Cloudy (con esquinas de 12px) sobre un fondo tintado con el color de la misión (`--soft`); debajo, el título, una flecha discreta, el texto en gris y «desde X €».
+      - En móvil van una debajo de otra (antes, carrusel).
+    - La «ventana» que se abre hasta ser el panel es ahora la imagen (`.shot`), no el fondo tintado. Al abrir, la tarjeta elegida pierde líneas, puntos y fondo y queda solo la imagen; al volver los recupera.
