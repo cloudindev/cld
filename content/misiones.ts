@@ -1,11 +1,15 @@
-// Home · «¿Qué necesita tu empresa?»: las misiones de Cloudy (debajo del personaje asomado sobre la raya).
-// Tres tarjetas; al elegir una, Cloudy se zambulle detrás de la raya y aparece su vídeo con dos planes.
-// LOS PLANES SON SIMULADOS (nombres, precios y características de ejemplo): ver NOTAS.md, punto 39.
+// Home · «Más formas de crecer»: las misiones de Cloudy. Tres tarjetas; al elegir una, aparece su vídeo con
+// dos planes (ver NOTAS.md, puntos 39 y 69).
+// Los planes con `pid` son productos reales de WHMCS: su precio mensual se lee de WHMCS (components/home/
+// MissionsSection.tsx, cada hora) y «Lo quiero» lleva a su compra. LOS DEMÁS SON SIMULADOS (nombres, precios y
+// características de ejemplo) y llevan a contacto.
+import { orderHref, whmcsProductCart } from '@/lib/orderLinks';
 
 export type MisionId = 'web' | 'correo' | 'seguridad';
 export type Link = { label: string; href: string };
 
 export type Plan = {
+  pid?: number;            // producto de WHMCS (precio y compra reales)
   name: string;
   tag?: string;            // etiqueta («Nuevo», «Recomendado»…)
   text: string;
@@ -84,21 +88,24 @@ export const misiones = {
         text: 'Escribe desde tu@tuempresa.com, olvídate del spam y lleva tu correo en el móvil, la tableta y el ordenador. Cloudy se encarga de que tus mensajes despeguen.',
         more: { label: 'Guías para configurar tu correo', href: '/academy/correo/' },
       },
+      // Reales (WHMCS): «Correo» (297) y el hosting S (298), que suma la web al correo
       plans: [
         {
-          name: 'Correo Esencial',
-          text: 'Para empezar con una imagen profesional.',
-          price: 1.49, unit: '/buzón al mes',
-          features: ['Buzón de 10 GB', 'Tu dominio en cada correo', 'Antispam y antivirus', 'Webmail y apps del móvil', 'Soporte en español'],
-          cta: { label: 'Lo quiero', href: '/contacto/' },
+          pid: 297,
+          name: 'Correo',
+          text: 'Tu correo profesional, con tu dominio.',
+          price: 2.5, unit: '/mes',
+          features: ['50 GB de espacio en disco', '10 cuentas de correo', 'Transferencia ilimitada', 'Antispam y webmail'],
+          cta: { label: 'Lo quiero', href: whmcsProductCart(297) },
         },
         {
-          name: 'Correo Empresa',
-          tag: 'Recomendado',
-          text: 'Para equipos que viven en el correo.',
-          price: 3.99, unit: '/buzón al mes',
-          features: ['Buzón de 50 GB', 'Calendario y contactos compartidos', 'Alias y listas de distribución', 'Copias de seguridad diarias', 'Migración de buzones gratis'],
-          cta: { label: 'Lo quiero', href: '/contacto/' },
+          pid: 298,
+          name: 'Hosting S',
+          tag: 'Web + correo',
+          text: 'Tu web y tu correo en el mismo plan.',
+          price: 7.99, unit: '/mes',
+          features: ['5 webs', '20 GB de disco NVMe', '20 cuentas de correo', 'Certificado SSL gratis', 'Copias de seguridad diarias'],
+          cta: { label: 'Lo quiero', href: whmcsProductCart(298) },
           featured: true,
         },
       ],
@@ -143,3 +150,14 @@ export const misiones = {
 export const desde = (m: Mision) => Math.min(...m.plans.map(p => p.price));
 export const euros = (n: number) =>
   new Intl.NumberFormat('es-ES', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n);
+
+/** pid de WHMCS de los planes reales de las misiones */
+export const livePids = (items: readonly Mision[]) => items.flatMap(m => m.plans.flatMap(p => (p.pid ? [p.pid] : [])));
+
+/** Misiones con el precio de WHMCS en sus planes reales y «Lo quiero» a la compra de la web si está activa. */
+export function withLive(items: readonly Mision[], prices: ReadonlyMap<number, number>, checkout: boolean): Mision[] {
+  return items.map(m => ({
+    ...m,
+    plans: m.plans.map(p => (p.pid ? { ...p, price: prices.get(p.pid) ?? p.price, cta: { ...p.cta, href: orderHref(p.cta.href, checkout) } } : p)) as Mision['plans'],
+  }));
+}

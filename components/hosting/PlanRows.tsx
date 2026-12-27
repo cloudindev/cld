@@ -1,6 +1,6 @@
 'use client';
 // Planes de una página de hosting: fila de cabecera (titular + ciclo de pago, mensual por defecto) y fila con los
-// 4 planes de WHMCS en celdas. Los textos comunes (ciclos, IVA, «Contratar», error) son los del selector de la home.
+// planes de WHMCS en celdas (4, o 3 sin el de correo). Los textos comunes (ciclos, IVA, «Contratar», error) son los del selector de la home.
 import { useState } from 'react';
 import { planPicker as c } from '@/content/home';
 import type { PlansResult } from '@/lib/whmcs';
@@ -11,7 +11,7 @@ import s from './Hosting.module.css';
 
 type Cycle = 'monthly' | 'annually';
 
-export function PlanRows({ plans: res, title, subtitle, marks }: { plans: PlansResult; title: string; subtitle: string; marks: [number[], number[]] }) {
+export function PlanRows({ plans: res, cols = 4, title, subtitle, marks }: { plans: PlansResult; cols?: 3 | 4; title: string; subtitle: string; marks: [number[], number[]] }) {
   const [cycle, setCycle] = useState<Cycle>('monthly');
   const ok = res.ok && res.plans.length > 0 ? res.plans : null;
   const hasAnnual = !!ok?.some(p => p.annually != null);
@@ -35,7 +35,7 @@ export function PlanRows({ plans: res, title, subtitle, marks }: { plans: PlansR
           {ok && <span className={s.vat}>{c.vat}</span>}
         </div>
       </Row>
-      <Row marks={marks[1]} id="planes" className={`${s.grid} ${s.g4} ${s.section}`} as="section" label={title.replace(/,$/, '')}>
+      <Row marks={marks[1]} id="planes" className={`${s.grid} ${cols === 3 ? s.g3 : s.g4} ${s.section}`} as="section" label={title.replace(/,$/, '')}>
         {ok ? ok.map((p, i) => {
           const price = cycle === 'monthly' ? p.monthly : p.annually;
           const lines = [...p.specs.map(x => `${x.label}: ${x.value}`), ...p.features].slice(0, c.maxFeatures);

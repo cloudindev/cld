@@ -16,6 +16,16 @@ export const DEMO_USERS = [
 
 /** Productos del catálogo simulado: mismos pid/gid/grupos que el WHMCS real de Cloudin. */
 export const MOCK_PRODUCTS = [
+  // Catálogo nuevo (2026-12-27): los que se ven y se venden en la web (PLAN_IDS de lib/whmcs.ts)
+  { pid: 297, gid: 21, group: 'Hosting', name: 'Correo', type: 'hostingaccount', module: 'plesk', monthly: 2.5, annually: 30.0 },
+  { pid: 298, gid: 21, group: 'Hosting', name: 'S', type: 'hostingaccount', module: 'plesk', monthly: 7.99, annually: 95.88 },
+  { pid: 299, gid: 21, group: 'Hosting', name: 'M', type: 'hostingaccount', module: 'plesk', monthly: 16.99, annually: 203.88 },
+  { pid: 300, gid: 21, group: 'Hosting', name: 'L', type: 'hostingaccount', module: 'plesk', monthly: 23.99, annually: 287.88 },
+  { pid: 301, gid: 22, group: 'VPS', name: 'S', type: 'server', module: 'autorelease', monthly: 8.98, annually: 107.76 },
+  { pid: 302, gid: 22, group: 'VPS', name: 'M', type: 'server', module: 'autorelease', monthly: 15.98, annually: 191.76 },
+  { pid: 303, gid: 22, group: 'VPS', name: 'L', type: 'server', module: 'autorelease', monthly: 21.98, annually: 263.76 },
+  { pid: 304, gid: 22, group: 'VPS', name: 'XL', type: 'server', module: 'autorelease', monthly: 41.98, annually: 503.76 },
+  // Catálogo anterior: lo siguen teniendo los servicios de la demo
   { pid: 1, gid: 1, group: 'Hosting Web', name: 'Starter', type: 'hostingaccount', module: 'plesk', monthly: 4.95, annually: 49.5 },
   { pid: 2, gid: 1, group: 'Hosting Web', name: 'Premium', type: 'hostingaccount', module: 'plesk', monthly: 8.95, annually: 89.5 },
   { pid: 3, gid: 1, group: 'Hosting Web', name: 'Empresarial', type: 'hostingaccount', module: 'plesk', monthly: 14.95, annually: 149.5 },

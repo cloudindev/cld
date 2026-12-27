@@ -41,6 +41,16 @@ export function productKind(pid: number): ProductKind | null {
   return null;
 }
 
+/**
+ * Nombre en la compra. En WHMCS los planes nuevos se llaman solo «S», «M», «L» y «XL», igual en hosting que en
+ * VPS: en el carrito, el pedido y sus mensajes llevan delante el tipo («Hosting M», «VPS S»). «Correo» se queda.
+ */
+export function purchaseName(pid: number, name: string): string {
+  const kind = productKind(pid);
+  if (name.trim().length > 3 || (kind !== 'hosting' && kind !== 'vps')) return name;
+  return `${kind === 'vps' ? 'VPS' : 'Hosting'} ${name.trim()}`;
+}
+
 /** Un alojamiento necesita un dominio (la suscripción de Plesk se crea con él). VPS y complementos no. */
 export function requiresDomain(pid: number): boolean {
   return productKind(pid) === 'hosting';

@@ -18,11 +18,16 @@ export type PlansResult = { ok: true; plans: Plan[] } | { ok: false; error: stri
 
 import { checkoutProductHref, newCheckoutEnabled, whmcsProductCart } from './orderLinks';
 
-/** IDs de producto de WHMCS que se muestran (en este orden). */
+/** IDs de producto de WHMCS que se muestran (en este orden). Son también los únicos que se venden en la web
+ *  (server/compra/catalog.ts). Catálogo nuevo del 2026-12-27: Correo, S, M y L de hosting; S, M, L y XL de VPS. */
 export const PLAN_IDS = {
-  web: [1, 2, 3, 284, 4, 125, 8, 9, 10],
-  vps: [85, 14, 15, 5, 41, 42, 63],
+  web: [297, 298, 299, 300],
+  vps: [301, 302, 303, 304],
 } as const;
+
+/** Planes de solo correo dentro de `PLAN_IDS.web`: no cuentan para el «desde» del hosting web ni salen en
+ *  las páginas de WordPress y WooCommerce. */
+export const MAIL_PIDS: readonly number[] = [297];
 
 type WhmcsPrice = Record<string, string | undefined> & { prefix?: string; suffix?: string };
 type WhmcsProduct = { pid: number | string; name: string; description?: string; pricing?: Record<string, WhmcsPrice> };

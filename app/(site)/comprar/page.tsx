@@ -8,7 +8,7 @@ import { CheckoutUnavailable } from '@/components/compra/CheckoutUnavailable';
 import { SubmitButton } from '@/components/compra/SubmitButton';
 import s from '@/components/compra/Checkout.module.css';
 import { formatMoney } from '@/lib/panel/format';
-import { PLAN_IDS } from '@/lib/whmcs';
+import { MAIL_PIDS, PLAN_IDS } from '@/lib/whmcs';
 import { CHECKOUT_DOMAIN_SEARCH, whmcsDomainCart, whmcsProductCart } from '@/lib/orderLinks';
 import { availableCycles, CYCLE_LABEL, descriptionLines, monthlyEquivalentCents, pickCycle, productKind } from '@/server/compra/catalog';
 import { checkoutBrowseEnabled } from '@/server/compra/data';
@@ -130,7 +130,7 @@ function ProductChooser({ product, wantedCycle }: { product: CatalogProduct; wan
       <CheckoutEvent name="view_item" value={(cycles.find(c => c.cycle === selected)?.priceCents ?? 0) / 100} items={[{ item_id: String(product.pid), item_name: product.name, item_category: kind ?? 'otro', price: (cycles.find(c => c.cycle === selected)?.priceCents ?? 0) / 100 }]} />
       <header>
         <h1 className={s.title}>{product.name}</h1>
-        <p className={s.lead}>{kind === 'hosting' ? 'Alojamiento web con Plesk, SSL y correo.' : 'Servidor en nuestro centro de datos en España.'} Elige cómo quieres pagarlo.</p>
+        <p className={s.lead}>{MAIL_PIDS.includes(product.pid) ? 'Correo profesional con tu dominio.' : kind === 'hosting' ? 'Alojamiento web con Plesk, SSL y correo.' : 'Servidor en nuestro centro de datos en España.'} Elige cómo quieres pagarlo.</p>
       </header>
       <section className={s.card}>
         {lines.length > 0 && <ul className={s.features} style={{ marginBottom: 20 }}>{lines.map(l => <li key={l}>{l}</li>)}</ul>}

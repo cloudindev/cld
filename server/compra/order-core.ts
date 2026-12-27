@@ -5,6 +5,7 @@ import { isProviderError } from '../providers/errors';
 import type { Billing, InvoiceDetail } from '../providers/billing/types';
 import type { PaymentProvider } from '../providers/payment/types';
 import { buildOrderInput, buildQuote, canUseCart, CartError, type CheckoutPaymentMethod } from './cart-core';
+import { purchaseName } from './catalog';
 
 /**
  * Pedido y pago de la compra, con las dependencias inyectadas (WHMCS, pagos, almacén del carrito y
@@ -90,7 +91,7 @@ export async function placeOrder(
       pids.length ? deps.billing.listProducts({ pids }) : Promise.resolve([]),
       cart.items.some(it => it.kind === 'domain') ? deps.billing.listTldPricing() : Promise.resolve([]),
     ]);
-    const quote = buildQuote(cart.items, products, tlds);
+    const quote = buildQuote(cart.items, products.map(p => ({ ...p, name: purchaseName(p.pid, p.name) })), tlds);
     if (quote.issues.length > 0) return { kind: 'error', message: quote.issues[0]!.message };
     orderInput = buildOrderInput(cart.items, { clientId: buyer.clientId, paymentMethod: input.paymentMethod, eppCodes: input.eppCodes, clientIp: buyer.ip });
   } catch (error) {

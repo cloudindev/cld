@@ -22,7 +22,7 @@ export type HostingProduct = {
   card: { title: string; text: string; jelly: 'web' | 'cloud' | 'chip' };   // tarjeta en «Otros tipos de hosting»
   meta: { title: string; description: string };
   hero: { eyebrow: string; title: string; subtitle: string; text: string; cta: Link; secondary?: Link; mock: Mock };
-  plans?: { kind: PlanKind; title: string; subtitle: string };
+  plans?: { kind: PlanKind; title: string; subtitle: string; noMail?: true };   // noMail: sin el plan de solo correo
   steps?: { title: string; subtitle: string; items: { title: string; text: string }[] };
   features: { title: string; subtitle: string; items: Feature[] };
   highlight: { eyebrow: string; title: string; subtitle: string; text: string; points?: string[]; link?: Link; mock: Mock };
@@ -58,7 +58,7 @@ export const hostingWeb: HostingProduct = {
     subtitle: 'para que solo pienses en tu web.',
     items: [
       { icon: 'lock', title: 'SSL gratis', text: 'Certificados ilimitados y gratuitos: tu web y los datos de tus visitantes viajan cifrados.' },
-      { icon: 'backup', title: 'Copias diarias', text: 'Copias automáticas cada día en los planes Premium, Empresarial y Business.' },
+      { icon: 'backup', title: 'Copias diarias', text: 'Copias de seguridad automáticas cada día en todos los planes.' },
       { icon: 'move', title: 'Migración gratuita', text: '¿Tienes la web en otro proveedor? Deja la migración en nuestras manos.' },
       { icon: 'server', title: 'Servidores en España', text: 'Tu web se aloja en nuestro data center en España, cerca de tus clientes.' },
       { icon: 'infinity', title: 'Tráfico ilimitado', text: 'Sin sustos cuando tu web empieza a recibir más visitas.' },
@@ -77,7 +77,7 @@ export const hostingWeb: HostingProduct = {
   faq: [
     { q: '¿Qué es el hosting web?', a: 'Es el servicio que guarda los archivos de tu web en un servidor conectado a internet, para que cualquiera pueda verla al escribir tu dominio.' },
     { q: '¿Incluye dominio?', a: 'Sí, los planes de hosting web incluyen dominio gratis. Si ya tienes uno, puedes usarlo.' },
-    { q: '¿Hacéis copias de seguridad?', a: 'Sí: diarias en los planes Premium, Empresarial y Business.' },
+    { q: '¿Hacéis copias de seguridad?', a: 'Sí: diarias y automáticas en todos los planes de hosting.' },
     { q: '¿Me ayudáis a cambiarme desde otro proveedor?', a: 'Sí. La migración es gratuita: escríbenos y nos encargamos de traer tu web.' },
   ],
   cta: { title: '¿Empezamos con tu web?', subtitle: 'Elige tu plan o cuéntanos tu proyecto.', button: { label: 'Ver planes', href: '#planes' }, secondary: { label: 'o habla con nosotros', href: '/contacto/' } },
@@ -253,14 +253,14 @@ export const hostingWordpress: HostingProduct = {
     secondary: { label: 'Migra tu WordPress', href: '/contacto/' },
     mock: { kind: 'wordpress', bubble: '¿Por qué carga tan rápido?' },
   },
-  plans: { kind: 'web', title: 'Planes para WordPress,', subtitle: 'con PHP, MySQL y SSL gratis.' },
+  plans: { kind: 'web', title: 'Planes para WordPress,', subtitle: 'con PHP, MySQL y SSL gratis.', noMail: true },
   features: {
     title: 'Tu WordPress,',
     subtitle: 'en buenas manos.',
     items: [
       { icon: 'code', title: 'Listo para WordPress', text: 'PHP y bases de datos MySQL incluidos en todos los planes.' },
       { icon: 'lock', title: 'SSL gratis', text: 'Tu WordPress con candado desde el primer día.' },
-      { icon: 'backup', title: 'Copias diarias', text: 'En los planes Premium, Empresarial y Business, por si un plugin se tuerce.' },
+      { icon: 'backup', title: 'Copias diarias', text: 'En todos los planes, por si un plugin se tuerce.' },
       { icon: 'move', title: 'Migración gratuita', text: 'Traemos tu WordPress desde tu proveedor actual.' },
       { icon: 'speed', title: 'Servidores rápidos', text: 'Una web rápida mejora tu posicionamiento y la experiencia de tus visitas.' },
       { icon: 'support', title: 'Soporte técnico', text: 'Te ayudamos con cualquier duda desde tu panel de cliente.' },
@@ -278,7 +278,7 @@ export const hostingWordpress: HostingProduct = {
   faq: [
     { q: '¿Puedo instalar WordPress en cualquier plan?', a: 'Sí: todos los planes de hosting web incluyen PHP y bases de datos MySQL. Si lo prefieres, te ayudamos a instalarlo.' },
     { q: '¿Me migráis mi WordPress?', a: 'Sí, la migración es gratuita. Escríbenos y nos encargamos.' },
-    { q: '¿Qué plan elijo?', a: 'Starter va bien para una web sencilla. Premium, Empresarial y Business suman más espacio y copias de seguridad diarias.' },
+    { q: '¿Qué plan elijo?', a: 'El S va bien para empezar: hasta 5 webs con 20 GB de disco NVMe. El M y el L tienen webs y cuentas de correo ilimitadas, con 50 y 100 GB. Todos llevan copias de seguridad diarias.' },
   ],
   cta: { title: '¿Llevamos tu WordPress?', subtitle: 'Elige tu plan y te lo migramos gratis.', button: { label: 'Ver planes', href: '#planes' }, secondary: { label: 'o habla con nosotros', href: '/contacto/' } },
 };
@@ -301,13 +301,13 @@ export const hostingWoo: HostingProduct = {
     secondary: { label: 'Migra tu tienda', href: '/contacto/' },
     mock: { kind: 'woocommerce', bubble: '¡Ha entrado otro pedido!' },
   },
-  plans: { kind: 'web', title: 'Planes para tu tienda,', subtitle: 'con SSL gratis y copias diarias desde Premium.' },
+  plans: { kind: 'web', title: 'Planes para tu tienda,', subtitle: 'con SSL gratis y copias de seguridad diarias.', noMail: true },
   features: {
     title: 'Una tienda que vende,',
     subtitle: 'también mientras duermes.',
     items: [
       { icon: 'lock', title: 'Pagos seguros', text: 'SSL gratis para que tus clientes compren con el candado activo.' },
-      { icon: 'backup', title: 'Copias diarias', text: 'Tus pedidos y tus productos a salvo en los planes Premium, Empresarial y Business.' },
+      { icon: 'backup', title: 'Copias diarias', text: 'Tus pedidos y tus productos a salvo cada día, en todos los planes.' },
       { icon: 'speed', title: 'Carga rápida', text: 'Servidores de alto rendimiento: cada segundo cuenta en una tienda.' },
       { icon: 'move', title: 'Migración gratuita', text: 'Traemos tu tienda desde tu proveedor actual.' },
       { icon: 'server', title: 'Servidores en España', text: 'Cerca de tus clientes, en nuestro data center en España.' },
@@ -320,10 +320,10 @@ export const hostingWoo: HostingProduct = {
     subtitle: 'y cada segundo de carga también.',
     text: 'Una tienda que carga rápido vende más y posiciona mejor. Alojamos tu WooCommerce en servidores de alto rendimiento, con SSL y copias de seguridad, para que te ocupes de vender.',
     link: { label: 'Cuéntanos tu tienda', href: '/contacto/' },
-    mock: { kind: 'stats', stats: [{ value: '99,95 %', label: 'de disponibilidad' }, { value: 'SSL', label: 'gratis en todos los planes' }, { value: 'Diarias', label: 'copias desde Premium' }] },
+    mock: { kind: 'stats', stats: [{ value: '99,95 %', label: 'de disponibilidad' }, { value: 'SSL', label: 'gratis en todos los planes' }, { value: 'Diarias', label: 'copias de seguridad' }] },
   },
   faq: [
-    { q: '¿Puedo usar WooCommerce en cualquier plan?', a: 'Sí, todos los planes incluyen PHP y bases de datos MySQL. Para una tienda con muchos productos te recomendamos Premium o superior.' },
+    { q: '¿Puedo usar WooCommerce en cualquier plan?', a: 'Sí, todos los planes incluyen PHP y bases de datos MySQL. Para una tienda con muchos productos te recomendamos el M o el L.' },
     { q: '¿Los pagos son seguros?', a: 'Tu tienda tiene SSL gratis, así que los datos viajan cifrados. El cobro lo gestiona tu pasarela de pago.' },
     { q: '¿Me migráis mi tienda?', a: 'Sí, la migración es gratuita.' },
   ],
@@ -378,7 +378,7 @@ export const hostingOverview = {
       mock: { kind: 'web', bubble: '¿Mi web ya está online?' },
       features: [
         { icon: 'lock', title: 'SSL gratis', text: 'Certificados ilimitados en todos los planes.' },
-        { icon: 'backup', title: 'Copias diarias', text: 'En los planes Premium, Empresarial y Business.' },
+        { icon: 'backup', title: 'Copias diarias', text: 'Automáticas, en todos los planes.' },
         { icon: 'move', title: 'Migración gratuita', text: 'Traemos tu web desde tu proveedor actual.' },
       ],
       more: { title: 'Casos de uso', links: [{ label: 'Hosting WordPress', href: '/hosting-wordpress/' }, { label: 'Hosting WooCommerce', href: '/hosting-woocommerce/' }] },

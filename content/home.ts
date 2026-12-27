@@ -138,7 +138,7 @@ export const needs = {
     {
       label: 'Correo electrónico',
       title: 'Correo profesional para empresas',
-      price: 'desde 3,90€/mes',
+      price: 'desde 2,50€/mes',
       paragraphs: [
         'Impulsa tu negocio y tu marca con una dirección de email personalizada que coincide con tu dominio. Crea confianza con una dirección de email con dominio propio como tunombre@tudominio.com.',
         'También puedes combinar tu email con aplicaciones de Microsoft 365 como Word, Excel y Teams, trabajar estés donde estés a través de dispositivos y obtener hasta 50 GB de almacenamiento de email.',

@@ -12,7 +12,7 @@ import { Heading, Rails, Row, cols, rows } from './Frame';
 import { Arrow, Icon } from './Icons';
 import { Mock } from './Mock';
 import { PlanRows } from './PlanRows';
-import { firstPlans, priceFrom } from './price';
+import { firstPlans, priceFrom, withoutMail } from './price';
 import { Subnav, type SubnavItem } from './Subnav';
 import s from './Hosting.module.css';
 
@@ -191,7 +191,8 @@ function related(p: HostingProduct) {
 }
 
 export async function HostingProductPage({ page: p }: { page: HostingProduct }) {
-  const plans = p.plans ? firstPlans(await getPlans(PLAN_IDS[p.plans.kind])) : null;
+  const all = p.plans ? await getPlans(PLAN_IDS[p.plans.kind]) : null;
+  const plans = all && p.plans ? firstPlans(p.plans.noMail ? withoutMail(all) : all) : null;
   const h = p.hero;
   const from = plans ? priceFrom(plans) : null;
 
@@ -219,7 +220,9 @@ export async function HostingProductPage({ page: p }: { page: HostingProduct }) 
   if (p.plans && plans) {
     const pl = p.plans;
     // La cabecera y las celdas de planes van juntas (comparten el ciclo de pago): dos filas de un mismo componente
-    list.push({ key: 'plans', dividers: cols(4), render: m => <PlanRows plans={plans} title={pl.title} subtitle={pl.subtitle} marks={[[50], m]} /> });
+    const n = plans.ok && plans.plans.length === 3 ? 3 : 4;   // 3 planes sin el de correo (WordPress, WooCommerce)
+    // la cabecera de los planes (sin divisiones) recibe los puntos de la fila anterior; la de los planes, solo los suyos
+    list.push({ key: 'plans', dividers: cols(n), render: () => <PlanRows plans={plans} cols={n} title={pl.title} subtitle={pl.subtitle} marks={[[50], cols(n)]} /> });
   } else if (p.steps) {
     const st = p.steps;
     list.push(

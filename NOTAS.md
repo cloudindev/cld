@@ -394,7 +394,7 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
     - **Barra bajo el menú** con los 3 tipos (pieza de gominola + nombre): en `/hosting/` son anclas a cada sección, se queda fija bajo el menú al bajar y marca la sección que se está viendo; en las páginas de cada tipo enlaza a Web / VPS / IA y, a la derecha, a los casos de uso.
     - **Páginas nuevas** (todas las opciones del desplegable «Hosting»): `/hosting-web/` (sustituye a la réplica), `/hosting-vps/`, `/hosting-gpu/`, `/hosting-nodejs/`, `/hosting-wordpress/` y `/hosting-woocommerce/`. Cada una: encabezado con ilustración animada, **4 planes de WHMCS** (mensual por defecto; Web para Web/WordPress/WooCommerce, VPS para VPS/Node.js; GPU no tiene planes y muestra «Cómo empezamos» en 3 pasos), 6 ventajas, bloque destacado, preguntas frecuentes, otros tipos de hosting y llamada final. El menú ya enlaza a todas; añadidas a `public/page-sitemap.xml`.
     - Las ilustraciones (`components/hosting/Mock.tsx`) son mini interfaces de ejemplo con el bocadillo negro y el cursor «Cloudin»: navegador con SSL y copia, terminal con recursos del VPS, chat de IA privado, escritorio de WordPress, pedidos de WooCommerce, despliegue de Node.js y migración. Los datos que se ven son de ejemplo; con «movimiento reducido» no se animan.
-    - Textos en `content/hosting.ts`, solo con lo que ya dice la web (SSL gratis, copias diarias desde Premium, migración gratuita, data center en España, 99,95 %). Lo que no sabemos (precio de GPU) queda «bajo propuesta». **Pendiente del cliente:** qué 4 planes VPS mostrar (ahora salen los 4 primeros de `PLAN_IDS.vps`; CVPS 1 y 2 no tienen descripción en WHMCS).
+    - Textos en `content/hosting.ts`, solo con lo que ya dice la web (SSL gratis, copias diarias desde Premium, migración gratuita, data center en España, 99,95 %). Lo que no sabemos (precio de GPU) queda «bajo propuesta». ~~Pendiente del cliente: qué 4 planes VPS mostrar~~ → resuelto en el punto 70 (catálogo nuevo de WHMCS).
 
 68. **Home · «Nos gusta ayudarte»: foto nueva y Cloudy (2026-12-25)**
     - Foto nueva de la guía sin el monstruo negro (`public/img/ayuda/ayuda-cloudin.jpg`, 2500×702, 58 KB). El original traía una franja blanca de 17px abajo: se recortó para que el azul llegue justo al borde de la sección. Se usa también en móvil (antes `te-ayudamos-hosting-cloud.jpg`).
@@ -416,3 +416,22 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
     - **Titular y Seguridad (2026-12-27):**
       - El titular pasa a «Cloudy te ayuda / Más formas de **crecer**». «Crecer» va sobre lila (#dcd2f7), de la familia de la tarjeta «Hosting para IA» que viene debajo. Su suelo #f1eefa, tal cual, apenas se ve sobre blanco.
       - La tercera misión deja de ser Marketing y pasa a ser **Seguridad**, con la misma imagen del escudo. El texto sale de la página `/seguridad/`, a la que enlaza. Los dos planes, «Seguridad Esencial» (9,90 €/mes) y «Seguridad Pro» (29 €/mes), son simulados, como los demás: hay que confirmarlos con Cloudin.
+
+70. **Catálogo nuevo de hosting y VPS (2026-12-27)**
+    - Cloudin creó en WHMCS los productos que se enseñan y se venden en la web. `PLAN_IDS` (`lib/whmcs.ts`) pasa a ser:
+      - **hosting:** Correo (297), S (298), M (299) y L (300);
+      - **VPS:** S (301), M (302), L (303) y XL (304).
+      Precios y características salen de WHMCS (GetProducts, revisado cada hora), como antes. Comprobado en lectura el 2026-12-27: todos tienen ciclo mensual y anual (anual = 12 × mensual, sin descuento), sin alta.
+    - **También decide qué se vende en `/comprar/`** (`PURCHASABLE_PIDS`). Los productos antiguos (Starter, Premium, CVPS…) ya no se contratan desde la web. Los servicios que ya tienen los clientes siguen igual en el panel.
+    - **El plan Correo (297):**
+      - sale con los de hosting en la home y en `/hosting-web/`;
+      - no cuenta para el «Hosting web desde…» (`MAIL_PIDS` y `priceFrom`), que queda en 7,99 €;
+      - no sale en `/hosting-wordpress/` ni en `/hosting-woocommerce/` (`noMail`, 3 planes en 3 columnas);
+      - en la compra pide dominio, como un alojamiento, con su propio subtítulo.
+    - **Nombres en la compra:** en WHMCS los planes se llaman solo «S», «M», «L» y «XL», igual en hosting que en VPS. En el carrito, el pedido y sus mensajes llevan delante el tipo, «Hosting M» o «VPS S» (`purchaseName`, en `server/compra/catalog.ts`). En las tarjetas de planes no hace falta: ya están en su pestaña o página.
+    - **Copias de seguridad:** confirmado por el cliente, son diarias en todos los planes de hosting (S, M y L). Los textos que hablaban de «Premium, Empresarial y Business» se reescriben, en `content/hosting.ts` y en la página de Ciberseguridad.
+    - **Correo desde 2,50 €/mes** (antes 3,90 €) en `/correo/` y en `/hosting-y-dominios-cloud-empresas/`. En la home, la misión «Correo electrónico» enseña planes reales:
+      - Correo (297) y Hosting S (298), «web + correo»;
+      - su precio se lee de WHMCS (`components/home/MissionsSection.tsx`) y «Lo quiero» lleva a su compra;
+      - los planes de Páginas web y Seguridad siguen siendo simulados.
+    - **WHMCS simulado:** `mock-data.ts` incluye los 8 productos (grupos 21 y 22) y los tests de la compra los usan.

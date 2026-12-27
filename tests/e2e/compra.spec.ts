@@ -8,7 +8,7 @@ import { DEMO, expectNoHorizontalScroll } from './helpers';
 const OTHER = { email: 'otro@cloudin.test', password: DEMO.password };
 const unique = (prefix: string) => `${prefix}-${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`;
 
-async function addHosting(page: Page, pid = 1, cycle = 'annually') {
+async function addHosting(page: Page, pid = 298, cycle = 'annually') {
   await page.goto(`/comprar/?pid=${pid}&billingcycle=${cycle}`);
   await page.getByRole('button', { name: 'Añadir y continuar' }).click();
   await page.waitForURL('**/comprar/configurar/');
@@ -50,9 +50,9 @@ test('la web manda a la compra: «Contratar» de la home y buscador de dominios'
   await expect(results.getByText('Libre').first()).toBeVisible();
   // El nombre buscado no viaja en la URL (cookie corta).
   expect(page.url()).not.toContain('espiga-busqueda-demo');
-  // /hosting/ también: los enlaces /store/… de WHMCS pasan a la compra.
-  await page.goto('/hosting/');
-  await expect(page.locator('a[href="/comprar/?pid=1"]')).toHaveCount(1);
+  // Los planes de /hosting-web/ (Correo, S, M y L de WHMCS) también van a la compra.
+  await page.goto('/hosting-web/');
+  await expect(page.locator('a[href^="/comprar/?pid=298"]').first()).toBeVisible();
 });
 
 test('dominio ocupado: no se registra, se ofrece transferir', async ({ page }) => {
@@ -68,12 +68,12 @@ test('dominio ocupado: no se registra, se ofrece transferir', async ({ page }) =
 
 test('compra completa: hosting + dominio nuevo, entrar, transferencia bancaria y confirmación', async ({ page }) => {
   const domain = `${unique('espiga-e2e')}.es`;
-  await addHosting(page, 2, 'annually');
-  await expect(page.getByText('Elige el dominio de Premium.').first()).toBeVisible();
+  await addHosting(page, 299, 'annually');
+  await expect(page.getByText('Elige el dominio de Hosting M.').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continuar' })).toBeDisabled();
   await chooseNewDomain(page, domain);
   const summary = page.getByTestId('cart-summary');
-  await expect(summary).toContainText('Premium');
+  await expect(summary).toContainText('Hosting M');
   await expect(summary).toContainText(`Registro de ${domain}`);
   // Extra: securización WordPress, con el dominio del alojamiento.
   await page.getByRole('button', { name: /^Añadir Securización/ }).click();

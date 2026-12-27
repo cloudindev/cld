@@ -1,6 +1,6 @@
 import { buildMetadata, JsonLd } from '@/lib/seo';
 import { HostingPlans } from '@/components/home/HostingPlans';
-import { Missions } from '@/components/home/Missions';
+import { MissionsSection } from '@/components/home/MissionsSection';
 import { AiHosting } from '@/components/home/AiHosting';
 import { VideoHero } from '@/components/home/VideoHero';
 import { PortfolioSection } from '@/components/home/PortfolioHead';
@@ -25,7 +25,7 @@ export default function HomePage() {
       <VideoHero searchAction={search.action} searchTarget={search.target} />
       <HostingPlans />
       {/* misiones de Cloudy en tres accesos enmarcados (sustituye a «Digitaliza tu negocio», ver NOTAS.md, punto 39) */}
-      <Missions />
+      <MissionsSection />
       {/* «Hosting para IA»: el chip de gominola sobre su placa (a petición del cliente, ver NOTAS.md, punto 42) */}
       <AiHosting />
       <PortfolioSection />

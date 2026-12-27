@@ -111,7 +111,7 @@ export const seguridad: ServicePage = {
     title: 'Qué incluye',
     items: [
       { icon: 'lock', title: 'Certificados SSL gratis', text: 'SSL ilimitado y gratuito en nuestros planes de hosting: tu web y los datos de tus visitantes viajan cifrados.' },
-      { icon: 'backup', title: 'Copias de seguridad diarias', text: 'Copias automáticas cada día en los planes Premium, Empresarial y Business, para recuperar tu web si algo sale mal.' },
+      { icon: 'backup', title: 'Copias de seguridad diarias', text: 'Copias automáticas cada día en todos los planes de hosting, para recuperar tu web si algo sale mal.' },
       { icon: 'server', title: 'Servidores en España', text: 'Tus datos se alojan en nuestro data center en España.', link: { label: 'Conoce el data center', href: '/data-center-espana/' } },
       { icon: 'mail', title: 'Correo protegido', text: 'Filtros antispam configurables para que el correo no deseado no llegue a tu bandeja de entrada.' },
       { icon: 'pulse', title: 'Monitorización', text: 'En nuestros servidores gestionados vigilamos el servicio y nos ocupamos del mantenimiento mensual y de las restauraciones.' },
@@ -137,7 +137,7 @@ export const seguridad: ServicePage = {
     items: [
       { q: '¿El certificado SSL tiene coste?', a: 'No. En nuestros planes de hosting el SSL es ilimitado y gratuito.' },
       { q: '¿Dónde se guardan mis datos?', a: 'En nuestro data center en España.' },
-      { q: '¿Hacéis copias de seguridad?', a: 'Sí: diarias en los planes de hosting Premium, Empresarial y Business.' },
+      { q: '¿Hacéis copias de seguridad?', a: 'Sí: diarias en todos los planes de hosting.' },
     ],
   },
   cta: {
@@ -154,7 +154,7 @@ export const correo: ServicePage = {
   path: '/correo/',
   meta: {
     title: 'Correo profesional para empresas | Cloudin',
-    description: 'Correo con tu propio dominio: alojamiento de correo de Cloudin desde 3,90 €/mes o Microsoft 365 con Outlook, Word, Excel y Teams. Te ayudamos a elegir y a configurarlo.',
+    description: 'Correo con tu propio dominio: alojamiento de correo de Cloudin desde 2,50 €/mes o Microsoft 365 con Outlook, Word, Excel y Teams. Te ayudamos a elegir y a configurarlo.',
   },
   hero: {
     eyebrow: 'Correo',
@@ -173,7 +173,7 @@ export const correo: ServicePage = {
   features: {
     title: 'Qué incluye cada opción',
     items: [
-      { icon: 'mail', title: 'Alojamiento de correo', text: 'Direcciones con tu propio dominio desde 3,90 €/mes, para dar una imagen profesional a tu negocio y a tu marca.' },
+      { icon: 'mail', title: 'Alojamiento de correo', text: 'Direcciones con tu propio dominio desde 2,50 €/mes, para dar una imagen profesional a tu negocio y a tu marca.' },
       { icon: 'devices', title: 'En todos tus dispositivos', text: 'Webmail desde el navegador y acceso por IMAP, POP y SMTP en el móvil, el ordenador o tu programa de correo favorito.', link: { label: 'Cómo configurarlo', href: '/academy/correo/datos-imap-pop-smtp/' } },
       { icon: 'lock', title: 'Protegido y con buena entrega', text: 'Filtros antispam configurables y registros SPF, DKIM y DMARC para que tus mensajes no acaben en la carpeta de spam.' },
       { icon: 'server', title: 'Microsoft 365', text: 'Tu correo en Outlook, con tu dominio y hasta 50 GB de almacenamiento por buzón.' },
@@ -194,7 +194,7 @@ export const correo: ServicePage = {
     items: [
       { q: '¿Puedo usar mi dominio actual?', a: 'Sí. Tu dirección de correo será la de tu dominio, como tunombre@tudominio.com, tanto con nuestro alojamiento de correo como con Microsoft 365.' },
       { q: '¿Puedo leer el correo en el móvil?', a: 'Sí. Con el alojamiento de correo usas IMAP en cualquier app de correo; con Microsoft 365, Outlook en todos tus dispositivos.' },
-      { q: '¿Cuánto cuesta?', a: 'El alojamiento de correo está disponible desde 3,90 €/mes. Para Microsoft 365, cuéntanos cuántos buzones necesitas y te preparamos una propuesta.' },
+      { q: '¿Cuánto cuesta?', a: 'El alojamiento de correo está disponible desde 2,50 €/mes. Para Microsoft 365, cuéntanos cuántos buzones necesitas y te preparamos una propuesta.' },
     ],
   },
   cta: {

@@ -29,23 +29,23 @@ describe('carrito', () => {
     let items: CartItem[] = addDomain([], 'register', 'espiga-uno.es');
     items = addDomain(items, 'register', 'espiga-uno.com');
     expect(domainsWithoutHosting(items)).toEqual(['espiga-uno.es', 'espiga-uno.com']);
-    items = addHostingForDomain(items, 2, 'annually', 'espiga-uno.es');
-    expect(items[2]).toEqual({ kind: 'product', pid: 2, billingCycle: 'annually', domain: 'espiga-uno.es' });
+    items = addHostingForDomain(items, 299, 'annually', 'espiga-uno.es');
+    expect(items[2]).toEqual({ kind: 'product', pid: 299, billingCycle: 'annually', domain: 'espiga-uno.es' });
     expect(domainModeOf(items, items[2] as ProductLine)).toBe('register');
     expect(domainsWithoutHosting(items)).toEqual(['espiga-uno.com']);
     // Ni dos alojamientos para el mismo dominio, ni para un dominio que no está, ni un plan que no es alojamiento.
-    expect(() => addHostingForDomain(items, 1, 'annually', 'espiga-uno.es')).toThrow(CartError);
-    expect(() => addHostingForDomain(items, 1, 'annually', 'otro-demo.es')).toThrow(CartError);
-    expect(() => addHostingForDomain(items, 85, 'monthly', 'espiga-uno.com')).toThrow(CartError);
+    expect(() => addHostingForDomain(items, 298, 'annually', 'espiga-uno.es')).toThrow(CartError);
+    expect(() => addHostingForDomain(items, 298, 'annually', 'otro-demo.es')).toThrow(CartError);
+    expect(() => addHostingForDomain(items, 301, 'monthly', 'espiga-uno.com')).toThrow(CartError);
   });
 
 
   it('alojamiento + dominio nuevo + complemento, y cambio a dominio propio', () => {
-    let items: CartItem[] = addProduct([], 1, 'annually').items;
+    let items: CartItem[] = addProduct([], 298, 'annually').items;
     const key = lineKey(items[0]!);
     items = setProductDomain(items, 0, key, 'register', 'espiga-nueva.es');
     expect(items).toEqual([
-      { kind: 'product', pid: 1, billingCycle: 'annually', domain: 'espiga-nueva.es' },
+      { kind: 'product', pid: 298, billingCycle: 'annually', domain: 'espiga-nueva.es' },
       { kind: 'domain', action: 'register', domain: 'espiga-nueva.es', years: 1 },
     ]);
     expect(domainModeOf(items, items[0] as ProductLine)).toBe('register');
@@ -61,8 +61,8 @@ describe('carrito', () => {
   });
 
   it('un formulario viejo no toca otra línea', () => {
-    const items = addProduct([], 1, 'annually').items;
-    expect(() => removeLine(items, 0, 'p:2:')).toThrow(CartError);
+    const items = addProduct([], 298, 'annually').items;
+    expect(() => removeLine(items, 0, 'p:299:')).toThrow(CartError);
     expect(() => setProductCycle(items, 3, lineKey(items[0]!), 'monthly')).toThrow(CartError);
   });
 
@@ -84,17 +84,17 @@ describe('carrito', () => {
   it('presupuesto con precios de WHMCS, avisos y total con IVA', async () => {
     const products = await b.listProducts();
     const tlds = await b.listTldPricing();
-    let items: CartItem[] = addProduct([], 1, 'annually').items;
+    let items: CartItem[] = addProduct([], 298, 'annually').items;
     let quote = buildQuote(items, products, tlds);
-    expect(quote.issues.map(i => i.message)).toEqual(['Elige el dominio de Starter.']);
+    expect(quote.issues.map(i => i.message)).toEqual(['Elige el dominio de S.']);
     items = setProductDomain(items, 0, lineKey(items[0]!), 'register', 'espiga-nueva.es');
     items = addDomain(items, 'transfer', 'otro-demo.com');
     quote = buildQuote(items, products, tlds);
     expect(quote.issues).toEqual([]);
-    expect(quote.lines.map(l => l.amountCents)).toEqual([4950, 995, 1395]);
-    expect(quote.subtotalCents).toBe(7340);
+    expect(quote.lines.map(l => l.amountCents)).toEqual([9588, 995, 1395]);
+    expect(quote.subtotalCents).toBe(11978);
     const taxed = withTax(quote, { country: 'ES', postcode: '33001', taxId: '12345678Z' });
-    expect(taxed.totalCents).toBe(7340 + 1541);
+    expect(taxed.totalCents).toBe(11978 + 2515);
     // Producto que ya no está en el catálogo o ciclo no disponible.
     expect(buildQuote([{ kind: 'product', pid: 4, billingCycle: 'annually' }], products, tlds).issues).toHaveLength(1);
     expect(buildQuote([{ kind: 'product', pid: 281, billingCycle: 'annually' }], products, tlds).issues.length).toBeGreaterThan(0);
@@ -110,7 +110,7 @@ describe('carrito', () => {
   });
 
   it('pedido de WHMCS: alojamiento con su dominio y transferencia con su EPP', () => {
-    let items: CartItem[] = addProduct([], 2, 'monthly').items;
+    let items: CartItem[] = addProduct([], 299, 'monthly').items;
     items = setProductDomain(items, 0, lineKey(items[0]!), 'register', 'espiga-nueva.es');
     items = addDomain(items, 'transfer', 'otro-demo.com');
     expect(() => buildOrderInput(items, { clientId: 9001, paymentMethod: 'banktransfer', eppCodes: {} })).toThrow('Falta el código de transferencia de otro-demo.com.');
@@ -118,7 +118,7 @@ describe('carrito', () => {
     expect(order).toEqual({
       clientId: 9001,
       paymentMethod: 'banktransfer',
-      products: [{ pid: 2, billingCycle: 'monthly', domain: 'espiga-nueva.es' }],
+      products: [{ pid: 299, billingCycle: 'monthly', domain: 'espiga-nueva.es' }],
       domains: [
         { domain: 'espiga-nueva.es', type: 'register', years: 1 },
         { domain: 'otro-demo.com', type: 'transfer', years: 1, eppCode: 'Ab3$xyz' },

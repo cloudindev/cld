@@ -39,7 +39,7 @@ class MemoryStore implements CheckoutStore {
 const A: Buyer = { accountId: 'acc-a', clientId: 9001, email: 'demo@cloudin.test', ip: '192.0.2.1' };
 const B: Buyer = { accountId: 'acc-b', clientId: 9002, email: 'otro@cloudin.test', ip: '192.0.2.2' };
 const ITEMS: CartItem[] = [
-  { kind: 'product', pid: 1, billingCycle: 'annually', domain: 'espiga-nueva-demo.es' },
+  { kind: 'product', pid: 298, billingCycle: 'annually', domain: 'espiga-nueva-demo.es' },
   { kind: 'domain', action: 'register', domain: 'espiga-nueva-demo.es', years: 1 },
 ];
 
@@ -103,7 +103,7 @@ describe('pedido (AddOrder)', () => {
 
   it('carrito incompleto o transferencia sin EPP: error sin pedir', async () => {
     const { store, deps } = setup();
-    expect(await placeOrder(deps, A, store.add({ id: 'c1', items: [{ kind: 'product', pid: 1, billingCycle: 'annually' }] }), { paymentMethod: 'stripe', eppCodes: {} })).toEqual({ kind: 'error', message: 'Elige el dominio de Starter.' });
+    expect(await placeOrder(deps, A, store.add({ id: 'c1', items: [{ kind: 'product', pid: 298, billingCycle: 'annually' }] }), { paymentMethod: 'stripe', eppCodes: {} })).toEqual({ kind: 'error', message: 'Elige el dominio de Hosting S.' });
     const r = await placeOrder(deps, A, store.add({ id: 'c2', items: [{ kind: 'domain', action: 'transfer', domain: 'mio-demo.com', years: 1 }] }), { paymentMethod: 'stripe', eppCodes: {} });
     expect(r).toEqual({ kind: 'error', message: 'Falta el código de transferencia de mio-demo.com.' });
     expect(store.carts.get('c2')!.status).toBe('open');

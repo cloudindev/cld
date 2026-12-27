@@ -17,8 +17,6 @@ import s from './Missions.module.css';
 type Phase = 'grid' | 'out' | 'open' | 'closing' | 'back';
 type Box = { top: number; left: number; width: number; height: number };
 
-const ITEMS: Mision[] = misiones.items;
-const byId = (id: MisionId) => ITEMS.find(m => m.id === id)!;
 const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
 const OUT_MS = 420, OPEN_MS = 780, CLOSE_MS = 540, BACK_MS = 760;
 const vars = (m: Mision) => ({ '--accent': m.accent, '--soft': m.soft }) as React.CSSProperties;
@@ -36,7 +34,8 @@ const rel = (el: Element, to: Element): Box => {
   return { top: a.top - b.top, left: a.left - b.left, width: a.width, height: a.height };
 };
 
-export function Missions() {
+export function Missions({ items: ITEMS = misiones.items }: { items?: Mision[] }) {
+  const byId = (id: MisionId) => ITEMS.find(m => m.id === id)!;
   const [phase, setPhase] = useState<Phase>('grid');
   const [active, setActive] = useState<MisionId | null>(null);   // misión abierta
   const [picked, setPicked] = useState<MisionId | null>(null);   // tarjeta que se abrió (para ir y volver)

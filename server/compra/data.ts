@@ -4,7 +4,7 @@ import { log } from '../log';
 import { billing, newDomainRegistrar } from '../providers';
 import { isProviderError } from '../providers/errors';
 import type { CatalogProduct, TldPrice } from '../providers/billing/types';
-import { PURCHASABLE_PIDS } from './catalog';
+import { PURCHASABLE_PIDS, purchaseName } from './catalog';
 import type { ParsedDomain } from './domain';
 
 /**
@@ -29,7 +29,7 @@ export function checkoutBrowseEnabled(): boolean {
 /** Productos que se venden en la web (los que haya en WHMCS de `PURCHASABLE_PIDS`). Una lectura por petición. */
 export const loadCatalog = cache(async (): Promise<CatalogProduct[]> => {
   const products = await billing().listProducts({ pids: PURCHASABLE_PIDS });
-  return products.filter(p => PURCHASABLE_PIDS.includes(p.pid));
+  return products.filter(p => PURCHASABLE_PIDS.includes(p.pid)).map(p => ({ ...p, name: purchaseName(p.pid, p.name) }));
 });
 
 export const loadTldPricing = cache(async (): Promise<TldPrice[]> => billing().listTldPricing());
