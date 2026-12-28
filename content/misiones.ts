@@ -5,6 +5,9 @@
 // características de ejemplo) y llevan a contacto.
 import { orderHref, whmcsProductCart } from '@/lib/orderLinks';
 
+// El hosting web (correo incluido) solo se contrata al año: precio al mes y esta nota debajo (lib/whmcs.ts).
+const ANNUAL = 'Contratación anual';
+
 export type MisionId = 'web' | 'correo' | 'seguridad';
 export type Link = { label: string; href: string };
 
@@ -16,6 +19,7 @@ export type Plan = {
   price: number;           // € sin IVA
   from?: boolean;          // «desde»
   unit: string;            // «/mes», «/buzón al mes»…
+  note?: string;           // línea pequeña en gris bajo el precio («Contratación anual» en el hosting web)
   features: string[];
   cta: Link;
   featured?: boolean;      // el plan destacado de la pareja
@@ -92,20 +96,20 @@ export const misiones = {
       plans: [
         {
           pid: 297,
-          name: 'Correo',
+          name: 'Solo Correo',
           text: 'Tu correo profesional, con tu dominio.',
           price: 2.5, unit: '/mes',
           features: ['50 GB de espacio en disco', '10 cuentas de correo', 'Transferencia ilimitada', 'Antispam y webmail'],
-          cta: { label: 'Lo quiero', href: whmcsProductCart(297) },
+          note: ANNUAL, cta: { label: 'Lo quiero', href: whmcsProductCart(297, 'annually') },
         },
         {
           pid: 298,
-          name: 'Hosting S',
+          name: 'Plan S',
           tag: 'Web + correo',
           text: 'Tu web y tu correo en el mismo plan.',
           price: 7.99, unit: '/mes',
           features: ['5 webs', '20 GB de disco NVMe', '20 cuentas de correo', 'Certificado SSL gratis', 'Copias de seguridad diarias'],
-          cta: { label: 'Lo quiero', href: whmcsProductCart(298) },
+          note: ANNUAL, cta: { label: 'Lo quiero', href: whmcsProductCart(298, 'annually') },
           featured: true,
         },
       ],

@@ -105,6 +105,7 @@
 .planName { margin: 0; font: 600 26px/1 var(--font-oswald); letter-spacing: -0.5px; text-transform: uppercase; color: #353535; }
 .planFrom { font: 400 13px/1.3 var(--font-poppins); color: #4d4d4d; }
 .planFrom strong { display: block; font: 600 24px/1.1 var(--font-oswald); color: var(--c-navy); }
+.planFrom small { display: block; margin-top: 4px; font-size: 12px; color: #8a9294; }
 .plan .btnSmall { margin-top: auto; align-self: flex-start; }
 .features { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font: 400 14px/1.45 var(--font-poppins); color: #2c2c2c; }
 .features li { position: relative; padding-left: 20px; }

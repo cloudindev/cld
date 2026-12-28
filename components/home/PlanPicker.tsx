@@ -3,11 +3,13 @@
 // debajo, la caja de la opción elegida: arriba el título, el texto y el ciclo de pago (mensual por defecto), con la
 // pieza de gominola en la esquina de arriba a la derecha; debajo, los 4 primeros planes de WHMCS en fila, sin carrusel. «IA» no tiene planes en WHMCS: muestra sus
 // ventajas y el botón de contacto (las mismas de la sección «Hosting para IA»).
+// El hosting web solo se contrata al año (lib/whmcs.ts, ANNUAL_ONLY_PIDS): en su pestaña no hay selector de ciclo,
+// cada plan enseña su precio al mes con «Contratación anual» debajo y «Contratar» pide el anual.
 // Solo se monta la pieza de la pestaña activa: al cambiar, la nueva entra en su sitio y la anterior se destruye.
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { hostingIA, planPicker as c } from '@/content/home';
-import type { Plan, PlansResult } from '@/lib/whmcs';
+import { annualMonthly, isAnnualOnly, type Plan, type PlansResult } from '@/lib/whmcs';
 import { ICONS } from './AiHosting';
 import { JellyCloud } from './JellyCloud';
 import s from './PlanPicker.module.css';
@@ -19,6 +21,7 @@ type Cycle = 'monthly' | 'annually';
 const MAX_PLANS = 4;     // planes por pestaña (los primeros de PLAN_IDS); la compra admite todos los de PLAN_IDS
 const HOP_REST = 3000;   // ms fuera de la caja para que la pieza vuelva a saludar al llegar el ratón (NOTAS.md, punto 34)
 
+const yearly = (p: Plan) => isAnnualOnly(p.pid) && p.annually != null;   // precio fijo al mes, contratación anual
 const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const JELLY: Record<Key, { image: 'web' | 'cloud' | 'chip'; alt: string }> = {
@@ -39,7 +42,7 @@ export function PlanPicker({ plans }: { plans: Record<PlanKey, PlansResult> }) {
 
   // Ahorro máximo del pago anual frente a 12 mensualidades (para la etiqueta «-X %»)
   const saving = res?.ok ? Math.max(0, ...res.plans.map(p => (p.monthly && p.annually ? 1 - p.annually / (p.monthly * 12) : 0))) : 0;
-  const hasAnnual = !!res?.ok && res.plans.some(p => p.annually != null);
+  const hasAnnual = !!res?.ok && res.plans.some(p => p.annually != null) && !res.plans.every(yearly);
 
   const onKey = (e: KeyboardEvent, i: number) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -185,22 +188,25 @@ function PlanSlider({ plans, cycle }: { plans: Plan[]; cycle: Cycle }) {
 }
 
 function PlanCard({ plan: p, cycle }: { plan: Plan; cycle: Cycle }) {
-  const price = cycle === 'monthly' ? p.monthly : p.annually;
+  const fixed = yearly(p);
+  const cy: Cycle = fixed ? 'annually' : cycle;
+  const price = fixed ? annualMonthly(p) : cycle === 'monthly' ? p.monthly : p.annually;
   // Primeras líneas de la descripción de WHMCS («Etiqueta: valor» y resto, en su orden)
   const lines = [...p.specs.map(x => `${x.label}: ${x.value}`), ...p.features].slice(0, c.maxFeatures);
   return (
     <li className={s.plan}>
       <h5 className={s.planName}>{p.name}</h5>
       {price != null ? (
-        <p className={s.price}>
+        <p className={`${s.price} ${fixed ? s.priceNoted : ''}`}>
           <span className={`${s.amount} ${price >= 1000 ? s.long : ''}`}>{p.currency.prefix}{fmt(price)}{p.currency.suffix.trim() ? ` ${p.currency.suffix.trim()}` : ''}</span>
-          <span className={s.per}>{cycle === 'monthly' ? c.perMonth : c.perYear}</span>
+          <span className={s.per}>{fixed || cycle === 'monthly' ? c.perMonth : c.perYear}</span>
+          {fixed && <span className={s.note}>{c.annualOnly}</span>}
         </p>
       ) : (
         <p className={s.na}>{c.unavailable}</p>
       )}
       {lines.length > 0 && <ul className={s.features}>{lines.map(f => <li key={f}>{f}</li>)}</ul>}
-      <a className={s.order} href={`${p.orderUrl}&billingcycle=${cycle}`} rel="nofollow">{c.order}</a>
+      <a className={s.order} href={`${p.orderUrl}&billingcycle=${cy}`} rel="nofollow">{c.order}</a>
     </li>
   );
 }

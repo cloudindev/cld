@@ -134,6 +134,7 @@
 /* precio «desde» */
 .from { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; margin: 30px 0 0; font: 400 14px/1.3 var(--font-poppins); color: var(--muted); }
 .from b { font: 700 30px/1 var(--font-oswald); letter-spacing: -0.3px; color: var(--ink); }
+.from small { flex-basis: 100%; margin-top: 2px; font: 400 12.5px/1.4 var(--font-poppins); color: var(--soft); }
 .from em { font-style: normal; padding: 4px 9px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 12px; }
 
 /* fila de etiqueta de sección: «01 — Hosting Web …» */

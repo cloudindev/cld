@@ -83,6 +83,9 @@
 .amount { font: 700 44px/1 var(--font-oswald); letter-spacing: -1px; font-variant-numeric: tabular-nums; color: #1a1a1a; white-space: nowrap; }
 .amount.long { font-size: 36px; }
 .per { font: 400 12px/1 var(--font-poppins); letter-spacing: 1.5px; text-transform: uppercase; color: #666; }
+/* «Contratación anual» (hosting web): en su propia línea, bajo el precio, pequeño y en gris */
+.price.priceNoted { row-gap: 6px; }
+.note { flex-basis: 100%; font: 400 12.5px/1.4 var(--font-poppins); color: #8a9294; }
 .na { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #ececec; font: 400 14px/1.5 var(--font-poppins); color: #777; }
 .features { margin-bottom: 22px; }
 .features li { padding: 5px 0; font: 400 14px/1.4 var(--font-poppins); color: #333; }

@@ -4,11 +4,15 @@
 // enseñan los precios escritos en el contenido.
 import { livePids, misiones, withLive } from '@/content/misiones';
 import { newCheckoutEnabled } from '@/lib/orderLinks';
-import { getPlans } from '@/lib/whmcs';
+import { annualMonthly, getPlans, isAnnualOnly } from '@/lib/whmcs';
 import { Missions } from './Missions';
 
 export async function MissionsSection() {
   const res = await getPlans(livePids(misiones.items));
-  const prices = new Map(res.ok ? res.plans.flatMap(p => (p.monthly != null ? [[p.pid, p.monthly] as const] : [])) : []);
+  // Precio al mes: el mensual o, en el hosting web (solo se contrata al año), el anual / 12
+  const prices = new Map(res.ok ? res.plans.flatMap(p => {
+    const n = isAnnualOnly(p.pid) ? annualMonthly(p) : p.monthly;
+    return n != null ? [[p.pid, n] as const] : [];
+  }) : []);
   return <Missions items={withLive(misiones.items, prices, newCheckoutEnabled())} />;
 }

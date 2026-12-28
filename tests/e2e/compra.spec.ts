@@ -69,11 +69,11 @@ test('dominio ocupado: no se registra, se ofrece transferir', async ({ page }) =
 test('compra completa: hosting + dominio nuevo, entrar, transferencia bancaria y confirmación', async ({ page }) => {
   const domain = `${unique('espiga-e2e')}.es`;
   await addHosting(page, 299, 'annually');
-  await expect(page.getByText('Elige el dominio de Hosting M.').first()).toBeVisible();
+  await expect(page.getByText('Elige el dominio de Plan M.').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continuar' })).toBeDisabled();
   await chooseNewDomain(page, domain);
   const summary = page.getByTestId('cart-summary');
-  await expect(summary).toContainText('Hosting M');
+  await expect(summary).toContainText('Plan M');
   await expect(summary).toContainText(`Registro de ${domain}`);
   // Extra: securización WordPress, con el dominio del alojamiento.
   await page.getByRole('button', { name: /^Añadir Securización/ }).click();
@@ -113,7 +113,7 @@ test('pago con la tarjeta de prueba (pasarela simulada) y otro cliente no ve el 
   await page.locator('input[name="password"]').fill(DEMO.password);
   await page.getByRole('button', { name: 'Iniciar sesión' }).click();
   await page.waitForURL('**/comprar/');
-  await addHosting(page, 14, 'monthly');
+  await addHosting(page, 301, 'monthly');   // VPS S: sin dominio, se paga al mes
   await page.getByRole('button', { name: 'Continuar' }).click();
   await page.waitForURL('**/comprar/revision/');
   await confirmOrder(page, 'Tarjeta');
@@ -142,14 +142,17 @@ test('pago con la tarjeta de prueba (pasarela simulada) y otro cliente no ve el 
 
 test('otro cliente no ve ni usa el carrito abierto de una cuenta', async ({ page, context }) => {
   const domain = `${unique('carrito-ajeno')}.es`;
-  await addHosting(page, 1, 'annually');
+  await addHosting(page, 298, 'monthly');   // el hosting web solo se contrata al año: el enlace mensual queda en anual
   await chooseNewDomain(page, domain);
   await page.getByRole('button', { name: 'Continuar' }).click();
   await page.waitForURL('**/comprar/cuenta/');
   await loginInCheckout(page);
   // El carrito queda unido a la cuenta 9001 al pedir; aquí todavía no se ha pedido: se une al cambiarlo.
   await page.goto('/comprar/configurar/');
-  await page.getByRole('combobox', { name: 'Periodo de pago' }).selectOption('monthly');
+  const periods = page.getByRole('combobox', { name: 'Periodo de pago' });
+  await expect(periods.first().locator('option')).toHaveText([/^Anual/]);
+  await addHosting(page, 301, 'annually');
+  await periods.last().selectOption('monthly');
   await expect(page.getByTestId('cart-summary')).toContainText('Mensual');
 
   await context.clearCookies({ name: 'cld_session' });

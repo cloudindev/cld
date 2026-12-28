@@ -428,10 +428,18 @@ Rarezas o mejoras posibles detectadas en el original. **Se replican tal cual** s
       - no cuenta para el «Hosting web desde…» (`MAIL_PIDS` y `priceFrom`), que queda en 7,99 €;
       - no sale en `/hosting-wordpress/` ni en `/hosting-woocommerce/` (`noMail`, 3 planes en 3 columnas);
       - en la compra pide dominio, como un alojamiento, con su propio subtítulo.
-    - **Nombres en la compra:** en WHMCS los planes se llaman solo «S», «M», «L» y «XL», igual en hosting que en VPS. En el carrito, el pedido y sus mensajes llevan delante el tipo, «Hosting M» o «VPS S» (`purchaseName`, en `server/compra/catalog.ts`). En las tarjetas de planes no hace falta: ya están en su pestaña o página.
+    - **Nombres en la compra:** en WHMCS los planes se llaman solo «S», «M», «L» y «XL», igual en hosting que en VPS. En el carrito, el pedido y sus mensajes llevan delante el tipo, «Hosting M» o «VPS S» (el hosting pasa a «Plan M» en el punto 71) (`purchaseName`, en `server/compra/catalog.ts`). En las tarjetas de planes no hace falta: ya están en su pestaña o página.
     - **Copias de seguridad:** confirmado por el cliente, son diarias en todos los planes de hosting (S, M y L). Los textos que hablaban de «Premium, Empresarial y Business» se reescriben, en `content/hosting.ts` y en la página de Ciberseguridad.
     - **Correo desde 2,50 €/mes** (antes 3,90 €) en `/correo/` y en `/hosting-y-dominios-cloud-empresas/`. En la home, la misión «Correo electrónico» enseña planes reales:
       - Correo (297) y Hosting S (298), «web + correo»;
       - su precio se lee de WHMCS (`components/home/MissionsSection.tsx`) y «Lo quiero» lleva a su compra;
       - los planes de Páginas web y Seguridad siguen siendo simulados.
     - **WHMCS simulado:** `mock-data.ts` incluye los 8 productos (grupos 21 y 22) y los tests de la compra los usan.
+71. **Hosting web: solo contratación anual y nombres de la web (2026-12-28)**
+    - **Contratación anual:** el hosting web (todo `PLAN_IDS.web`, Correo incluido; `ANNUAL_ONLY_PIDS` en `lib/whmcs.ts`) solo se contrata al año.
+      - Sin selector «Mensual / Anual» en la pestaña Web de la home ni en `/hosting-web/`, `/hosting-wordpress/` y `/hosting-woocommerce/`.
+      - Se enseña el precio al mes (anual / 12, `annualMonthly`) con «Contratación anual» debajo, pequeño y en gris. Lo mismo en el «Desde X € / mes» de `/hosting/` y de cada página, en la misión «Correo electrónico» y en `/comprar/`.
+      - «Contratar» pide `billingcycle=annually`.
+      - En la compra (`availableCycles`, `server/compra/catalog.ts`) el anual es el único ciclo de estos planes; un enlace con `billingcycle=monthly` queda en anual y el servidor rechaza el mensual.
+      - Los VPS mantienen mensual y anual.
+    - **Nombres:** en la web y en la compra, «Solo Correo», «Plan S», «Plan M» y «Plan L» (`webPlanName`, `lib/whmcs.ts`). En WHMCS siguen «Correo», «S», «M» y «L». Los VPS: «S»… en sus tarjetas y «VPS S»… en la compra.

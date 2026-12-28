@@ -29,6 +29,24 @@ export const PLAN_IDS = {
  *  las páginas de WordPress y WooCommerce. */
 export const MAIL_PIDS: readonly number[] = [297];
 
+/** El hosting web (todo `PLAN_IDS.web`, correo incluido) solo se contrata al año: en la web se enseña su precio
+ *  al mes (anual / 12) con «contratación anual» debajo, sin selector de ciclo, y la compra solo admite el anual
+ *  (server/compra/catalog.ts). Los VPS mantienen mensual y anual. */
+export const ANNUAL_ONLY_PIDS: readonly number[] = PLAN_IDS.web;
+export const isAnnualOnly = (pid: number) => ANNUAL_ONLY_PIDS.includes(pid);
+
+/** Nombre que se enseña de un plan de hosting web. En WHMCS se llaman «Correo», «S», «M» y «L»: en la web y en la
+ *  compra son «Solo Correo», «Plan S», «Plan M» y «Plan L». Los VPS se quedan como están en WHMCS. */
+export function webPlanName(pid: number, name: string): string {
+  const n = name.trim();
+  if (MAIL_PIDS.includes(pid)) return /^correo$/i.test(n) ? 'Solo Correo' : n;
+  if (!(PLAN_IDS.web as readonly number[]).includes(pid) || n.length > 3) return n;
+  return `Plan ${n}`;
+}
+
+/** Precio al mes que se enseña de un plan de contratación anual (anual / 12; si no hubiera anual, el mensual). */
+export const annualMonthly = (p: Pick<Plan, 'monthly' | 'annually'>) => (p.annually != null ? p.annually / 12 : p.monthly);
+
 type WhmcsPrice = Record<string, string | undefined> & { prefix?: string; suffix?: string };
 type WhmcsProduct = { pid: number | string; name: string; description?: string; pricing?: Record<string, WhmcsPrice> };
 
@@ -76,7 +94,7 @@ function toPlan(p: WhmcsProduct): Plan {
   }
   return {
     pid: Number(p.pid),
-    name: decode(p.name),
+    name: webPlanName(Number(p.pid), decode(p.name)),
     specs, features,
     currency: { prefix: decode(cur.prefix ?? ''), suffix: decode(cur.suffix ?? ' €') },
     monthly: price(cur.monthly), annually: price(cur.annually),

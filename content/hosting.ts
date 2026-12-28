@@ -278,7 +278,7 @@ export const hostingWordpress: HostingProduct = {
   faq: [
     { q: '¿Puedo instalar WordPress en cualquier plan?', a: 'Sí: todos los planes de hosting web incluyen PHP y bases de datos MySQL. Si lo prefieres, te ayudamos a instalarlo.' },
     { q: '¿Me migráis mi WordPress?', a: 'Sí, la migración es gratuita. Escríbenos y nos encargamos.' },
-    { q: '¿Qué plan elijo?', a: 'El S va bien para empezar: hasta 5 webs con 20 GB de disco NVMe. El M y el L tienen webs y cuentas de correo ilimitadas, con 50 y 100 GB. Todos llevan copias de seguridad diarias.' },
+    { q: '¿Qué plan elijo?', a: 'El Plan S va bien para empezar: hasta 5 webs con 20 GB de disco NVMe. El Plan M y el Plan L tienen webs y cuentas de correo ilimitadas, con 50 y 100 GB. Todos llevan copias de seguridad diarias.' },
   ],
   cta: { title: '¿Llevamos tu WordPress?', subtitle: 'Elige tu plan y te lo migramos gratis.', button: { label: 'Ver planes', href: '#planes' }, secondary: { label: 'o habla con nosotros', href: '/contacto/' } },
 };
@@ -323,7 +323,7 @@ export const hostingWoo: HostingProduct = {
     mock: { kind: 'stats', stats: [{ value: '99,95 %', label: 'de disponibilidad' }, { value: 'SSL', label: 'gratis en todos los planes' }, { value: 'Diarias', label: 'copias de seguridad' }] },
   },
   faq: [
-    { q: '¿Puedo usar WooCommerce en cualquier plan?', a: 'Sí, todos los planes incluyen PHP y bases de datos MySQL. Para una tienda con muchos productos te recomendamos el M o el L.' },
+    { q: '¿Puedo usar WooCommerce en cualquier plan?', a: 'Sí, todos los planes incluyen PHP y bases de datos MySQL. Para una tienda con muchos productos te recomendamos el Plan M o el Plan L.' },
     { q: '¿Los pagos son seguros?', a: 'Tu tienda tiene SSL gratis, así que los datos viajan cifrados. El cobro lo gestiona tu pasarela de pago.' },
     { q: '¿Me migráis mi tienda?', a: 'Sí, la migración es gratuita.' },
   ],

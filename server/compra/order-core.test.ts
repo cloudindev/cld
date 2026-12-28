@@ -103,7 +103,7 @@ describe('pedido (AddOrder)', () => {
 
   it('carrito incompleto o transferencia sin EPP: error sin pedir', async () => {
     const { store, deps } = setup();
-    expect(await placeOrder(deps, A, store.add({ id: 'c1', items: [{ kind: 'product', pid: 298, billingCycle: 'annually' }] }), { paymentMethod: 'stripe', eppCodes: {} })).toEqual({ kind: 'error', message: 'Elige el dominio de Hosting S.' });
+    expect(await placeOrder(deps, A, store.add({ id: 'c1', items: [{ kind: 'product', pid: 298, billingCycle: 'annually' }] }), { paymentMethod: 'stripe', eppCodes: {} })).toEqual({ kind: 'error', message: 'Elige el dominio de Plan S.' });
     const r = await placeOrder(deps, A, store.add({ id: 'c2', items: [{ kind: 'domain', action: 'transfer', domain: 'mio-demo.com', years: 1 }] }), { paymentMethod: 'stripe', eppCodes: {} });
     expect(r).toEqual({ kind: 'error', message: 'Falta el código de transferencia de mio-demo.com.' });
     expect(store.carts.get('c2')!.status).toBe('open');

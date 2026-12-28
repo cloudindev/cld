@@ -8,7 +8,7 @@ import { CheckoutUnavailable } from '@/components/compra/CheckoutUnavailable';
 import { SubmitButton } from '@/components/compra/SubmitButton';
 import s from '@/components/compra/Checkout.module.css';
 import { formatMoney } from '@/lib/panel/format';
-import { MAIL_PIDS, PLAN_IDS } from '@/lib/whmcs';
+import { MAIL_PIDS, PLAN_IDS, isAnnualOnly } from '@/lib/whmcs';
 import { CHECKOUT_DOMAIN_SEARCH, whmcsDomainCart, whmcsProductCart } from '@/lib/orderLinks';
 import { availableCycles, CYCLE_LABEL, descriptionLines, monthlyEquivalentCents, pickCycle, productKind } from '@/server/compra/catalog';
 import { checkoutBrowseEnabled } from '@/server/compra/data';
@@ -93,6 +93,7 @@ function fromPrice(p: CatalogProduct): { cents: number; per: string } | null {
   const cycles = availableCycles(p);
   const monthly = cycles.find(c => c.cycle === 'monthly');
   if (monthly) return { cents: monthly.priceCents, per: '/ mes' };
+  // Sin mensual (el hosting web solo se contrata al año): lo que sale al mes del ciclo más barato
   const cheapest = [...cycles].sort((a, b) => monthlyEquivalentCents(a) - monthlyEquivalentCents(b))[0];
   return cheapest ? { cents: monthlyEquivalentCents(cheapest), per: '/ mes' } : null;
 }
@@ -109,7 +110,7 @@ function PlanGroup({ title, products, tone }: { title: string; products: Catalog
           return (
             <li key={p.pid} className={`${s.plan} ${tone ?? ''}`}>
               <h3 className={s.planName}>{p.name}</h3>
-              {from && <p className={s.planFrom}>desde <strong>{formatMoney(from.cents)} {from.per}</strong></p>}
+              {from && <p className={s.planFrom}>desde <strong>{formatMoney(from.cents)} {from.per}</strong>{isAnnualOnly(p.pid) && <small>Contratación anual</small>}</p>}
               <Link className={s.btnSmall} href={`/comprar/?pid=${p.pid}`} aria-label={`Elegir ${p.name}`}>Elegir</Link>
             </li>
           );
@@ -130,7 +131,7 @@ function ProductChooser({ product, wantedCycle }: { product: CatalogProduct; wan
       <CheckoutEvent name="view_item" value={(cycles.find(c => c.cycle === selected)?.priceCents ?? 0) / 100} items={[{ item_id: String(product.pid), item_name: product.name, item_category: kind ?? 'otro', price: (cycles.find(c => c.cycle === selected)?.priceCents ?? 0) / 100 }]} />
       <header>
         <h1 className={s.title}>{product.name}</h1>
-        <p className={s.lead}>{MAIL_PIDS.includes(product.pid) ? 'Correo profesional con tu dominio.' : kind === 'hosting' ? 'Alojamiento web con Plesk, SSL y correo.' : 'Servidor en nuestro centro de datos en España.'} Elige cómo quieres pagarlo.</p>
+        <p className={s.lead}>{MAIL_PIDS.includes(product.pid) ? 'Correo profesional con tu dominio.' : kind === 'hosting' ? 'Alojamiento web con Plesk, SSL y correo.' : 'Servidor en nuestro centro de datos en España.'}{isAnnualOnly(product.pid) ? ' Contratación anual.' : ' Elige cómo quieres pagarlo.'}</p>
       </header>
       <section className={s.card}>
         {lines.length > 0 && <ul className={s.features} style={{ marginBottom: 20 }}>{lines.map(l => <li key={l}>{l}</li>)}</ul>}

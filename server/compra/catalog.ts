@@ -1,4 +1,4 @@
-import { PLAN_IDS } from '@/lib/whmcs';
+import { PLAN_IDS, isAnnualOnly, webPlanName } from '@/lib/whmcs';
 import type { BillingCycle, CatalogProduct, TldPrice } from '../providers/billing/types';
 
 /**
@@ -42,13 +42,14 @@ export function productKind(pid: number): ProductKind | null {
 }
 
 /**
- * Nombre en la compra. En WHMCS los planes nuevos se llaman solo «S», «M», «L» y «XL», igual en hosting que en
- * VPS: en el carrito, el pedido y sus mensajes llevan delante el tipo («Hosting M», «VPS S»). «Correo» se queda.
+ * Nombre en la compra. En WHMCS los planes nuevos se llaman solo «Correo», «S», «M», «L» y «XL»: el hosting web
+ * lleva el nombre de la web («Solo Correo», «Plan M»; lib/whmcs.ts, webPlanName) y el VPS, delante el tipo («VPS S»).
  */
 export function purchaseName(pid: number, name: string): string {
   const kind = productKind(pid);
-  if (name.trim().length > 3 || (kind !== 'hosting' && kind !== 'vps')) return name;
-  return `${kind === 'vps' ? 'VPS' : 'Hosting'} ${name.trim()}`;
+  if (kind === 'hosting') return webPlanName(pid, name);
+  if (kind !== 'vps' || name.trim().length > 3) return name;
+  return `VPS ${name.trim()}`;
 }
 
 /** Un alojamiento necesita un dominio (la suscripción de Plesk se crea con él). VPS y complementos no. */
@@ -63,8 +64,16 @@ export interface CyclePrice {
   setupCents: number;
 }
 
-/** Ciclos disponibles de un producto (WHMCS marca con -1, aquí null, los que no se venden). */
+/** Ciclos disponibles de un producto (WHMCS marca con -1, aquí null, los que no se venden). El hosting web
+ *  (`isAnnualOnly`, lib/whmcs.ts) solo se contrata al año: si WHMCS tiene el anual, es el único que se vende. */
 export function availableCycles(product: CatalogProduct): CyclePrice[] {
+  const all = pricedCycles(product);
+  if (!isAnnualOnly(product.pid)) return all;
+  const annual = all.filter(c => c.cycle === 'annually');
+  return annual.length ? annual : all;
+}
+
+function pricedCycles(product: CatalogProduct): CyclePrice[] {
   const pricing = product.pricing;
   if (!pricing) return [];
   return SELLABLE_CYCLES.flatMap(cycle => {

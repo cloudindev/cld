@@ -333,6 +333,7 @@ function PlanCard({ p, i, delay, animate }: { p: Plan; i: number; delay: number;
         <span className={s.amount} aria-hidden="true">{shown}<small> €</small></span>
         <span className={s.unit} aria-hidden="true">{p.unit}</span>
       </p>
+      {p.note && <p className={s.priceNote}>{p.note}</p>}
       <ul className={s.feats}>
         {p.features.map(f => <li key={f}><span className={s.check}><Check /></span>{f}</li>)}
       </ul>

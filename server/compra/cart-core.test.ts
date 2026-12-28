@@ -20,7 +20,7 @@ import {
   withTax,
   type ProductLine,
 } from './cart-core';
-import { availableCycles, pickCycle } from './catalog';
+import { availableCycles, cyclePrice, pickCycle } from './catalog';
 
 const b = new MockBilling();
 
@@ -109,8 +109,16 @@ describe('carrito', () => {
     expect(pickCycle(starter, '<script>')).toBe('annually');
   });
 
+  it('el hosting web solo se contrata al año; el VPS, al mes o al año', async () => {
+    const [hosting, vps] = await b.listProducts({ pids: [298, 301] });
+    expect(availableCycles(hosting!).map(c => c.cycle)).toEqual(['annually']);
+    expect(pickCycle(hosting!, 'monthly')).toBe('annually');
+    expect(cyclePrice(hosting!, 'monthly')).toBeNull();
+    expect(availableCycles(vps!).map(c => c.cycle)).toEqual(['monthly', 'annually']);
+  });
+
   it('pedido de WHMCS: alojamiento con su dominio y transferencia con su EPP', () => {
-    let items: CartItem[] = addProduct([], 299, 'monthly').items;
+    let items: CartItem[] = addProduct([], 299, 'annually').items;
     items = setProductDomain(items, 0, lineKey(items[0]!), 'register', 'espiga-nueva.es');
     items = addDomain(items, 'transfer', 'otro-demo.com');
     expect(() => buildOrderInput(items, { clientId: 9001, paymentMethod: 'banktransfer', eppCodes: {} })).toThrow('Falta el código de transferencia de otro-demo.com.');
@@ -118,7 +126,7 @@ describe('carrito', () => {
     expect(order).toEqual({
       clientId: 9001,
       paymentMethod: 'banktransfer',
-      products: [{ pid: 299, billingCycle: 'monthly', domain: 'espiga-nueva.es' }],
+      products: [{ pid: 299, billingCycle: 'annually', domain: 'espiga-nueva.es' }],
       domains: [
         { domain: 'espiga-nueva.es', type: 'register', years: 1 },
         { domain: 'otro-demo.com', type: 'transfer', years: 1, eppCode: 'Ab3$xyz' },

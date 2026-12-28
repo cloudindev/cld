@@ -83,7 +83,7 @@ export async function HostingOverview() {
             <span className={s.labelNum}>{String(i + 1).padStart(2, '0')}</span>
             <span className={s.labelText}>{x.nav.label}</span>
             <span className={s.labelLine} aria-hidden="true" />
-            <span className={s.labelAside}>{from ? `Desde ${from.amount} / mes` : x.priceNote}</span>
+            <span className={s.labelAside}>{from ? `Desde ${from.amount} / mes${from.annual ? ' · contratación anual' : ''}` : x.priceNote}</span>
           </Row>
         ),
       },
@@ -96,7 +96,7 @@ export async function HostingOverview() {
               <Heading title={x.title} subtitle={x.subtitle} />
               <p className={s.lead}>{x.text}</p>
               {from ? (
-                <p className={s.from}>Desde <b>{from.amount}</b> / mes {from.annual && <em>pago anual</em>} <span>· sin IVA</span></p>
+                <p className={s.from}>Desde <b>{from.amount}</b> / mes <span>· sin IVA</span>{from.annual && <small>Contratación anual</small>}</p>
               ) : x.priceNote ? (
                 <p className={s.from}><em>{x.priceNote}</em></p>
               ) : null}
@@ -205,7 +205,7 @@ export async function HostingProductPage({ page: p }: { page: HostingProduct }) 
             <Eyebrow>{h.eyebrow}</Eyebrow>
             <Heading level={1} title={h.title} subtitle={h.subtitle} />
             <p className={s.lead}>{h.text}</p>
-            {from && <p className={s.from}>Desde <b>{from.amount}</b> / mes {from.annual && <em>pago anual</em>} <span>· sin IVA</span></p>}
+            {from && <p className={s.from}>Desde <b>{from.amount}</b> / mes <span>· sin IVA</span>{from.annual && <small>Contratación anual</small>}</p>}
             <div className={s.actions}>
               <Btn link={h.cta} />
               {h.secondary && <More link={h.secondary} />}

@@ -8,7 +8,7 @@ import { SubmitButton } from '@/components/compra/SubmitButton';
 import s from '@/components/compra/Checkout.module.css';
 import { formatMoney } from '@/lib/panel/format';
 import { whmcsDomainCart } from '@/lib/orderLinks';
-import { PLAN_IDS } from '@/lib/whmcs';
+import { PLAN_IDS, isAnnualOnly } from '@/lib/whmcs';
 import { domainsWithoutHosting } from '@/server/compra/cart-core';
 import { availableCycles, CYCLE_LABEL, descriptionLines, monthlyEquivalentCents, pickCycle } from '@/server/compra/catalog';
 import { checkoutBrowseEnabled } from '@/server/compra/data';
@@ -85,7 +85,9 @@ function PlanCard({ product, domain }: { product: CatalogProduct; domain: string
       {price && (
         <p className={s.planFrom}>
           <strong>{formatMoney(monthlyEquivalentCents(price))} / mes</strong>
-          {price.cycle !== 'monthly' && <>Pago {CYCLE_LABEL[price.cycle].toLowerCase()}: {formatMoney(price.priceCents)}</>}
+          {price.cycle === 'annually' && isAnnualOnly(product.pid)
+            ? <small>Contratación anual · {formatMoney(price.priceCents)} al año</small>
+            : price.cycle !== 'monthly' && <>Pago {CYCLE_LABEL[price.cycle].toLowerCase()}: {formatMoney(price.priceCents)}</>}
         </p>
       )}
       {features.length > 0 && <ul className={s.features}>{features.map(f => <li key={f}>{f}</li>)}</ul>}

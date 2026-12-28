@@ -231,6 +231,7 @@ export const planPicker = {
   cycles: { monthly: 'Mensual', annually: 'Anual' },
   perMonth: '/ mes',
   perYear: '/ año',
+  annualOnly: 'Contratación anual',   // bajo el precio al mes del hosting web (solo se contrata al año)
   vat: 'Precios sin IVA',
   order: 'Contratar',
   maxFeatures: 5,
